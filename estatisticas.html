@@ -84,7 +84,7 @@
     nav ul {
       display: flex;
       list-style: none;
-      gap: 22px;
+      gap: 20px;
     }
 
     nav a {
@@ -164,17 +164,11 @@
       color: var(--text-muted);
     }
 
-    /* CARDS DE LÍDERES (TOP STATS) */
+    /* CARDS DE LÍDERES */
     .leaders-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 16px;
-    }
-
-    @media (max-width: 1024px) {
-      .leaders-grid {
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      }
     }
 
     .leader-card {
@@ -196,8 +190,12 @@
       background-color: var(--primary);
     }
 
+    .leader-card.gold-card::after {
+      background-color: var(--gold);
+    }
+
     .leader-label {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
@@ -206,15 +204,19 @@
       display: block;
     }
 
+    .leader-card.gold-card .leader-label {
+      color: var(--gold);
+    }
+
     .leader-name {
       font-family: 'Oswald', sans-serif;
-      font-size: 1.7rem;
+      font-size: 1.5rem;
       font-weight: 700;
       color: #fff;
     }
 
     .leader-metric {
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       margin-top: 4px;
     }
@@ -230,7 +232,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 720px;
+      min-width: 780px;
     }
 
     thead {
@@ -304,70 +306,6 @@
       color: var(--text-muted);
     }
 
-    /* CAMPEÕES META */
-    .champions-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .champ-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .champ-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .champ-name {
-      font-family: 'Oswald', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-
-    .champ-presence {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 4px;
-      background-color: rgba(230, 36, 41, 0.15);
-      color: var(--primary);
-    }
-
-    .champ-bars {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      text-align: center;
-      background-color: var(--bg-card);
-      padding: 10px;
-      border-radius: 6px;
-    }
-
-    .champ-stat span {
-      display: block;
-    }
-
-    .champ-stat-label {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .champ-stat-val {
-      font-family: 'Oswald', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
     /* FOOTER */
     footer {
       border-top: 1px solid var(--border);
@@ -388,7 +326,7 @@
       nav ul {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 14px;
+        gap: 12px;
       }
     }
   </style>
@@ -409,6 +347,7 @@
           <li><a href="partidas.html">Partidas</a></li>
           <li><a href="draft.html">Draft</a></li>
           <li><a href="estatisticas.html" class="active">Estatísticas</a></li>
+          <li><a href="clipes.html">Clipes</a></li>
           <li><a href="hall-of-nissinha.html" class="hall-link">Hall of Nissinha</a></li>
         </ul>
       </nav>
@@ -453,20 +392,13 @@
               <th class="num" data-sort="abates">Abates</th>
               <th class="num" data-sort="mortes">Mortes</th>
               <th class="num" data-sort="assistencias">Assist.</th>
+              <th class="num" data-sort="visao">Visão</th>
               <th class="num" data-sort="csMin">CS/Min</th>
             </tr>
           </thead>
           <tbody id="tabela-jogadores"></tbody>
         </table>
       </div>
-    </section>
-
-    <!-- CAMPEÕES MAIS PRESENTE NOS DRAFTS -->
-    <section>
-      <div class="section-header">
-        <h2>Campeões Mais Disputados (Draft)</h2>
-      </div>
-      <div id="grid-campeoes" class="champions-grid"></div>
     </section>
 
   </main>
@@ -476,30 +408,70 @@
     <p>AMANTES DA NISSINHA © 2026 · TODOS OS DIREITOS RESERVADOS</p>
   </footer>
 
-  <!-- SCRIPT DE DADOS E ORDENAÇÃO -->
+  <!-- IMPORTA AS PARTIDAS E PROCESSA AUTOMATICAMENTE -->
+  <script src="dados-partidas.js"></script>
   <script>
-    const statsJogadores = [
-      { nick: "Jotaeme",  jogos: 3, vitorias: 2, abates: 74, mortes: 27, assistencias: 28, totalCs: 887, totalMinutos: 116.17 },
-      { nick: "Max",      jogos: 1, vitorias: 0, abates: 4,  mortes: 23, assistencias: 26, totalCs: 158, totalMinutos: 43.33 },
-      { nick: "Igor",     jogos: 0, vitorias: 0, abates: 0,  mortes: 0,  assistencias: 0,  totalCs: 0,   totalMinutos: 0 },
-      { nick: "Leuxz",    jogos: 3, vitorias: 0, abates: 11, mortes: 34, assistencias: 38, totalCs: 203, totalMinutos: 116.17 },
-      { nick: "Chico",    jogos: 3, vitorias: 2, abates: 30, mortes: 22, assistencias: 32, totalCs: 828, totalMinutos: 116.17 },
-      { nick: "Galado",   jogos: 2, vitorias: 1, abates: 25, mortes: 18, assistencias: 22, totalCs: 556, totalMinutos: 72.83 },
-      { nick: "China",    jogos: 3, vitorias: 2, abates: 14, mortes: 42, assistencias: 39, totalCs: 287, totalMinutos: 116.17 },
-      { nick: "Kall",     jogos: 3, vitorias: 2, abates: 15, mortes: 33, assistencias: 48, totalCs: 343, totalMinutos: 116.17 },
-      { nick: "Ryan",     jogos: 3, vitorias: 1, abates: 18, mortes: 32, assistencias: 58, totalCs: 346, totalMinutos: 116.17 },
-      { nick: "Pancada",  jogos: 2, vitorias: 1, abates: 17, mortes: 16, assistencias: 32, totalCs: 334, totalMinutos: 72.83 },
-      { nick: "Deimos",   jogos: 3, vitorias: 1, abates: 55, mortes: 37, assistencias: 43, totalCs: 784, totalMinutos: 116.17 },
-      { nick: "Nando",    jogos: 0, vitorias: 0, abates: 0,  mortes: 0,  assistencias: 0,  totalCs: 0,   totalMinutos: 0 },
-      { nick: "Complete", jogos: 0, vitorias: 0, abates: 0,  mortes: 0,  assistencias: 0,  totalCs: 0,   totalMinutos: 0 }
-    ];
+    function converterDuracaoParaMinutos(duracaoStr) {
+      if (!duracaoStr) return 0;
+      const partes = duracaoStr.split(":");
+      if (partes.length === 2) {
+        return parseInt(partes[0]) + (parseInt(partes[1]) / 60);
+      }
+      return 0;
+    }
 
-    const statsCampeoes = [
-      { nome: "A definir", picks: 0, bans: 0, vitorias: 0, totalJogosTorneio: 0 },
-      { nome: "A definir", picks: 0, bans: 0, vitorias: 0, totalJogosTorneio: 0 },
-      { nome: "A definir", picks: 0, bans: 0, vitorias: 0, totalJogosTorneio: 0 },
-      { nome: "A definir", picks: 0, bans: 0, vitorias: 0, totalJogosTorneio: 0 }
-    ];
+    function processarEstatisticasTorneio() {
+      const mapaJogadores = {};
+      const mvpContagem = {};
+
+      if (typeof partidas !== "undefined" && Array.isArray(partidas)) {
+        partidas.forEach(p => {
+          // Conta MVP
+          if (p.mvp) {
+            const mvpTrim = p.mvp.trim();
+            mvpContagem[mvpTrim] = (mvpContagem[mvpTrim] || 0) + 1;
+          }
+
+          const duracaoMin = converterDuracaoParaMinutos(p.duracao);
+          const lados = [p.timeAzul, p.timeVermelho];
+
+          lados.forEach(time => {
+            if (time.jogadores) {
+              time.jogadores.forEach(j => {
+                const nick = j.nick ? j.nick.trim() : "";
+                // Ignora o "Complete" nas estatísticas gerais
+                if (!nick || nick === "Complete") return;
+
+                if (!mapaJogadores[nick]) {
+                  mapaJogadores[nick] = {
+                    nick: nick,
+                    jogos: 0,
+                    vitorias: 0,
+                    abates: 0,
+                    mortes: 0,
+                    assistencias: 0,
+                    visao: 0,
+                    totalCs: 0,
+                    totalMinutos: 0
+                  };
+                }
+
+                mapaJogadores[nick].jogos += 1;
+                if (time.venceu) mapaJogadores[nick].vitorias += 1;
+                mapaJogadores[nick].abates += j.k || 0;
+                mapaJogadores[nick].mortes += j.d || 0;
+                mapaJogadores[nick].assistencias += j.a || 0;
+                mapaJogadores[nick].visao += j.visao || 0;
+                mapaJogadores[nick].totalCs += j.cs || 0;
+                mapaJogadores[nick].totalMinutos += duracaoMin;
+              });
+            }
+          });
+        });
+      }
+
+      return { listaJogadores: Object.values(mapaJogadores), mvpContagem };
+    }
 
     let colunaOrdenacao = "kda";
     let ordemCrescente = false;
@@ -515,81 +487,70 @@
       return j.totalCs / j.totalMinutos;
     }
 
-    function renderizarLideres() {
+    function renderizarLideres(listaJogadores, mvpContagem) {
       const container = document.getElementById('cards-lideres');
-      const comJogos = statsJogadores.filter(j => j.jogos > 0);
 
-      if (comJogos.length === 0) {
-        container.innerHTML = `
-          <div class="leader-card">
-            <span class="leader-label">Maior KDA</span>
-            <div class="leader-name">Aguardando jogos</div>
-            <div class="leader-metric">Sem partidas registradas</div>
-          </div>
-          <div class="leader-card">
-            <span class="leader-label">Rei dos Abates</span>
-            <div class="leader-name">Aguardando jogos</div>
-            <div class="leader-metric">Sem partidas registradas</div>
-          </div>
-          <div class="leader-card">
-            <span class="leader-label">Garçom (Assistências)</span>
-            <div class="leader-name">Aguardando jogos</div>
-            <div class="leader-metric">Sem partidas registradas</div>
-          </div>
-          <div class="leader-card">
-            <span class="leader-label">Rei do Farm (CS/Min)</span>
-            <div class="leader-name">Aguardando jogos</div>
-            <div class="leader-metric">Sem partidas registradas</div>
-          </div>
-          <div class="leader-card">
-            <span class="leader-label">Morre Mais</span>
-            <div class="leader-name">Aguardando jogos</div>
-            <div class="leader-metric">Sem partidas registradas</div>
-          </div>
-        `;
+      if (listaJogadores.length === 0) {
+        container.innerHTML = `<div class="leader-card"><div class="leader-name">Aguardando jogos</div></div>`;
         return;
       }
 
-      const topKda = [...comJogos].sort((a, b) => calcularKDA(b) - calcularKDA(a))[0];
-      const topKills = [...comJogos].sort((a, b) => b.abates - a.abates)[0];
-      const topAssists = [...comJogos].sort((a, b) => b.assistencias - a.assistencias)[0];
-      const topCs = [...comJogos].sort((a, b) => calcularCSMin(b) - calcularCSMin(a))[0];
-      const topDeaths = [...comJogos].sort((a, b) => b.mortes - a.mortes)[0];
-      const mediaMortes = (topDeaths.mortes / topDeaths.jogos).toFixed(1);
+      const topKda = [...listaJogadores].sort((a, b) => calcularKDA(b) - calcularKDA(a))[0];
+      const topKills = [...listaJogadores].sort((a, b) => b.abates - a.abates)[0];
+      const topAssists = [...listaJogadores].sort((a, b) => b.assistencias - a.assistencias)[0];
+      const topVisao = [...listaJogadores].sort((a, b) => b.visao - a.visao)[0];
+      const topCs = [...listaJogadores].sort((a, b) => calcularCSMin(b) - calcularCSMin(a))[0];
+      const topDeaths = [...listaJogadores].sort((a, b) => b.mortes - a.mortes)[0];
+      const mediaMortes = topDeaths ? (topDeaths.mortes / topDeaths.jogos).toFixed(1) : 0;
+
+      let reiMvp = { nick: "Nenhum", qtd: 0 };
+      Object.entries(mvpContagem).forEach(([nick, qtd]) => {
+        if (qtd > reiMvp.qtd) reiMvp = { nick, qtd };
+      });
 
       container.innerHTML = `
+        <div class="leader-card gold-card">
+          <span class="leader-label">★ Mais MVPs</span>
+          <div class="leader-name">${reiMvp.nick}</div>
+          <div class="leader-metric">${reiMvp.qtd} vez(es) MVP</div>
+        </div>
         <div class="leader-card">
           <span class="leader-label">Maior KDA</span>
-          <div class="leader-name">${topKda.nick}</div>
-          <div class="leader-metric">${calcularKDA(topKda).toFixed(2)} de KDA</div>
+          <div class="leader-name">${topKda ? topKda.nick : 'N/D'}</div>
+          <div class="leader-metric">${topKda ? calcularKDA(topKda).toFixed(2) : 0} de KDA</div>
         </div>
         <div class="leader-card">
           <span class="leader-label">Rei dos Abates</span>
-          <div class="leader-name">${topKills.nick}</div>
-          <div class="leader-metric">${topKills.abates} abates totais</div>
+          <div class="leader-name">${topKills ? topKills.nick : 'N/D'}</div>
+          <div class="leader-metric">${topKills ? topKills.abates : 0} abates totais</div>
         </div>
         <div class="leader-card">
-          <span class="leader-label">Garçom (Assistências)</span>
-          <div class="leader-name">${topAssists.nick}</div>
-          <div class="leader-metric">${topAssists.assistencias} assistências</div>
+          <span class="leader-label">Garçom (Assist.)</span>
+          <div class="leader-name">${topAssists ? topAssists.nick : 'N/D'}</div>
+          <div class="leader-metric">${topAssists ? topAssists.assistencias : 0} assistências</div>
+        </div>
+        <div class="leader-card">
+          <span class="leader-label">Visão de Jogo</span>
+          <div class="leader-name">${topVisao ? topVisao.nick : 'N/D'}</div>
+          <div class="leader-metric">${topVisao ? topVisao.visao : 0} placar total</div>
         </div>
         <div class="leader-card">
           <span class="leader-label">Rei do Farm</span>
-          <div class="leader-name">${topCs.nick}</div>
-          <div class="leader-metric">${calcularCSMin(topCs).toFixed(1)} CS/min</div>
+          <div class="leader-name">${topCs ? topCs.nick : 'N/D'}</div>
+          <div class="leader-metric">${topCs ? calcularCSMin(topCs).toFixed(1) : 0} CS/min</div>
         </div>
         <div class="leader-card">
           <span class="leader-label">Morre Mais</span>
-          <div class="leader-name">${topDeaths.nick}</div>
-          <div class="leader-metric">${topDeaths.mortes} mortes (${mediaMortes}/jogo)</div>
+          <div class="leader-name">${topDeaths ? topDeaths.nick : 'N/D'}</div>
+          <div class="leader-metric">${topDeaths ? topDeaths.mortes : 0} mortes (${mediaMortes}/jogo)</div>
         </div>
       `;
     }
 
-    function renderizarTabela() {
+    function renderizarTabela(listaJogadores) {
       const tbody = document.getElementById('tabela-jogadores');
 
-      const ordenados = [...statsJogadores].sort((a, b) => {
+      const ordenados = listaJogadores.sort((a, b) => {
         let valA, valB;
         if (colunaOrdenacao === "kda") {
           valA = calcularKDA(a);
@@ -608,10 +569,15 @@
         return ordemCrescente ? valA - valB : valB - valA;
       });
 
+      if (ordenados.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; color: var(--text-muted); padding: 24px;">Nenhum jogador com partidas registradas.</td></tr>`;
+        return;
+      }
+
       tbody.innerHTML = ordenados.map((j, idx) => {
-        const kdaVal = j.jogos === 0 ? "-" : calcularKDA(j).toFixed(2);
-        const csMinVal = (j.jogos === 0 || j.totalMinutos === 0) ? "-" : calcularCSMin(j).toFixed(1);
-        const winrate = j.jogos === 0 ? "0%" : Math.round((j.vitorias / j.jogos) * 100) + "%";
+        const kdaVal = calcularKDA(j).toFixed(2);
+        const csMinVal = calcularCSMin(j).toFixed(1);
+        const winrate = Math.round((j.vitorias / j.jogos) * 100) + "%";
         const rankClass = idx === 0 ? "top-1" : idx === 1 ? "top-2" : idx === 2 ? "top-3" : "";
 
         return `
@@ -624,43 +590,9 @@
             <td class="num">${j.abates}</td>
             <td class="num">${j.mortes}</td>
             <td class="num">${j.assistencias}</td>
+            <td class="num" style="color: var(--gold); font-weight: 600;">${j.visao}</td>
             <td class="num">${csMinVal}</td>
           </tr>
-        `;
-      }).join('');
-    }
-
-    function renderizarCampeoes() {
-      const container = document.getElementById('grid-campeoes');
-      container.innerHTML = statsCampeoes.map(c => {
-        const presenca = c.totalJogosTorneio === 0
-          ? "0%"
-          : Math.round(((c.picks + c.bans) / c.totalJogosTorneio) * 100) + "%";
-        const winrate = c.picks === 0
-          ? "-"
-          : Math.round((c.vitorias / c.picks) * 100) + "%";
-
-        return `
-          <div class="champ-card">
-            <div class="champ-header">
-              <span class="champ-name">${c.nome}</span>
-              <span class="champ-presence">${presenca} Presença</span>
-            </div>
-            <div class="champ-bars">
-              <div class="champ-stat">
-                <span class="champ-stat-label">Picks</span>
-                <span class="champ-stat-val">${c.picks}</span>
-              </div>
-              <div class="champ-stat">
-                <span class="champ-stat-label">Bans</span>
-                <span class="champ-stat-val">${c.bans}</span>
-              </div>
-              <div class="champ-stat">
-                <span class="champ-stat-label">Winrate</span>
-                <span class="champ-stat-val">${winrate}</span>
-              </div>
-            </div>
-          </div>
         `;
       }).join('');
     }
@@ -674,14 +606,15 @@
           colunaOrdenacao = col;
           ordemCrescente = col === "nick";
         }
-        renderizarTabela();
+        const { listaJogadores } = processarEstatisticasTorneio();
+        renderizarTabela(listaJogadores);
       });
     });
 
     document.addEventListener('DOMContentLoaded', () => {
-      renderizarLideres();
-      renderizarTabela();
-      renderizarCampeoes();
+      const { listaJogadores, mvpContagem } = processarEstatisticasTorneio();
+      renderizarLideres(listaJogadores, mvpContagem);
+      renderizarTabela(listaJogadores);
     });
   </script>
 </body>

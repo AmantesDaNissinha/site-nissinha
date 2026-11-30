@@ -14,11 +14,11 @@
       --bg-body: #0b0c0e;
       --bg-surface: #14161a;
       --bg-card: #1c1f26;
-      --bg-card-hover: #252932;
       --primary: #e62429;
-      --primary-hover: #ff3338;
       --gold: #f59e0b;
-      --green: #10b981;
+      --blue: #3b82f6;
+      --yellow: #eab308;
+      --purple: #a855f7;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
       --border: #2a2e37;
@@ -144,9 +144,6 @@
     }
 
     .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       border-left: 4px solid var(--primary);
       padding-left: 14px;
       margin-bottom: 24px;
@@ -159,70 +156,53 @@
       text-transform: uppercase;
     }
 
-    .section-hint {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* CARDS DE LÍDERES */
+    /* GRID DE LÍDERES */
     .leaders-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
     }
 
     .leader-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 20px;
+      padding: 22px;
       position: relative;
       overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
     }
 
-    .leader-card::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background-color: var(--primary);
+    .leader-card:hover {
+      transform: translateY(-3px);
     }
 
-    .leader-card.gold-card::after {
-      background-color: var(--gold);
-    }
-
-    .leader-label {
+    .leader-title {
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: var(--primary);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .leader-card.gold-card .leader-label {
-      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .leader-name {
       font-family: 'Oswald', sans-serif;
-      font-size: 1.5rem;
+      font-size: 1.8rem;
       font-weight: 700;
-      color: #fff;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
     }
 
-    .leader-metric {
+    .leader-sub {
       font-size: 0.85rem;
       color: var(--text-muted);
-      margin-top: 4px;
     }
 
-    /* TABELA DE RANKING INDIVIDUAL */
-    .table-wrapper {
+    /* TABELA DE RANKING */
+    .ranking-container {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -232,81 +212,59 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 780px;
-    }
-
-    thead {
-      background-color: var(--bg-card);
-      border-bottom: 1px solid var(--border);
+      min-width: 700px;
     }
 
     th {
       padding: 14px 16px;
       text-align: left;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
       color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
       cursor: pointer;
       user-select: none;
       transition: color 0.2s;
     }
 
     th:hover {
-      color: var(--primary);
+      color: #fff;
     }
 
     th.num, td.num {
       text-align: center;
     }
 
-    tbody tr {
+    td {
+      padding: 14px 16px;
       border-bottom: 1px solid var(--border);
-      transition: background-color 0.15s;
+      font-size: 0.92rem;
     }
 
-    tbody tr:last-child {
+    tbody tr:last-child td {
       border-bottom: none;
     }
 
     tbody tr:hover {
-      background-color: var(--bg-card-hover);
+      background-color: var(--bg-card);
     }
 
-    td {
-      padding: 14px 16px;
-      font-size: 0.92rem;
-    }
-
-    .rank-pos {
-      font-family: 'Oswald', sans-serif;
+    .player-row-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-weight: 700;
-      color: var(--text-muted);
     }
 
-    .rank-pos.top-1 { color: var(--gold); }
-    .rank-pos.top-2 { color: #e5e7eb; }
-    .rank-pos.top-3 { color: #d97706; }
-
-    .player-cell {
-      font-weight: 700;
-      color: #fff;
+    .player-row-cell img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      object-fit: cover;
+      object-position: center top;
+      background-color: var(--primary);
     }
 
-    .kda-highlight {
-      font-family: 'Oswald', sans-serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--primary);
-    }
-
-    .kda-split {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    /* FOOTER */
     footer {
       border-top: 1px solid var(--border);
       padding: 32px 20px;
@@ -357,265 +315,229 @@
   <!-- BANNER -->
   <section class="page-banner">
     <div class="page-banner-inner">
-      <h1>Estatísticas do Torneio</h1>
-      <p>Desempenho individual dos jogadores e estatísticas de draft</p>
+      <h1>Estatísticas da Competição</h1>
+      <p>Desempenho individual e líderes das estatísticas da temporada</p>
     </div>
   </section>
 
   <!-- CONTEÚDO PRINCIPAL -->
   <main>
-
-    <!-- LÍDERES EM DESTAQUE -->
+    <!-- LÍDERES COM CORES E EMOJIS -->
     <section>
       <div class="section-header">
-        <h2>Líderes</h2>
+        <h2>Líderes em Destaque</h2>
       </div>
-      <div id="cards-lideres" class="leaders-grid"></div>
+      <div class="leaders-grid">
+        
+        <!-- Mais MVPs -->
+        <div class="leader-card" style="border-left: 4px solid var(--gold);">
+          <div class="leader-title" style="color: var(--gold);">⭐ Mais MVPs</div>
+          <div class="leader-name" id="lider-mvp">-</div>
+          <div class="leader-sub" id="lider-mvp-sub">-</div>
+        </div>
+
+        <!-- Maior KDA -->
+        <div class="leader-card" style="border-left: 4px solid var(--primary);">
+          <div class="leader-title" style="color: var(--primary);">⚔️ Maior KDA</div>
+          <div class="leader-name" id="lider-kda">-</div>
+          <div class="leader-sub" id="lider-kda-sub">-</div>
+        </div>
+
+        <!-- Rei dos Abates -->
+        <div class="leader-card" style="border-left: 4px solid #f97316;">
+          <div class="leader-title" style="color: #f97316;">🗡️ Rei dos Abates</div>
+          <div class="leader-name" id="lider-abates">-</div>
+          <div class="leader-sub" id="lider-abates-sub">-</div>
+        </div>
+
+        <!-- Assistências (Garçom) -->
+        <div class="leader-card" style="border-left: 4px solid var(--blue);">
+          <div class="leader-title" style="color: var(--blue);">🤝 Garçom (Assist.)</div>
+          <div class="leader-name" id="lider-assist">-</div>
+          <div class="leader-sub" id="lider-assist-sub">-</div>
+        </div>
+
+        <!-- Visão de Jogo -->
+        <div class="leader-card" style="border-left: 4px solid var(--yellow);">
+          <div class="leader-title" style="color: var(--yellow);">👁️ Visão de Jogo</div>
+          <div class="leader-name" id="lider-visao">-</div>
+          <div class="leader-sub" id="lider-visao-sub">-</div>
+        </div>
+
+        <!-- Rei do Farm -->
+        <div class="leader-card" style="border-left: 4px solid #10b981;">
+          <div class="leader-title" style="color: #10b981;">💰 Rei do Farm</div>
+          <div class="leader-name" id="lider-farm">-</div>
+          <div class="leader-sub" id="lider-farm-sub">-</div>
+        </div>
+
+        <!-- Morre Mais -->
+        <div class="leader-card" style="border-left: 4px solid var(--purple);">
+          <div class="leader-title" style="color: var(--purple);">💀 Morre Mais</div>
+          <div class="leader-name" id="lider-morre">-</div>
+          <div class="leader-sub" id="lider-morre-sub">-</div>
+        </div>
+
+      </div>
     </section>
 
-    <!-- RANKING GERAL DE JOGADORES -->
+    <!-- RANKING INDIVIDUAL -->
     <section>
       <div class="section-header">
         <h2>Ranking Individual</h2>
-        <span class="section-hint">Clique no cabeçalho da coluna para ordenar</span>
       </div>
-
-      <div class="table-wrapper">
-        <table>
+      <div class="ranking-container">
+        <table id="tabela-ranking">
           <thead>
             <tr>
-              <th class="num">#</th>
-              <th data-sort="nick">Jogador</th>
-              <th class="num" data-sort="jogos">Jogos</th>
-              <th class="num" data-sort="vitorias">Vitórias</th>
-              <th class="num" data-sort="kda">KDA ▾</th>
-              <th class="num" data-sort="abates">Abates</th>
-              <th class="num" data-sort="mortes">Mortes</th>
-              <th class="num" data-sort="assistencias">Assist.</th>
-              <th class="num" data-sort="visao">Visão</th>
-              <th class="num" data-sort="csMin">CS/Min</th>
+              <th onclick="ordenarTabela(0)">#</th>
+              <th onclick="ordenarTabela(1)">Jogador</th>
+              <th onclick="ordenarTabela(2)" class="num">Jogos</th>
+              <th onclick="ordenarTabela(3)" class="num">Vitórias</th>
+              <th onclick="ordenarTabela(4)" class="num">KDA</th>
+              <th onclick="ordenarTabela(5)" class="num">Abates</th>
+              <th onclick="ordenarTabela(6)" class="num">Mortes</th>
+              <th onclick="ordenarTabela(7)" class="num">Assist.</th>
+              <th onclick="ordenarTabela(8)" class="num">Visão</th>
+              <th onclick="ordenarTabela(9)" class="num">CS/Min</th>
             </tr>
           </thead>
-          <tbody id="tabela-jogadores"></tbody>
+          <tbody id="corpo-ranking">
+            <!-- Preenchido via JavaScript -->
+          </tbody>
         </table>
       </div>
     </section>
-
   </main>
 
-  <!-- RODAPÉ -->
   <footer>
     <p>AMANTES DA NISSINHA © 2026 · TODOS OS DIREITOS RESERVADOS</p>
   </footer>
 
-  <!-- IMPORTA AS PARTIDAS E PROCESSA AUTOMATICAMENTE -->
   <script src="dados-partidas.js"></script>
   <script>
-    function converterDuracaoParaMinutos(duracaoStr) {
-      if (!duracaoStr) return 0;
-      const partes = duracaoStr.split(":");
-      if (partes.length === 2) {
-        return parseInt(partes[0]) + (parseInt(partes[1]) / 60);
-      }
-      return 0;
-    }
+    const listaNicksEst = ["Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China", "Kall", "Ryan", "Pancada", "Deimos", "Nando"];
 
-    function processarEstatisticasTorneio() {
-      const mapaJogadores = {};
-      const mvpContagem = {};
+    function calcularEstatisticas() {
+      const mapa = {};
+      listaNicksEst.forEach(nick => {
+        mapa[nick] = {
+          nick,
+          jogos: 0,
+          vitorias: 0,
+          k: 0,
+          d: 0,
+          a: 0,
+          visao: 0,
+          csTotal: 0,
+          mvps: 0
+        };
+      });
 
-      if (typeof partidas !== "undefined" && Array.isArray(partidas)) {
+      if (typeof partidas !== "undefined") {
         partidas.forEach(p => {
           // Conta MVP
-          if (p.mvp) {
-            const mvpTrim = p.mvp.trim();
-            mvpContagem[mvpTrim] = (mvpContagem[mvpTrim] || 0) + 1;
+          if (p.mvp && mapa[p.mvp]) {
+            mapa[p.mvp].mvps += 1;
           }
 
-          const duracaoMin = converterDuracaoParaMinutos(p.duracao);
-          const lados = [p.timeAzul, p.timeVermelho];
+          const lados = [
+            { time: p.timeAzul, venceu: p.timeAzul.venceu },
+            { time: p.timeVermelho, venceu: p.timeVermelho.venceu }
+          ];
 
-          lados.forEach(time => {
-            if (time.jogadores) {
-              time.jogadores.forEach(j => {
-                const nick = j.nick ? j.nick.trim() : "";
-                // Ignora o "Complete" nas estatísticas gerais
-                if (!nick || nick === "Complete") return;
+          lados.forEach(l => {
+            l.time.jogadores.forEach(reg => {
+              const nick = reg.nick;
+              if (!mapa[nick]) return;
 
-                if (!mapaJogadores[nick]) {
-                  mapaJogadores[nick] = {
-                    nick: nick,
-                    jogos: 0,
-                    vitorias: 0,
-                    abates: 0,
-                    mortes: 0,
-                    assistencias: 0,
-                    visao: 0,
-                    totalCs: 0,
-                    totalMinutos: 0
-                  };
-                }
-
-                mapaJogadores[nick].jogos += 1;
-                if (time.venceu) mapaJogadores[nick].vitorias += 1;
-                mapaJogadores[nick].abates += j.k || 0;
-                mapaJogadores[nick].mortes += j.d || 0;
-                mapaJogadores[nick].assistencias += j.a || 0;
-                mapaJogadores[nick].visao += j.visao || 0;
-                mapaJogadores[nick].totalCs += j.cs || 0;
-                mapaJogadores[nick].totalMinutos += duracaoMin;
-              });
-            }
+              mapa[nick].jogos += 1;
+              if (l.venceu) mapa[nick].vitorias += 1;
+              mapa[nick].k += reg.k || 0;
+              mapa[nick].d += reg.d || 0;
+              mapa[nick].a += reg.a || 0;
+              mapa[nick].visao += reg.visao || 0;
+              mapa[nick].csTotal += reg.cs || 0;
+            });
           });
         });
       }
 
-      return { listaJogadores: Object.values(mapaJogadores), mvpContagem };
-    }
-
-    let colunaOrdenacao = "kda";
-    let ordemCrescente = false;
-
-    function calcularKDA(j) {
-      if (j.jogos === 0) return 0;
-      const divisor = j.mortes === 0 ? 1 : j.mortes;
-      return (j.abates + j.assistencias) / divisor;
-    }
-
-    function calcularCSMin(j) {
-      if (j.jogos === 0 || j.totalMinutos === 0) return 0;
-      return j.totalCs / j.totalMinutos;
-    }
-
-    function renderizarLideres(listaJogadores, mvpContagem) {
-      const container = document.getElementById('cards-lideres');
-
-      if (listaJogadores.length === 0) {
-        container.innerHTML = `<div class="leader-card"><div class="leader-name">Aguardando jogos</div></div>`;
-        return;
-      }
-
-      const topKda = [...listaJogadores].sort((a, b) => calcularKDA(b) - calcularKDA(a))[0];
-      const topKills = [...listaJogadores].sort((a, b) => b.abates - a.abates)[0];
-      const topAssists = [...listaJogadores].sort((a, b) => b.assistencias - a.assistencias)[0];
-      const topVisao = [...listaJogadores].sort((a, b) => b.visao - a.visao)[0];
-      const topCs = [...listaJogadores].sort((a, b) => calcularCSMin(b) - calcularCSMin(a))[0];
-      const topDeaths = [...listaJogadores].sort((a, b) => b.mortes - a.mortes)[0];
-      const mediaMortes = topDeaths ? (topDeaths.mortes / topDeaths.jogos).toFixed(1) : 0;
-
-      let reiMvp = { nick: "Nenhum", qtd: 0 };
-      Object.entries(mvpContagem).forEach(([nick, qtd]) => {
-        if (qtd > reiMvp.qtd) reiMvp = { nick, qtd };
+      return Object.values(mapa).map(j => {
+        const kda = j.d > 0 ? ((j.k + j.a) / j.d).toFixed(2) : (j.k + j.a).toFixed(2);
+        const winrate = j.jogos > 0 ? Math.round((j.vitorias / j.jogos) * 100) : 0;
+        const csMin = j.jogos > 0 ? (j.csTotal / (j.jogos * 25)).toFixed(1) : "0.0"; // estimativa de cs/min
+        return { ...j, kda: parseFloat(kda), winrate, csMin };
       });
-
-      container.innerHTML = `
-        <div class="leader-card gold-card">
-          <span class="leader-label">★ Mais MVPs</span>
-          <div class="leader-name">${reiMvp.nick}</div>
-          <div class="leader-metric">${reiMvp.qtd} vez(es) MVP</div>
-        </div>
-        <div class="leader-card">
-          <span class="leader-label">Maior KDA</span>
-          <div class="leader-name">${topKda ? topKda.nick : 'N/D'}</div>
-          <div class="leader-metric">${topKda ? calcularKDA(topKda).toFixed(2) : 0} de KDA</div>
-        </div>
-        <div class="leader-card">
-          <span class="leader-label">Rei dos Abates</span>
-          <div class="leader-name">${topKills ? topKills.nick : 'N/D'}</div>
-          <div class="leader-metric">${topKills ? topKills.abates : 0} abates totais</div>
-        </div>
-        <div class="leader-card">
-          <span class="leader-label">Garçom (Assist.)</span>
-          <div class="leader-name">${topAssists ? topAssists.nick : 'N/D'}</div>
-          <div class="leader-metric">${topAssists ? topAssists.assistencias : 0} assistências</div>
-        </div>
-        <div class="leader-card">
-          <span class="leader-label">Visão de Jogo</span>
-          <div class="leader-name">${topVisao ? topVisao.nick : 'N/D'}</div>
-          <div class="leader-metric">${topVisao ? topVisao.visao : 0} placar total</div>
-        </div>
-        <div class="leader-card">
-          <span class="leader-label">Rei do Farm</span>
-          <div class="leader-name">${topCs ? topCs.nick : 'N/D'}</div>
-          <div class="leader-metric">${topCs ? calcularCSMin(topCs).toFixed(1) : 0} CS/min</div>
-        </div>
-        <div class="leader-card">
-          <span class="leader-label">Morre Mais</span>
-          <div class="leader-name">${topDeaths ? topDeaths.nick : 'N/D'}</div>
-          <div class="leader-metric">${topDeaths ? topDeaths.mortes : 0} mortes (${mediaMortes}/jogo)</div>
-        </div>
-      `;
     }
 
-    function renderizarTabela(listaJogadores) {
-      const tbody = document.getElementById('tabela-jogadores');
+    function renderizarEstatisticas() {
+      const dados = calcularEstatisticas();
 
-      const ordenados = listaJogadores.sort((a, b) => {
-        let valA, valB;
-        if (colunaOrdenacao === "kda") {
-          valA = calcularKDA(a);
-          valB = calcularKDA(b);
-        } else if (colunaOrdenacao === "csMin") {
-          valA = calcularCSMin(a);
-          valB = calcularCSMin(b);
-        } else if (colunaOrdenacao === "nick") {
-          return ordemCrescente
-            ? a.nick.localeCompare(b.nick)
-            : b.nick.localeCompare(a.nick);
-        } else {
-          valA = a[colunaOrdenacao];
-          valB = b[colunaOrdenacao];
-        }
-        return ordemCrescente ? valA - valB : valB - valA;
-      });
+      if (dados.length === 0) return;
 
-      if (ordenados.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; color: var(--text-muted); padding: 24px;">Nenhum jogador com partidas registradas.</td></tr>`;
-        return;
-      }
+      // Definir Líderes
+      const mvpLider = [...dados].sort((a, b) => b.mvps - a.mvps)[0];
+      const kdaLider = [...dados].filter(j => j.jogos > 0).sort((a, b) => b.kda - a.kda)[0];
+      const abateLider = [...dados].sort((a, b) => b.k - a.k)[0];
+      const assistLider = [...dados].sort((a, b) => b.a - a.a)[0];
+      const visaoLider = [...dados].sort((a, b) => b.visao - a.visao)[0];
+      const farmLider = [...dados].filter(j => j.jogos > 0).sort((a, b) => parseFloat(b.csMin) - parseFloat(a.csMin))[0];
+      const morreLider = [...dados].sort((a, b) => b.d - a.d)[0];
 
-      tbody.innerHTML = ordenados.map((j, idx) => {
-        const kdaVal = calcularKDA(j).toFixed(2);
-        const csMinVal = calcularCSMin(j).toFixed(1);
-        const winrate = Math.round((j.vitorias / j.jogos) * 100) + "%";
-        const rankClass = idx === 0 ? "top-1" : idx === 1 ? "top-2" : idx === 2 ? "top-3" : "";
+      // Preencher Cards
+      document.getElementById('lider-mvp').textContent = mvpLider && mvpLider.mvps > 0 ? mvpLider.nick : "Nenhum";
+      document.getElementById('lider-mvp-sub').textContent = mvpLider && mvpLider.mvps > 0 ? `${mvpLider.mvps} vez(es) MVP` : "Sem registro";
+
+      document.getElementById('lider-kda').textContent = kdaLider && kdaLider.jogos > 0 ? kdaLider.nick : "-";
+      document.getElementById('lider-kda-sub').textContent = kdaLider && kdaLider.jogos > 0 ? `${kdaLider.kda} de KDA` : "Sem jogos";
+
+      document.getElementById('lider-abates').textContent = abateLider && abateLider.k > 0 ? abateLider.nick : "-";
+      document.getElementById('lider-abates-sub').textContent = abateLider ? `${abateLider.k} abates totais` : "-";
+
+      document.getElementById('lider-assist').textContent = assistLider && assistLider.a > 0 ? assistLider.nick : "-";
+      document.getElementById('lider-assist-sub').textContent = assistLider ? `${assistLider.a} assistências` : "-";
+
+      document.getElementById('lider-visao').textContent = visaoLider && visaoLider.visao > 0 ? visaoLider.nick : "-";
+      document.getElementById('lider-visao-sub').textContent = visaoLider ? `${visaoLider.visao} placar total` : "-";
+
+      document.getElementById('lider-farm').textContent = farmLider && farmLider.jogos > 0 ? farmLider.nick : "-";
+      document.getElementById('lider-farm-sub').textContent = farmLider && farmLider.jogos > 0 ? `${farmLider.csMin} CS/min` : "-";
+
+      document.getElementById('lider-morre').textContent = morreLider && morreLider.d > 0 ? morreLider.nick : "-";
+      document.getElementById('lider-morre-sub').textContent = morreLider ? `${morreLider.d} mortes` : "-";
+
+      // Ordenar e preencher a Tabela de Ranking (por KDA inicialmente)
+      dados.sort((a, b) => b.kda - a.kda);
+
+      const tbody = document.getElementById('corpo-ranking');
+      tbody.innerHTML = dados.map((j, index) => {
+        const foto = `${j.nick.toLowerCase()}.png`;
+        const corKda = j.kda >= 3 ? 'var(--primary)' : 'var(--text-main)';
 
         return `
           <tr>
-            <td class="num rank-pos ${rankClass}">${idx + 1}º</td>
-            <td class="player-cell">${j.nick}</td>
+            <td><strong>${index + 1}º</strong></td>
+            <td>
+              <div class="player-row-cell">
+                <img src="${foto}" alt="${j.nick}" onerror="this.style.display='none'">
+                <span>${j.nick}</span>
+              </div>
+            </td>
             <td class="num">${j.jogos}</td>
-            <td class="num">${j.vitorias} <span class="kda-split">(${winrate})</span></td>
-            <td class="num kda-highlight">${kdaVal}</td>
-            <td class="num">${j.abates}</td>
-            <td class="num">${j.mortes}</td>
-            <td class="num">${j.assistencias}</td>
-            <td class="num" style="color: var(--gold); font-weight: 600;">${j.visao}</td>
-            <td class="num">${csMinVal}</td>
+            <td class="num">${j.vitorias} (${j.winrate}%)</td>
+            <td class="num" style="color: ${corKda}; font-weight: 700;">${j.kda}</td>
+            <td class="num">${j.k}</td>
+            <td class="num">${j.d}</td>
+            <td class="num">${j.a}</td>
+            <td class="num">${j.visao}</td>
+            <td class="num">${j.csMin}</td>
           </tr>
         `;
       }).join('');
     }
 
-    document.querySelectorAll('th[data-sort]').forEach(th => {
-      th.addEventListener('click', () => {
-        const col = th.dataset.sort;
-        if (colunaOrdenacao === col) {
-          ordemCrescente = !ordemCrescente;
-        } else {
-          colunaOrdenacao = col;
-          ordemCrescente = col === "nick";
-        }
-        const { listaJogadores } = processarEstatisticasTorneio();
-        renderizarTabela(listaJogadores);
-      });
-    });
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const { listaJogadores, mvpContagem } = processarEstatisticasTorneio();
-      renderizarLideres(listaJogadores, mvpContagem);
-      renderizarTabela(listaJogadores);
-    });
+    document.addEventListener('DOMContentLoaded', renderizarEstatisticas);
   </script>
 </body>
 </html>

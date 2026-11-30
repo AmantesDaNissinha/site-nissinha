@@ -84,7 +84,7 @@
     nav ul {
       display: flex;
       list-style: none;
-      gap: 22px;
+      gap: 20px;
     }
 
     nav a {
@@ -495,7 +495,7 @@
       nav ul {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 14px;
+        gap: 12px;
       }
       .lanes-grid {
         grid-template-columns: 1fr;
@@ -519,6 +519,7 @@
           <li><a href="partidas.html">Partidas</a></li>
           <li><a href="draft.html">Draft</a></li>
           <li><a href="estatisticas.html">Estatísticas</a></li>
+          <li><a href="clipes.html">Clipes</a></li>
           <li><a href="hall-of-nissinha.html" class="hall-link">Hall of Nissinha</a></li>
         </ul>
       </nav>
@@ -589,8 +590,7 @@
       { nick: "Ryan",     partidas: 3, kda: "2.38", winrate: "33%", foto: "ryan.png" },
       { nick: "Pancada",  partidas: 2, kda: "3.06", winrate: "50%", foto: "pancada.png" },
       { nick: "Deimos",   partidas: 3, kda: "2.65", winrate: "33%", foto: "deimos.png" },
-      { nick: "Nando",    partidas: 0, kda: "-",    winrate: "-",   foto: "nando.png" },
-      { nick: "Complete", partidas: 0, kda: "-",    winrate: "-",   foto: "complete.png" }
+      { nick: "Nando",    partidas: 0, kda: "-",    winrate: "-",   foto: "nando.png" }
     ];
 
     const LANES_ORDEM = ["TOP", "JUNGLE", "MID", "ADC", "SUP"];
@@ -772,7 +772,7 @@
               <div class="lane-highlight-box">
                 <span class="lane-highlight-label">Mais Jogou na Rota</span>
                 <span class="lane-highlight-val">${maisJogou ? maisJogou.nick : "-"}</span>
-                <span class="lane-highlight-sub">${maisJogou ? maisJogou.jogos + " jogo(s)" : "Sem dados"}</span>
+                <span class="lane-highlight-sub">${maisJogox ? maisJogou.jogos + " jogo(s)" : "Sem dados"}</span>
               </div>
 
               <div class="lane-highlight-box">

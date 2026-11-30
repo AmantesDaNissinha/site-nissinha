@@ -557,7 +557,7 @@
     <section>
       <div class="section-header">
         <h2>Elenco & Campeão Favorito</h2>
-        <span class="section-hint">Role e campeão mais jogados calculados automaticamente</span>
+        <span class="section-hint">Estatísticas calculadas automaticamente com base nas partidas</span>
       </div>
       <div id="grid-jogadores" class="players-grid"></div>
     </section>
@@ -580,21 +580,7 @@
   <!-- IMPORTA AS PARTIDAS -->
   <script src="dados-partidas.js"></script>
   <script>
-    const jogadoresBase = [
-      { nick: "Jotaeme",  partidas: 3, kda: "3.78", winrate: "67%", foto: "jotaeme.png" },
-      { nick: "Max",      partidas: 1, kda: "1.30", winrate: "0%",  foto: "max.png" },
-      { nick: "Igor",     partidas: 0, kda: "-",    winrate: "-",   foto: "igor.png" },
-      { nick: "Leuxz",    partidas: 3, kda: "1.44", winrate: "0%",  foto: "leuxz.png" },
-      { nick: "Chico",    partidas: 3, kda: "2.82", winrate: "67%", foto: "chico.png" },
-      { nick: "Galado",   partidas: 2, kda: "2.61", winrate: "50%", foto: "galado.png" },
-      { nick: "China",    partidas: 3, kda: "1.26", winrate: "67%", foto: "china.png" },
-      { nick: "Kall",     partidas: 3, kda: "1.91", winrate: "67%", foto: "kall.png" },
-      { nick: "Ryan",     partidas: 3, kda: "2.38", winrate: "33%", foto: "ryan.png" },
-      { nick: "Pancada",  partidas: 2, kda: "3.06", winrate: "50%", foto: "pancada.png" },
-      { nick: "Deimos",   partidas: 3, kda: "2.65", winrate: "33%", foto: "deimos.png" },
-      { nick: "Nando",    partidas: 0, kda: "-",    winrate: "-",   foto: "nando.png" },
-      { nick: "Complete", partidas: 3, kda: "3.22", winrate: "67%", foto: "complete.png" }
-    ];
+    const listaNicks = ["Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China", "Kall", "Ryan", "Pancada", "Deimos", "Nando", "Complete"];
 
     const LANES_ORDEM = ["TOP", "JUNGLE", "MID", "ADC", "SUP"];
     const LANES_NOMES = {
@@ -613,87 +599,124 @@
     }
 
     function analisarDadosTorneio() {
-      const mapaJogadores = {};
-      const mapaCampeoes = {};
+      const estatisticasJogadores = {};
       const mapaLanes = { TOP: {}, JUNGLE: {}, MID: {}, ADC: {}, SUP: {} };
+
+      listaNicks.forEach(nick => {
+        estatisticasJogadores[nick] = {
+          nick: nick,
+          jogos: 0,
+          vitorias: 0,
+          somaK: 0,
+          somaD: 0,
+          somaA: 0,
+          rotas: {},
+          campeoes: {}
+        };
+      });
 
       if (typeof partidas !== "undefined") {
         partidas.forEach(p => {
-          const lados = [p.timeAzul, p.timeVermelho];
-          lados.forEach(time => {
-            time.jogadores.forEach(reg => {
-              if (!reg.rota) return;
-              const rota = reg.rota.toUpperCase();
+          const lados = [
+            { time: p.timeAzul, venceu: p.timeAzul.venceu },
+            { time: p.timeVermelho, venceu: p.timeVermelho.venceu }
+          ];
+
+          lados.forEach(l => {
+            l.time.jogadores.forEach(reg => {
               const nick = reg.nick;
-              const champ = reg.campeao;
-
-              // Contagem de rotas por jogador
-              if (!mapaJogadores[nick]) mapaJogadores[nick] = {};
-              mapaJogadores[nick][rota] = (mapaJogadores[nick][rota] || 0) + 1;
-
-              // Contagem de campeões por jogador
-              if (champ) {
-                if (!mapaCampeoes[nick]) mapaCampeoes[nick] = {};
-                mapaCampeoes[nick][champ] = (mapaCampeoes[nick][champ] || 0) + 1;
+              if (!estatisticasJogadores[nick]) {
+                estatisticasJogadores[nick] = { nick: nick, jogos: 0, vitorias: 0, somaK: 0, somaD: 0, somaA: 0, rotas: {}, campeoes: {} };
               }
 
-              // Contagem de lanes
-              if (mapaLanes[rota]) {
-                if (!mapaLanes[rota][nick]) {
-                  mapaLanes[rota][nick] = { nick: nick, jogos: 0, vitorias: 0, k: 0, d: 0, a: 0 };
+              const est = estatisticasJogadores[nick];
+              est.jogos += 1;
+              if (l.venceu) est.vitorias += 1;
+              est.somaK += reg.k || 0;
+              est.somaD += reg.d || 0;
+              est.somaA += reg.a || 0;
+
+              // Contagem de rotas
+              if (reg.rota) {
+                const rota = reg.rota.toUpperCase();
+                est.rotas[rota] = (est.rotas[rota] || 0) + 1;
+
+                // Contagem de lanes gerais
+                if (mapaLanes[rota]) {
+                  if (!mapaLanes[rota][nick]) {
+                    mapaLanes[rota][nick] = { nick: nick, jogos: 0, vitorias: 0, k: 0, d: 0, a: 0 };
+                  }
+                  mapaLanes[rota][nick].jogos += 1;
+                  if (l.venceu) mapaLanes[rota][nick].vitorias += 1;
+                  mapaLanes[rota][nick].k += reg.k || 0;
+                  mapaLanes[rota][nick].d += reg.d || 0;
+                  mapaLanes[rota][nick].a += reg.a || 0;
                 }
-                mapaLanes[rota][nick].jogos += 1;
-                if (time.venceu) mapaLanes[rota][nick].vitorias += 1;
-                mapaLanes[rota][nick].k += reg.k || 0;
-                mapaLanes[rota][nick].d += reg.d || 0;
-                mapaLanes[rota][nick].a += reg.a || 0;
+              }
+
+              // Contagem de campeões
+              if (reg.campeao) {
+                est.campeoes[reg.campeao] = (est.campeoes[reg.campeao] || 0) + 1;
               }
             });
           });
         });
       }
 
-      return { mapaJogadores, mapaCampeoes, mapaLanes };
-    }
-
-    function obterResumoJogador(nick, mapaJogadores, mapaCampeoes) {
-      // Análise de rotas
-      const contagemRotas = mapaJogadores[nick];
-      let roleFavorita = "SEM JOGOS";
-      let textoHistorico = "Nenhuma partida";
-      let todasRotas = [];
-
-      if (contagemRotas) {
-        const entradasRotas = Object.entries(contagemRotas).sort((a, b) => b[1] - a[1]);
-        const maiorQtdR = entradasRotas[0][1];
-        const empatadasR = entradasRotas.filter(e => e[1] === maiorQtdR).map(e => e[0]);
-
-        roleFavorita = empatadasR.length === 1 ? empatadasR[0] : empatadasR.join(" / ");
-        textoHistorico = entradasRotas.map(([rota, qtd]) => `${rota} (${qtd})`).join(" · ");
-        todasRotas = entradasRotas.map(e => e[0]);
-      }
-
-      // Análise de campeão favorito
-      const contagemAmps = mapaCampeoes[nick];
-      let campeaoFavorito = "Nenhum";
-      if (contagemAmps) {
-        const entradasAmps = Object.entries(contagemAmps).sort((a, b) => b[1] - a[1]);
-        campeaoFavorito = entradasAmps[0][0]; // Pega o campeão mais jogado
-      }
-
-      return { roleFavorita, textoHistorico, todasRotas, campeaoFavorito };
+      return { estatisticasJogadores, mapaLanes };
     }
 
     function renderizarJogadores() {
       const container = document.getElementById('grid-jogadores');
-      const { mapaJogadores, mapaCampeoes } = analisarDadosTorneio();
+      const { estatisticasJogadores } = analisarDadosTorneio();
 
-      const enriquecidos = jogadoresBase.map(j => {
-        const info = obterResumoJogador(j.nick, mapaJogadores, mapaCampeoes);
-        return { ...j, ...info };
+      const jogadoresProcessados = listaNicks.map(nick => {
+        const est = estatisticasJogadores[nick];
+        const jogos = est.jogos;
+        const vitorias = est.vitorias;
+        const winrate = jogos > 0 ? Math.round((vitorias / jogos) * 100) + "%" : "-";
+        const winrateNum = jogos > 0 ? (vitorias / jogos) * 100 : -1;
+        
+        // KDA médio
+        const kdaMedio = est.somaD > 0 
+          ? ((est.somaK + est.somaA) / est.somaD).toFixed(2) 
+          : (jogos > 0 ? (est.somaK + est.somaA).toFixed(2) : "-");
+
+        // Role favorita
+        let roleFavorita = "SEM JOGOS";
+        let textoHistorico = "Nenhuma partida";
+        let todasRotas = [];
+        if (Object.keys(est.rotas).length > 0) {
+          const entradasRotas = Object.entries(est.rotas).sort((a, b) => b[1] - a[1]);
+          const maiorQtd = entradasRotas[0][1];
+          const empatadas = entradasRotas.filter(e => e[1] === maiorQtd).map(e => e[0]);
+          roleFavorita = empatadas.length === 1 ? empatadas[0] : empatadas.join(" / ");
+          textoHistorico = entradasRotas.map(([rota, qtd]) => `${rota} (${qtd})`).join(" · ");
+          todasRotas = entradasRotas.map(e => e[0]);
+        }
+
+        // Campeão favorito
+        let campeaoFavorito = "Nenhum";
+        if (Object.keys(est.campeoes).length > 0) {
+          const entradasAmps = Object.entries(est.campeoes).sort((a, b) => b[1] - a[1]);
+          campeaoFavorito = entradasAmps[0][0];
+        }
+
+        return {
+          nick,
+          jogos,
+          kda: kdaMedio,
+          winrate,
+          winrateNum,
+          roleFavorita,
+          textoHistorico,
+          todasRotas,
+          campeaoFavorito,
+          foto: `${nick.toLowerCase()}.png`
+        };
       });
 
-      const filtrados = enriquecidos.filter(j => {
+      const filtrados = jogadoresProcessados.filter(j => {
         const bateRota =
           rotaSelecionada === "TODOS" ||
           j.roleFavorita.includes(rotaSelecionada) ||
@@ -709,9 +732,7 @@
 
       container.innerHTML = filtrados.map(jogador => {
         const iniciais = obterIniciais(jogador.nick);
-        const avatarConteudo = jogador.foto
-          ? `<img src="${jogador.foto}" alt="${jogador.nick}" onerror="this.parentElement.textContent='${iniciais}'">`
-          : iniciais;
+        const avatarConteudo = `<img src="${jogador.foto}" alt="${jogador.nick}" onerror="this.parentElement.textContent='${iniciais}'">`;
 
         return `
           <a href="detalhes-jogador.html?nick=${encodeURIComponent(jogador.nick)}" class="player-card">
@@ -726,7 +747,7 @@
             <div class="player-stats">
               <div class="stat-item">
                 <span class="stat-label">Jogos</span>
-                <span class="stat-val">${jogador.partidas}</span>
+                <span class="stat-val">${jogador.jogos}</span>
               </div>
               <div class="stat-item">
                 <span class="stat-label">KDA</span>
@@ -734,7 +755,7 @@
               </div>
               <div class="stat-item">
                 <span class="stat-label">Winrate</span>
-                <span class="stat-val">${jogador.winrate}</span>
+                <span class="stat-val" style="color: ${jogador.winrateNum >= 50 ? 'var(--green)' : (jogador.winrateNum === 0 ? 'var(--red-side)' : 'inherit')};">${jogador.winrate}</span>
               </div>
             </div>
 

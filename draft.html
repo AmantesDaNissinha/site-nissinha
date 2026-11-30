@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Draft · AMANTES DA NISSINHA</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-body: #0b0c0e;
+      --bg-surface: #14161a;
+      --bg-card: #1c1f26;
+      --bg-card-hover: #252932;
+      --primary: #e62429;
+      --primary-hover: #ff3338;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2a2e37;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* NAVBAR */
+    header {
+      background-color: rgba(11, 12, 14, 0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 22px;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--primary);
+    }
+
+    nav a.hall-link {
+      color: var(--gold);
+    }
+
+    nav a.hall-link:hover {
+      opacity: 0.85;
+    }
+
+    /* PAGE BANNER */
+    .page-banner {
+      background: linear-gradient(180deg, rgba(230, 36, 41, 0.14) 0%, rgba(11, 12, 14, 1) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 20px;
+    }
+
+    .page-banner-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .page-banner h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.4rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .page-banner p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .search-input {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      min-width: 240px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* CONTAINER PRINCIPAL */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-left: 4px solid var(--primary);
+      padding-left: 14px;
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .section-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* CARDS DE DESTAQUE DO DRAFT */
+    .leaders-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .leaders-grid {
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      }
+    }
+
+    .leader-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .leader-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: var(--primary);
+    }
+
+    .leader-champ-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      background-color: var(--bg-card);
+      flex-shrink: 0;
+    }
+
+    .leader-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .leader-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .leader-metric {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* TABELA DO DRAFT */
+    .table-wrapper {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 740px;
+    }
+
+    thead {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.2s;
+    }
+
+    th:hover {
+      color: var(--primary);
+    }
+
+    th.num, td.num {
+      text-align: center;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.15s;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: var(--bg-card-hover);
+    }
+
+    td {
+      padding: 12px 16px;
+      font-size: 0.92rem;
+    }
+
+    .champ-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .champ-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      background-color: var(--bg-card);
+    }
+
+    .presence-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background-color: rgba(230, 36, 41, 0.15);
+      color: var(--primary);
+    }
+
+    .wr-good { color: var(--green); font-weight: 700; }
+    .wr-bad  { color: var(--text-muted); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        height: auto;
+        padding: 14px 20px;
+        gap: 12px;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGAÇÃO -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Logo Amantes da Nissinha" class="brand-logo">
+        <span>AMANTES DA NISSINHA</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="jogadores.html">Jogadores</a></li>
+          <li><a href="partidas.html">Partidas</a></li>
+          <li><a href="draft.html" class="active">Draft</a></li>
+          <li><a href="estatisticas.html">Estatísticas</a></li>
+          <li><a href="hall-of-nissinha.html" class="hall-link">Hall of Nissinha</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BANNER -->
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <div>
+        <h1>Estatísticas de Draft</h1>
+        <p id="subtitulo-draft">Campeões mais pickados, banidos e presença no torneio</p>
+      </div>
+      <input type="text" id="busca-campeao" class="search-input" placeholder="Buscar campeão...">
+    </div>
+  </section>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main>
+    <!-- DESTAQUES DO DRAFT -->
+    <section>
+      <div class="section-header">
+        <h2>Destaques do Meta</h2>
+      </div>
+      <div id="cards-destaques" class="leaders-grid"></div>
+    </section>
+
+    <!-- TABELA COMPLETA DE CAMPEÕES -->
+    <section>
+      <div class="section-header">
+        <h2>Todos os Campeões no Draft</h2>
+        <span class="section-hint">Clique no cabeçalho da coluna para ordenar</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th data-sort="nome">Campeão</th>
+              <th class="num" data-sort="presenca">Presença ▾</th>
+              <th class="num" data-sort="picks">Picks</th>
+              <th class="num" data-sort="bans">Bans</th>
+              <th class="num" data-sort="vitorias">Vitórias</th>
+              <th class="num" data-sort="winrate">Winrate</th>
+              <th class="num" data-sort="kda">KDA Médio</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-draft"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <p>AMANTES DA NISSINHA © 2026 · TODOS OS DIREITOS RESERVADOS</p>
+  </footer>
+
+  <!-- IMPORTA AS PARTIDAS E CALCULA TUDO SOZINHO -->
+  <script src="dados-partidas.js"></script>
+  <script>
+    const EXCECOES_DDRAGON = {
+      "Aurelion Sol": "AurelionSol",
+      "Lee Sin": "LeeSin",
+      "Rek'Sai": "RekSai",
+      "Kai'sa": "Kaisa",
+      "Kai'Sa": "Kaisa",
+      "Xin Zhao": "XinZhao",
+      "Master Yi": "MasterYi",
+      "Miss Fortune": "MissFortune",
+      "Twisted Fate": "TwistedFate",
+      "Tahm Kench": "TahmKench",
+      "Jarvan IV": "JarvanIV",
+      "Dr. Mundo": "DrMundo",
+      "Kha'Zix": "Khazix",
+      "Vel'Koz": "Velkoz",
+      "Cho'Gath": "Chogath",
+      "Kog'Maw": "KogMaw",
+      "Nunu & Willump": "Nunu",
+      "Renata Glasc": "Renata",
+      "K'Sante": "KSante",
+      "Bel'Veth": "Belveth",
+      "Wukong": "MonkeyKing",
+      "LeBlanc": "Leblanc"
+    };
+
+    function obterIconeCampeao(nome) {
+      const slug = EXCECOES_DDRAGON[nome] || nome.replace(/[^a-zA-Z0-9]/g, '');
+      return `https://ddragon.leagueoflegends.com/cdn/14.23.1/img/champion/${slug}.png`;
+    }
+
+    function processarDraft() {
+      const mapa = {};
+      const totalJogos = typeof partidas !== "undefined" ? partidas.length : 0;
+
+      if (totalJogos > 0) {
+        partidas.forEach(p => {
+          // Contabiliza Bans
+          if (Array.isArray(p.bans)) {
+            p.bans.forEach(nomeBan => {
+              if (!nomeBan || nomeBan === "A definir") return;
+              if (!mapa[nomeBan]) {
+                mapa[nomeBan] = { nome: nomeBan, picks: 0, bans: 0, vitorias: 0, k: 0, d: 0, a: 0 };
+              }
+              mapa[nomeBan].bans += 1;
+            });
+          }
+
+          // Contabiliza Picks e Stats
+          [p.timeAzul, p.timeVermelho].forEach(time => {
+            time.jogadores.forEach(j => {
+              if (!j.campeao || j.campeao === "A definir") return;
+              if (!mapa[j.campeao]) {
+                mapa[j.campeao] = { nome: j.campeao, picks: 0, bans: 0, vitorias: 0, k: 0, d: 0, a: 0 };
+              }
+              mapa[j.campeao].picks += 1;
+              if (time.venceu) mapa[j.campeao].vitorias += 1;
+              mapa[j.campeao].k += j.k || 0;
+              mapa[j.campeao].d += j.d || 0;
+              mapa[j.campeao].a += j.a || 0;
+            });
+          });
+        });
+      }
+
+      const lista = Object.values(mapa).map(c => {
+        const totalAparicoes = c.picks + c.bans;
+        const presenca = totalJogos > 0 ? Math.round((totalAparicoes / totalJogos) * 100) : 0;
+        const winrate = c.picks > 0 ? Math.round((c.vitorias / c.picks) * 100) : -1;
+        const kda = c.picks > 0 ? (c.k + c.a) / (c.d || 1) : -1;
+        return { ...c, totalAparicoes, presenca, winrate, kda };
+      });
+
+      return { lista, totalJogos };
+    }
+
+    let colunaOrdenacao = "presenca";
+    let ordemCrescente = false;
+    let termoBusca = "";
+
+    function renderizarDestaques(lista, totalJogos) {
+      const container = document.getElementById('cards-destaques');
+      document.getElementById('subtitulo-draft').textContent =
+        `Campeões mais pickados, banidos e presença em ${totalJogos} partida(s) registrada(s)`;
+
+      if (lista.length === 0) {
+        container.innerHTML = `<p style="color: var(--text-muted);">Nenhum campeão registrado ainda.</p>`;
+        return;
+      }
+
+      const topPresenca = [...lista].sort((a, b) => b.totalAparicoes - a.totalAparicoes || b.picks - a.picks)[0];
+      const topPick = [...lista].sort((a, b) => b.picks - a.picks || b.vitorias - a.vitorias)[0];
+      const topBan = [...lista].filter(c => c.bans > 0).sort((a, b) => b.bans - a.bans)[0];
+      const topWinrate = [...lista].filter(c => c.picks > 0).sort((a, b) => b.winrate - a.winrate || b.picks - a.picks)[0];
+
+      const criarCard = (titulo, camp, metrica) => {
+        if (!camp) {
+          return `
+            <div class="leader-card">
+              <div>
+                <span class="leader-label">${titulo}</span>
+                <div class="leader-name">Nenhum</div>
+                <div class="leader-metric">${metrica}</div>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="leader-card">
+            <img src="${obterIconeCampeao(camp.nome)}" alt="${camp.nome}" class="leader-champ-icon" onerror="this.style.display='none'">
+            <div>
+              <span class="leader-label">${titulo}</span>
+              <div class="leader-name">${camp.nome}</div>
+              <div class="leader-metric">${metrica}</div>
+            </div>
+          </div>
+        `;
+      };
+
+      container.innerHTML = [
+        criarCard("Maior Presença", topPresenca, `${topPresenca.presenca}% (${topPresenca.picks}P / ${topPresenca.bans}B)`),
+        criarCard("Mais Pickado", topPick, `${topPick.picks} pick(s) · ${topPick.winrate}% WR`),
+        criarCard("Mais Banido", topBan, topBan ? `${topBan.bans} ban(s)` : "Nenhum ban registrado"),
+        criarCard("Maior Winrate", topWinrate, topWinrate ? `${topWinrate.winrate}% (${topWinrate.vitorias}V - ${topWinrate.picks - topWinrate.vitorias}D)` : "-")
+      ].join('');
+    }
+
+    function renderizarTabela(lista) {
+      const tbody = document.getElementById('tabela-draft');
+
+      const filtrados = lista.filter(c =>
+        c.nome.toLowerCase().includes(termoBusca.toLowerCase())
+      );
+
+      const ordenados = [...filtrados].sort((a, b) => {
+        if (colunaOrdenacao === "nome") {
+          return ordemCrescente
+            ? a.nome.localeCompare(b.nome)
+            : b.nome.localeCompare(a.nome);
+        }
+        const valA = a[colunaOrdenacao];
+        const valB = b[colunaOrdenacao];
+        if (valA === valB) return b.picks - a.picks;
+        return ordemCrescente ? valA - valB : valB - valA;
+      });
+
+      tbody.innerHTML = ordenados.map((c, idx) => {
+        const wrTexto = c.picks === 0 ? "-" : `${c.winrate}%`;
+        const wrClasse = c.winrate >= 50 ? "wr-good" : "wr-bad";
+        const kdaTexto = c.picks === 0 ? "-" : c.kda.toFixed(2);
+
+        return `
+          <tr>
+            <td class="num" style="color: var(--text-muted); font-family: 'Oswald', sans-serif; font-weight: 700;">${idx + 1}º</td>
+            <td>
+              <div class="champ-cell">
+                <img src="${obterIconeCampeao(c.nome)}" alt="${c.nome}" class="champ-icon" onerror="this.style.display='none'">
+                <span>${c.nome}</span>
+              </div>
+            </td>
+            <td class="num"><span class="presence-badge">${c.presenca}%</span></td>
+            <td class="num"><strong>${c.picks}</strong></td>
+            <td class="num">${c.bans}</td>
+            <td class="num">${c.vitorias}</td>
+            <td class="num ${wrClasse}">${wrTexto}</td>
+            <td class="num" style="color: var(--primary); font-weight: 700;">${kdaTexto}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const { lista, totalJogos } = processarDraft();
+      renderizarDestaques(lista, totalJogos);
+      renderizarTabela(lista);
+
+      document.querySelectorAll('th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const col = th.dataset.sort;
+          if (colunaOrdenacao === col) {
+            ordemCrescente = !ordemCrescente;
+          } else {
+            colunaOrdenacao = col;
+            ordemCrescente = col === "nome";
+          }
+          renderizarTabela(lista);
+        });
+      });
+
+      document.getElementById('busca-campeao').addEventListener('input', (e) => {
+        termoBusca = e.target.value;
+        renderizarTabela(lista);
+      });
+    });
+  </script>
+</body>
+</html>

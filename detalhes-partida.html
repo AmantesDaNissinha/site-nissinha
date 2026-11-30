@@ -84,7 +84,7 @@
     nav ul {
       display: flex;
       list-style: none;
-      gap: 22px;
+      gap: 20px;
     }
 
     nav a {
@@ -102,6 +102,10 @@
 
     nav a.hall-link {
       color: var(--gold);
+    }
+
+    nav a.hall-link:hover {
+      opacity: 0.85;
     }
 
     main {
@@ -269,6 +273,7 @@
       text-align: center;
       color: var(--text-muted);
       font-size: 0.85rem;
+      margin-top: 40px;
     }
 
     @media (max-width: 768px) {
@@ -281,7 +286,7 @@
       nav ul {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 14px;
+        gap: 12px;
       }
       .hero-teams {
         grid-template-columns: 1fr;
@@ -306,6 +311,7 @@
           <li><a href="partidas.html" class="active">Partidas</a></li>
           <li><a href="draft.html">Draft</a></li>
           <li><a href="estatisticas.html">Estatísticas</a></li>
+          <li><a href="clipes.html">Clipes</a></li>
           <li><a href="hall-of-nissinha.html" class="hall-link">Hall of Nissinha</a></li>
         </ul>
       </nav>

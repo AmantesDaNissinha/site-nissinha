@@ -85,6 +85,8 @@
       display: flex;
       list-style: none;
       gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
     nav a {
@@ -522,6 +524,7 @@
           <li><a href="draft.html">Draft</a></li>
           <li><a href="estatisticas.html">Estatísticas</a></li>
           <li><a href="clipes.html">Clipes</a></li>
+          <li><a href="youtube.html">YouTube</a></li>
           <li><a href="hall-of-nissinha.html" class="hall-link">Hall of Nissinha</a></li>
         </ul>
       </nav>
@@ -580,7 +583,6 @@
   <!-- IMPORTA AS PARTIDAS -->
   <script src="dados-partidas.js"></script>
   <script>
-    // 'Complete' foi removido da lista de nicks do elenco principal
     const listaNicks = ["Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China", "Kall", "Ryan", "Pancada", "Deimos", "Nando"];
 
     const LANES_ORDEM = ["TOP", "JUNGLE", "MID", "ADC", "SUP"];
@@ -626,7 +628,6 @@
           lados.forEach(l => {
             l.time.jogadores.forEach(reg => {
               const nick = reg.nick;
-              // Se o jogador não estiver na lista principal do elenco (ex: Complete), ignoramos nos cards
               if (!estatisticasJogadores[nick]) return;
 
               const est = estatisticasJogadores[nick];
@@ -636,12 +637,10 @@
               est.somaD += reg.d || 0;
               est.somaA += reg.a || 0;
 
-              // Contagem de rotas
               if (reg.rota) {
                 const rota = reg.rota.toUpperCase();
                 est.rotas[rota] = (est.rotas[rota] || 0) + 1;
 
-                // Contagem de lanes gerais
                 if (mapaLanes[rota]) {
                   if (!mapaLanes[rota][nick]) {
                     mapaLanes[rota][nick] = { nick: nick, jogos: 0, vitorias: 0, k: 0, d: 0, a: 0 };
@@ -654,7 +653,6 @@
                 }
               }
 
-              // Contagem de campeões
               if (reg.campeao) {
                 est.campeoes[reg.campeao] = (est.campeoes[reg.campeao] || 0) + 1;
               }
@@ -677,12 +675,10 @@
         const winrate = jogos > 0 ? Math.round((vitorias / jogos) * 100) + "%" : "-";
         const winrateNum = jogos > 0 ? (vitorias / jogos) * 100 : -1;
         
-        // KDA médio
         const kdaMedio = est.somaD > 0 
           ? ((est.somaK + est.somaA) / est.somaD).toFixed(2) 
           : (jogos > 0 ? (est.somaK + est.somaA).toFixed(2) : "-");
 
-        // Role favorita
         let roleFavorita = "SEM JOGOS";
         let textoHistorico = "Nenhuma partida";
         let todasRotas = [];
@@ -695,7 +691,6 @@
           todasRotas = entradasRotas.map(e => e[0]);
         }
 
-        // Campeão favorito
         let campeaoFavorito = "Nenhum";
         if (Object.keys(est.campeoes).length > 0) {
           const entradasAmps = Object.entries(est.campeoes).sort((a, b) => b[1] - a[1]);
@@ -785,7 +780,7 @@
 
         const melhorKdaObj = [...listaJogadores]
           .filter(j => (j.k + j.d + j.a) > 0)
-          .sort((a, b) => ((b.k + b.a) / (b.d || 1)) - ((a.k + a.a) / (b.d || 1)))[0];
+          .sort((a, b) => ((b.k + b.a) / (b.d || 1)) - ((a.k + a.a) / (a.d || 1)))[0];
 
         const linhasTabela = listaJogadores.map(j => {
           const wr = j.jogos > 0 ? Math.round((j.vitorias / j.jogos) * 100) + "%" : "0%";

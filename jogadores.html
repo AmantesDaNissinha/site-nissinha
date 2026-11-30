@@ -230,7 +230,7 @@
       gap: 20px;
     }
 
-    /* CARD DO JOGADOR */
+    /* CARD DO JOGADOR (AGORA É UM LINK CLICÁVEL) */
     .player-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
@@ -239,6 +239,8 @@
       transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
       display: flex;
       flex-direction: column;
+      color: inherit;
+      text-decoration: none;
     }
 
     .player-card:hover {
@@ -531,7 +533,7 @@
     <div class="page-banner-inner">
       <div>
         <h1>Jogadores Inscritos</h1>
-        <p>Role favorita baseada nas rotas jogadas e desempenho por lane · 13 Participantes</p>
+        <p>Clique em qualquer jogador para ver o perfil completo e histórico detalhado</p>
       </div>
 
       <div class="controls">
@@ -575,7 +577,7 @@
     <p>AMANTES DA NISSINHA © 2026 · TODOS OS DIREITOS RESERVADOS</p>
   </footer>
 
-  <!-- IMPORTA AS PARTIDAS PARA CALCULAR AS ROTAS AUTOMATICAMENTE -->
+  <!-- IMPORTA AS PARTIDAS -->
   <script src="dados-partidas.js"></script>
   <script>
     const jogadoresBase = [
@@ -690,7 +692,7 @@
           : iniciais;
 
         return `
-          <article class="player-card">
+          <a href="detalhes-jogador.html?nick=${encodeURIComponent(jogador.nick)}" class="player-card">
             <div class="player-top">
               <div class="player-avatar">${avatarConteudo}</div>
               <div class="player-info">
@@ -718,7 +720,7 @@
               <span>Rotas jogadas:</span>
               <strong>${jogador.textoHistorico}</strong>
             </div>
-          </article>
+          </a>
         `;
       }).join('');
     }

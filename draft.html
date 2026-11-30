@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Draft · AMANTES DA NISSINHA</title>
+  <title>Estatísticas de Draft · AMANTES DA NISSINHA</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +19,7 @@
       --primary-hover: #ff3338;
       --gold: #f59e0b;
       --green: #10b981;
+      --red-side: #ef4444;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
       --border: #2a2e37;
@@ -84,7 +85,7 @@
     nav ul {
       display: flex;
       list-style: none;
-      gap: 22px;
+      gap: 20px;
     }
 
     nav a {
@@ -162,7 +163,7 @@
       padding: 40px 20px;
       display: flex;
       flex-direction: column;
-      gap: 48px;
+      gap: 50px;
     }
 
     .section-header {
@@ -186,20 +187,20 @@
       color: var(--text-muted);
     }
 
-    /* CARDS DE DESTAQUE DO DRAFT */
-    .leaders-grid {
+    /* DESTAQUES DO META (CARDS) */
+    .meta-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
     }
 
-    @media (max-width: 960px) {
-      .leaders-grid {
-        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    @media (max-width: 1024px) {
+      .meta-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       }
     }
 
-    .leader-card {
+    .meta-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -207,11 +208,11 @@
       position: relative;
       overflow: hidden;
       display: flex;
-      align-items: center;
-      gap: 14px;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .leader-card::after {
+    .meta-card::after {
       content: "";
       position: absolute;
       top: 0;
@@ -221,41 +222,50 @@
       background-color: var(--primary);
     }
 
-    .leader-champ-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      object-fit: cover;
-      background-color: var(--bg-card);
-      flex-shrink: 0;
-    }
-
-    .leader-label {
+    .meta-label {
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
       color: var(--primary);
-      display: block;
-      margin-bottom: 2px;
     }
 
-    .leader-name {
+    .meta-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .meta-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .meta-info {
+      overflow: hidden;
+    }
+
+    .meta-name {
       font-family: 'Oswald', sans-serif;
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 700;
       color: #fff;
-      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .leader-metric {
-      font-size: 0.84rem;
+    .meta-metric {
+      font-size: 0.82rem;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
-    /* TABELA DO DRAFT */
+    /* TABELA DE CAMPEÕES */
     .table-wrapper {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
@@ -266,7 +276,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 740px;
+      min-width: 760px;
     }
 
     thead {
@@ -309,40 +319,45 @@
     }
 
     td {
-      padding: 12px 16px;
+      padding: 14px 16px;
       font-size: 0.92rem;
     }
+
+    .rank-pos {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .rank-pos.top-1 { color: var(--gold); }
+    .rank-pos.top-2 { color: #e5e7eb; }
+    .rank-pos.top-3 { color: #d97706; }
 
     .champ-cell {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-weight: 700;
       color: #fff;
     }
 
-    .champ-icon {
-      width: 34px;
-      height: 34px;
+    .champ-cell img {
+      width: 32px;
+      height: 32px;
       border-radius: 6px;
-      border: 1px solid var(--border);
       object-fit: cover;
       background-color: var(--bg-card);
     }
 
     .presence-badge {
       display: inline-block;
-      padding: 3px 10px;
+      padding: 3px 8px;
       border-radius: 4px;
-      font-family: 'Oswald', sans-serif;
+      font-size: 0.8rem;
       font-weight: 700;
-      font-size: 0.95rem;
       background-color: rgba(230, 36, 41, 0.15);
       color: var(--primary);
     }
-
-    .wr-good { color: var(--green); font-weight: 700; }
-    .wr-bad  { color: var(--text-muted); }
 
     /* FOOTER */
     footer {
@@ -364,7 +379,7 @@
       nav ul {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 14px;
+        gap: 12px;
       }
     }
   </style>
@@ -385,6 +400,7 @@
           <li><a href="partidas.html">Partidas</a></li>
           <li><a href="draft.html" class="active">Draft</a></li>
           <li><a href="estatisticas.html">Estatísticas</a></li>
+          <li><a href="clipes.html">Clipes</a></li>
           <li><a href="hall-of-nissinha.html" class="hall-link">Hall of Nissinha</a></li>
         </ul>
       </nav>
@@ -396,23 +412,26 @@
     <div class="page-banner-inner">
       <div>
         <h1>Estatísticas de Draft</h1>
-        <p id="subtitulo-draft">Campeões mais pickados, banidos e presença no torneio</p>
+        <p id="subtitulo-banner">Campeões mais pickados, banidos e presença no torneio</p>
       </div>
-      <input type="text" id="busca-campeao" class="search-input" placeholder="Buscar campeão...">
+      <div>
+        <input type="text" id="busca-campeao" class="search-input" placeholder="Buscar campeão...">
+      </div>
     </div>
   </section>
 
   <!-- CONTEÚDO PRINCIPAL -->
   <main>
-    <!-- DESTAQUES DO DRAFT -->
+
+    <!-- DESTAQUES DO META -->
     <section>
       <div class="section-header">
         <h2>Destaques do Meta</h2>
       </div>
-      <div id="cards-destaques" class="leaders-grid"></div>
+      <div id="cards-meta" class="meta-grid"></div>
     </section>
 
-    <!-- TABELA COMPLETA DE CAMPEÕES -->
+    <!-- TABELA GERAL DE CAMPEÕES NO DRAFT -->
     <section>
       <div class="section-header">
         <h2>Todos os Campeões no Draft</h2>
@@ -425,18 +444,19 @@
             <tr>
               <th class="num">#</th>
               <th data-sort="nome">Campeão</th>
-              <th class="num" data-sort="presenca">Presença ▾</th>
+              <th class="num" data-sort="presencaPct">Presença ▾</th>
               <th class="num" data-sort="picks">Picks</th>
               <th class="num" data-sort="bans">Bans</th>
               <th class="num" data-sort="vitorias">Vitórias</th>
               <th class="num" data-sort="winrate">Winrate</th>
-              <th class="num" data-sort="kda">KDA Médio</th>
+              <th class="num" data-sort="kdaMedioNum">KDA Médio</th>
             </tr>
           </thead>
-          <tbody id="tabela-draft"></tbody>
+          <tbody id="tabela-campeoes"></tbody>
         </table>
       </div>
     </section>
+
   </main>
 
   <!-- RODAPÉ -->
@@ -444,201 +464,262 @@
     <p>AMANTES DA NISSINHA © 2026 · TODOS OS DIREITOS RESERVADOS</p>
   </footer>
 
-  <!-- IMPORTA AS PARTIDAS E CALCULA TUDO SOZINHO -->
+  <!-- SCRIPT DE PROCESSAMENTO DE DADOS DE DRAFT -->
   <script src="dados-partidas.js"></script>
   <script>
     const EXCECOES_DDRAGON = {
-      "Aurelion Sol": "AurelionSol",
-      "Lee Sin": "LeeSin",
-      "Rek'Sai": "RekSai",
-      "Kai'sa": "Kaisa",
-      "Kai'Sa": "Kaisa",
-      "Xin Zhao": "XinZhao",
-      "Master Yi": "MasterYi",
-      "Miss Fortune": "MissFortune",
-      "Twisted Fate": "TwistedFate",
-      "Tahm Kench": "TahmKench",
-      "Jarvan IV": "JarvanIV",
-      "Dr. Mundo": "DrMundo",
-      "Kha'Zix": "Khazix",
-      "Vel'Koz": "Velkoz",
-      "Cho'Gath": "Chogath",
-      "Kog'Maw": "KogMaw",
-      "Nunu & Willump": "Nunu",
-      "Renata Glasc": "Renata",
-      "K'Sante": "KSante",
-      "Bel'Veth": "Belveth",
-      "Wukong": "MonkeyKing",
-      "LeBlanc": "Leblanc"
+      "yuumi": "Yuumi",
+      "aurelion sol": "AurelionSol",
+      "lee sin": "LeeSin",
+      "rek'sai": "RekSai",
+      "kai'sa": "Kaisa",
+      "xin zhao": "XinZhao",
+      "master yi": "MasterYi",
+      "miss fortune": "MissFortune",
+      "twisted fate": "TwistedFate",
+      "tahm kench": "TahmKench",
+      "jarvan iv": "JarvanIV",
+      "dr. mundo": "DrMundo",
+      "kha'zix": "Khazix",
+      "vel'koz": "Velkoz",
+      "cho'gath": "Chogath",
+      "kog'maw": "KogMaw",
+      "nunu & willump": "Nunu",
+      "nunu": "Nunu",
+      "renata glasc": "Renata",
+      "k'sante": "KSante",
+      "bel'veth": "Belveth",
+      "wukong": "MonkeyKing",
+      "leblanc": "Leblanc"
+    };
+
+    const IMAGENS_LOCAIS = {
+      "mel": "mel.jpg",
+      "yunara": "yunara.jpg"
     };
 
     function obterIconeCampeao(nome) {
-      const slug = EXCECOES_DDRAGON[nome] || nome.replace(/[^a-zA-Z0-9]/g, '');
-      return `https://ddragon.leagueoflegends.com/cdn/14.23.1/img/champion/${slug}.png`;
+      if (!nome) return '';
+      const chave = nome.trim().toLowerCase();
+
+      if (IMAGENS_LOCAIS[chave]) {
+        return IMAGENS_LOCAIS[chave];
+      }
+
+      const slug = EXCECOES_DDRAGON[chave] || nome.trim().replace(/[^a-zA-Z0-9]/g, '');
+      return `https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/${slug}.png`;
     }
 
-    function processarDraft() {
-      const mapa = {};
-      const totalJogos = typeof partidas !== "undefined" ? partidas.length : 0;
+    let colunaOrdenacao = "presencaPct";
+    let ordemCrescente = false;
+    let termoBusca = "";
 
-      if (totalJogos > 0) {
+    function analisarDrafts() {
+      const mapa = {};
+      let totalPartidas = 0;
+
+      if (typeof partidas !== "undefined" && Array.isArray(partidas)) {
+        totalPartidas = partidas.length;
+
         partidas.forEach(p => {
-          // Contabiliza Bans
-          if (Array.isArray(p.bans)) {
-            p.bans.forEach(nomeBan => {
-              if (!nomeBan || nomeBan === "A definir") return;
-              if (!mapa[nomeBan]) {
-                mapa[nomeBan] = { nome: nomeBan, picks: 0, bans: 0, vitorias: 0, k: 0, d: 0, a: 0 };
+          // 1. Processa os Picks (jogadores dos times azul e vermelho)
+          const lados = [p.timeAzul, p.timeVermelho];
+          lados.forEach(time => {
+            if (time.jogadores) {
+              time.jogadores.forEach(j => {
+                if (!j.campeao) return;
+                const nome = j.campeao.trim();
+                if (!mapa[nome]) {
+                  mapa[nome] = { nome, picks: 0, bans: 0, vitorias: 0, k: 0, d: 0, a: 0, jogosKda: 0 };
+                }
+                mapa[nome].picks += 1;
+                if (time.venceu) mapa[nome].vitorias += 1;
+                
+                if (j.k !== undefined && j.d !== undefined && j.a !== undefined) {
+                  mapa[nome].k += j.k;
+                  mapa[nome].d += j.d;
+                  mapa[nome].a += j.a;
+                  mapa[nome].jogosKda += 1;
+                }
+              });
+            }
+          });
+
+          // 2. Processa os Bans (propriedade p.bans de cada partida)
+          if (p.bans && Array.isArray(p.bans)) {
+            p.bans.forEach(banNome => {
+              if (!banNome) return;
+              const nome = banNome.trim();
+              if (!mapa[nome]) {
+                mapa[nome] = { nome, picks: 0, bans: 0, vitorias: 0, k: 0, d: 0, a: 0, jogosKda: 0 };
               }
-              mapa[nomeBan].bans += 1;
+              mapa[nome].bans += 1;
             });
           }
-
-          // Contabiliza Picks e Stats
-          [p.timeAzul, p.timeVermelho].forEach(time => {
-            time.jogadores.forEach(j => {
-              if (!j.campeao || j.campeao === "A definir") return;
-              if (!mapa[j.campeao]) {
-                mapa[j.campeao] = { nome: j.campeao, picks: 0, bans: 0, vitorias: 0, k: 0, d: 0, a: 0 };
-              }
-              mapa[j.campeao].picks += 1;
-              if (time.venceu) mapa[j.campeao].vitorias += 1;
-              mapa[j.campeao].k += j.k || 0;
-              mapa[j.campeao].d += j.d || 0;
-              mapa[j.campeao].a += j.a || 0;
-            });
-          });
         });
       }
 
       const lista = Object.values(mapa).map(c => {
-        const totalAparicoes = c.picks + c.bans;
-        const presenca = totalJogos > 0 ? Math.round((totalAparicoes / totalJogos) * 100) : 0;
-        const winrate = c.picks > 0 ? Math.round((c.vitorias / c.picks) * 100) : -1;
-        const kda = c.picks > 0 ? (c.k + c.a) / (c.d || 1) : -1;
-        return { ...c, totalAparicoes, presenca, winrate, kda };
+        const presencaCount = c.picks + c.bans;
+        const presencaPct = totalPartidas > 0 ? Math.round((presencaCount / totalPartidas) * 100) : 0;
+        const winrate = c.picks > 0 ? Math.round((c.vitorias / c.picks) * 100) : 0;
+        const divisorMortes = c.d === 0 ? 1 : c.d;
+        const kdaMedio = c.jogosKda > 0 ? ((c.k + c.a) / divisorMortes).toFixed(2) : "-";
+
+        return {
+          ...c,
+          presencaCount,
+          presencaPct,
+          winrate,
+          kdaMedioNum: c.jogosKda > 0 ? (c.k + c.a) / divisorMortes : -1,
+          kdaMedio
+        };
       });
 
-      return { lista, totalJogos };
+      return { lista, totalPartidas };
     }
 
-    let colunaOrdenacao = "presenca";
-    let ordemCrescente = false;
-    let termoBusca = "";
+    function renderizarDestaques(lista, totalPartidas) {
+      const container = document.getElementById('cards-meta');
+      document.getElementById('subtitulo-banner').textContent = `Campeões mais pickados, banidos e presença em ${totalPartidas} partida(s) registrada(s)`;
 
-    function renderizarDestaques(lista, totalJogos) {
-      const container = document.getElementById('cards-destaques');
-      document.getElementById('subtitulo-draft').textContent =
-        `Campeões mais pickados, banidos e presença em ${totalJogos} partida(s) registrada(s)`;
-
-      if (lista.length === 0) {
-        container.innerHTML = `<p style="color: var(--text-muted);">Nenhum campeão registrado ainda.</p>`;
+      if (lista.length === 0 || totalPartidas === 0) {
+        container.innerHTML = `
+          <div class="meta-card"><span class="meta-label">Maior Presença</span><div class="meta-name">N/D</div><div class="meta-metric">Sem dados</div></div>
+          <div class="meta-card"><span class="meta-label">Mais Pickado</span><div class="meta-name">N/D</div><div class="meta-metric">Sem dados</div></div>
+          <div class="meta-card"><span class="meta-label">Mais Banido</span><div class="meta-name">N/D</div><div class="meta-metric">Sem dados</div></div>
+          <div class="meta-card"><span class="meta-label">Maior Winrate</span><div class="meta-name">N/D</div><div class="meta-metric">Sem dados</div></div>
+        `;
         return;
       }
 
-      const topPresenca = [...lista].sort((a, b) => b.totalAparicoes - a.totalAparicoes || b.picks - a.picks)[0];
-      const topPick = [...lista].sort((a, b) => b.picks - a.picks || b.vitorias - a.vitorias)[0];
-      const topBan = [...lista].filter(c => c.bans > 0).sort((a, b) => b.bans - a.bans)[0];
-      const topWinrate = [...lista].filter(c => c.picks > 0).sort((a, b) => b.winrate - a.winrate || b.picks - a.picks)[0];
+      const maiorPresenca = [...lista].sort((a, b) => b.presencaCount - a.presencaCount || b.picks - a.picks)[0];
+      const maisPickado = [...lista].sort((a, b) => b.picks - a.picks || b.winrate - a.winrate)[0];
+      const maisBanido = [...lista].sort((a, b) => b.bans - a.bans)[0];
+      const comPicks = lista.filter(c => c.picks > 0);
+      const maiorWinrate = comPicks.length > 0 ? [...comPicks].sort((a, b) => b.winrate - a.winrate || b.picks - a.picks)[0] : null;
 
-      const criarCard = (titulo, camp, metrica) => {
-        if (!camp) {
-          return `
-            <div class="leader-card">
-              <div>
-                <span class="leader-label">${titulo}</span>
-                <div class="leader-name">Nenhum</div>
-                <div class="leader-metric">${metrica}</div>
-              </div>
-            </div>
-          `;
-        }
-        return `
-          <div class="leader-card">
-            <img src="${obterIconeCampeao(camp.nome)}" alt="${camp.nome}" class="leader-champ-icon" onerror="this.style.display='none'">
-            <div>
-              <span class="leader-label">${titulo}</span>
-              <div class="leader-name">${camp.nome}</div>
-              <div class="leader-metric">${metrica}</div>
+      container.innerHTML = `
+        <div class="meta-card">
+          <span class="meta-label">Maior Presença</span>
+          <div class="meta-content">
+            <img src="${obterIconeCampeao(maiorPresenca.nome)}" alt="${maiorPresenca.nome}" class="meta-avatar" onerror="this.style.display='none'">
+            <div class="meta-info">
+              <div class="meta-name">${maiorPresenca.nome}</div>
+              <div class="meta-metric">${maiorPresenca.presencaPct}% (${maiorPresenca.picks}P / ${maiorPresenca.bans}B)</div>
             </div>
           </div>
-        `;
-      };
+        </div>
 
-      container.innerHTML = [
-        criarCard("Maior Presença", topPresenca, `${topPresenca.presenca}% (${topPresenca.picks}P / ${topPresenca.bans}B)`),
-        criarCard("Mais Pickado", topPick, `${topPick.picks} pick(s) · ${topPick.winrate}% WR`),
-        criarCard("Mais Banido", topBan, topBan ? `${topBan.bans} ban(s)` : "Nenhum ban registrado"),
-        criarCard("Maior Winrate", topWinrate, topWinrate ? `${topWinrate.winrate}% (${topWinrate.vitorias}V - ${topWinrate.picks - topWinrate.vitorias}D)` : "-")
-      ].join('');
+        <div class="meta-card">
+          <span class="meta-label">Mais Pickado</span>
+          <div class="meta-content">
+            <img src="${obterIconeCampeao(maisPickado.nome)}" alt="${maisPickado.nome}" class="meta-avatar" onerror="this.style.display='none'">
+            <div class="meta-info">
+              <div class="meta-name">${maisPickado.nome}</div>
+              <div class="meta-metric">${maisPickado.picks} pick(s) · ${maisPickado.winrate}% WR</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="meta-card">
+          <span class="meta-label">Mais Banido</span>
+          <div class="meta-content">
+            <img src="${obterIconeCampeao(maisBanido.nome)}" alt="${maisBanido.nome}" class="meta-avatar" onerror="this.style.display='none'">
+            <div class="meta-info">
+              <div class="meta-name">${maisBanido.nome}</div>
+              <div class="meta-metric">${maisBanido.bans} ban(s)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="meta-card">
+          <span class="meta-label">Maior Winrate</span>
+          <div class="meta-content">
+            <img src="${obterIconeCampeao(maiorWinrate ? maiorWinrate.nome : '')}" alt="${maiorWinrate ? maiorWinrate.nome : ''}" class="meta-avatar" onerror="this.style.display='none'">
+            <div class="meta-info">
+              <div class="meta-name">${maiorWinrate ? maiorWinrate.nome : 'N/D'}</div>
+              <div class="meta-metric">${maiorWinrate ? `${maiorWinrate.winrate}% (${maiorWinrate.vitorias}V - ${maiorWinrate.picks - maiorWinrate.vitorias}D)` : 'Sem picks'}</div>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function renderizarTabela(lista) {
-      const tbody = document.getElementById('tabela-draft');
+      const tbody = document.getElementById('tabela-campeoes');
 
-      const filtrados = lista.filter(c =>
-        c.nome.toLowerCase().includes(termoBusca.toLowerCase())
-      );
+      const filtrados = lista.filter(c => c.nome.toLowerCase().includes(termoBusca.toLowerCase()));
 
-      const ordenados = [...filtrados].sort((a, b) => {
+      const ordenados = filtrados.sort((a, b) => {
         if (colunaOrdenacao === "nome") {
-          return ordemCrescente
-            ? a.nome.localeCompare(b.nome)
-            : b.nome.localeCompare(a.nome);
+          return ordemCrescente ? a.nome.localeCompare(b.nome) : b.nome.localeCompare(a.nome);
         }
+
         const valA = a[colunaOrdenacao];
         const valB = b[colunaOrdenacao];
-        if (valA === valB) return b.picks - a.picks;
         return ordemCrescente ? valA - valB : valB - valA;
       });
 
+      if (ordenados.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 24px;">Nenhum campeão encontrado.</td></tr>`;
+        return;
+      }
+
       tbody.innerHTML = ordenados.map((c, idx) => {
-        const wrTexto = c.picks === 0 ? "-" : `${c.winrate}%`;
-        const wrClasse = c.winrate >= 50 ? "wr-good" : "wr-bad";
-        const kdaTexto = c.picks === 0 ? "-" : c.kda.toFixed(2);
+        const rankClass = idx === 0 ? "top-1" : idx === 1 ? "top-2" : idx === 2 ? "top-3" : "";
+        const icone = obterIconeCampeao(c.nome);
+        const wrStr = c.picks > 0 ? `${c.winrate}%` : "-";
+        const kdaStr = c.kdaMedio;
 
         return `
           <tr>
-            <td class="num" style="color: var(--text-muted); font-family: 'Oswald', sans-serif; font-weight: 700;">${idx + 1}º</td>
+            <td class="num rank-pos ${rankClass}">${idx + 1}º</td>
             <td>
               <div class="champ-cell">
-                <img src="${obterIconeCampeao(c.nome)}" alt="${c.nome}" class="champ-icon" onerror="this.style.display='none'">
+                <img src="${icone}" alt="${c.nome}" onerror="this.style.display='none'">
                 <span>${c.nome}</span>
               </div>
             </td>
-            <td class="num"><span class="presence-badge">${c.presenca}%</span></td>
+            <td class="num"><span class="presence-badge">${c.presencaPct}%</span></td>
             <td class="num"><strong>${c.picks}</strong></td>
             <td class="num">${c.bans}</td>
             <td class="num">${c.vitorias}</td>
-            <td class="num ${wrClasse}">${wrTexto}</td>
-            <td class="num" style="color: var(--primary); font-weight: 700;">${kdaTexto}</td>
+            <td class="num" style="color: ${c.winrate >= 50 && c.picks > 0 ? 'var(--green)' : 'inherit'};">${wrStr}</td>
+            <td class="num" style="color: var(--primary); font-weight: 700;">${kdaStr}</td>
           </tr>
         `;
       }).join('');
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const { lista, totalJogos } = processarDraft();
-      renderizarDestaques(lista, totalJogos);
-      renderizarTabela(lista);
+    document.querySelectorAll('th[data-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const col = th.dataset.sort;
+        if (colunaOrdenacao === col) {
+          ordemCrescente = !ordemCrescente;
+        } else {
+          colunaOrdenacao = col;
+          ordemCrescente = col === "nome";
+        }
+        
+        document.querySelectorAll('th[data-sort]').forEach(t => t.textContent = t.textContent.replace(/ [▴▾]/g, ''));
+        th.textContent += ordemCrescente ? " ▴" : " ▾";
 
-      document.querySelectorAll('th[data-sort]').forEach(th => {
-        th.addEventListener('click', () => {
-          const col = th.dataset.sort;
-          if (colunaOrdenacao === col) {
-            ordemCrescente = !ordemCrescente;
-          } else {
-            colunaOrdenacao = col;
-            ordemCrescente = col === "nome";
-          }
-          renderizarTabela(lista);
-        });
-      });
-
-      document.getElementById('busca-campeao').addEventListener('input', (e) => {
-        termoBusca = e.target.value;
+        const { lista } = analisarDrafts();
         renderizarTabela(lista);
       });
+    });
+
+    document.getElementById('busca-campeao').addEventListener('input', (e) => {
+      termoBusca = e.target.value;
+      const { lista } = analisarDrafts();
+      renderizarTabela(lista);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const { lista, totalPartidas } = analisarDrafts();
+      renderizarDestaques(lista, totalPartidas);
+      renderizarTabela(lista);
     });
   </script>
 </body>

@@ -108,7 +108,7 @@
       opacity: 0.85;
     }
 
-    /* PAGE HEADER */
+    /* PAGE BANNER */
     .page-banner {
       background: linear-gradient(180deg, rgba(230, 36, 41, 0.14) 0%, rgba(11, 12, 14, 1) 100%);
       border-bottom: 1px solid var(--border);
@@ -725,10 +725,12 @@
 
     function renderizarLanes() {
       const container = document.getElementById('grid-lanes');
+      if (!container) return;
       const { mapaLanes } = analisarRotas();
 
       container.innerHTML = LANES_ORDEM.map(lane => {
-        const listaJogadores = Object.values(mapaLanes[lane]).sort((a, b) => {
+        const laneData = mapaLanes[lane] || {};
+        const listaJogadores = Object.values(laneData).sort((a, b) => {
           if (b.jogos !== a.jogos) return b.jogos - a.jogos;
           return b.vitorias - a.vitorias;
         });
@@ -741,7 +743,7 @@
           .sort((a, b) => ((b.k + b.a) / (b.d || 1)) - ((a.k + a.a) / (a.d || 1)))[0];
 
         const linhasTabela = listaJogadores.map(j => {
-          const wr = Math.round((j.vitorias / j.jogos) * 100) + "%";
+          const wr = j.jogos > 0 ? Math.round((j.vitorias / j.jogos) * 100) + "%" : "0%";
           const temStats = (j.k + j.d + j.a) > 0;
           const kdaStr = temStats ? ((j.k + j.a) / (j.d || 1)).toFixed(2) : "-";
           const foto = `${j.nick.toLowerCase()}.png`;
@@ -772,7 +774,7 @@
               <div class="lane-highlight-box">
                 <span class="lane-highlight-label">Mais Jogou na Rota</span>
                 <span class="lane-highlight-val">${maisJogou ? maisJogou.nick : "-"}</span>
-                <span class="lane-highlight-sub">${maisJogox ? maisJogou.jogos + " jogo(s)" : "Sem dados"}</span>
+                <span class="lane-highlight-sub">${maisJogou ? maisJogou.jogos + " jogo(s)" : "Sem dados"}</span>
               </div>
 
               <div class="lane-highlight-box">

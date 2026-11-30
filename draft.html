@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Draft · AMANTES DA NISSINHA</title>
+  <title>Draft & Meta · AMANTES DA NISSINHA</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,10 @@
       --bg-surface: #14161a;
       --bg-card: #1c1f26;
       --primary: #e62429;
+      --primary-hover: #ff3338;
       --gold: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
       --border: #2a2e37;
@@ -142,6 +145,65 @@
       gap: 30px;
     }
 
+    /* CARDS DE DESTAQUE DO DRAFT */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .highlight-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .badge-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      width: fit-content;
+    }
+
+    .badge-tag.red { background-color: rgba(230, 36, 41, 0.15); color: var(--primary); }
+    .badge-tag.gold { background-color: rgba(245, 158, 11, 0.15); color: var(--gold); }
+    .badge-tag.green { background-color: rgba(16, 185, 129, 0.15); color: var(--green); }
+
+    .highlight-content {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .highlight-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      background-color: #000;
+    }
+
+    .highlight-info h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .highlight-info p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* TABELA UNIFICADA */
     .content-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
@@ -152,7 +214,7 @@
     .content-card h2 {
       font-family: 'Oswald', sans-serif;
       font-size: 1.5rem;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       letter-spacing: 0.5px;
       text-transform: uppercase;
       color: #fff;
@@ -161,8 +223,79 @@
     .content-card p {
       color: var(--text-muted);
       font-size: 0.95rem;
-      margin-bottom: 16px;
+      margin-bottom: 24px;
     }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th {
+      padding: 14px 18px;
+      background-color: rgba(20, 22, 26, 0.9);
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.2s;
+    }
+
+    th:hover {
+      color: var(--primary);
+    }
+
+    th span.sort-icon {
+      font-size: 0.75rem;
+      margin-left: 4px;
+      color: var(--primary);
+    }
+
+    td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    .champ-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+    }
+
+    .champ-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background-color: #000;
+    }
+
+    .text-win { color: var(--green); font-weight: 700; }
+    .text-loss { color: var(--red); font-weight: 700; }
+    .text-gold { color: var(--gold); font-family: 'Oswald', sans-serif; font-weight: 700; }
 
     /* FOOTER */
     footer {
@@ -216,19 +349,41 @@
   <!-- BANNER -->
   <section class="page-banner">
     <div class="page-banner-inner">
-      <h1>Estatísticas de Draft & Meta</h1>
-      <p>Análise de escolhas, banimentos e campeões mais disputados do torneio</p>
+      <h1>Painel de Draft & Meta</h1>
+      <p>Estatísticas unificadas, destaques do meta e ordenação interativa de campeões</p>
     </div>
   </section>
 
-  <!-- CONTEÚDO PRINCIPAL -->
+  <!-- CONTAINER PRINCIPAL -->
   <main>
+    <!-- CARDS DE DESTAQUE DO DRAFT -->
+    <section class="highlights-grid" id="highlights-container">
+      <!-- Preenchido via Script -->
+    </section>
+
+    <!-- TABELA PRINCIPAL -->
     <div class="content-card">
-      <h2>Painel de Draft</h2>
-      <p>Aqui você acompanha o panorama dos campeões mais picked e banned nas edições do campeonato com regras de Fearless Draft.</p>
-      <div id="draft-content" style="color: var(--text-muted);">
-        <!-- Conteúdo dinâmico ou estático do draft -->
-        <p>Estatísticas de picks e bans em breve...</p>
+      <h2>Estatísticas Gerais de Campeões</h2>
+      <p>Clique em qualquer coluna do cabeçalho para ordenar os dados (ex: Bans, Picks, Winrate).</p>
+      
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th onclick="ordenarTabela('nome')">Campeão <span id="sort-nome"></span></th>
+              <th onclick="ordenarTabela('picks')">Picks <span id="sort-picks"></span></th>
+              <th onclick="ordenarTabela('bans')">Bans <span id="sort-bans"></span></th>
+              <th onclick="ordenarTabela('vitorias')">Vitórias <span id="sort-vitorias"></span></th>
+              <th onclick="ordenarTabela('derrotas')">Derrotas <span id="sort-derrotas"></span></th>
+              <th onclick="ordenarTabela('winrate')">Winrate <span id="sort-winrate"></span></th>
+            </tr>
+          </thead>
+          <tbody id="tabela-draft-corpo">
+            <tr>
+              <td colspan="6" style="text-align: center; color: var(--text-muted);">Carregando dados...</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </main>
@@ -238,5 +393,181 @@
     <p>AMANTES DA NISSINHA © 2026 · TODOS OS DIREITOS RESERVADOS</p>
   </footer>
 
+  <script src="dados-partidas.js"></script>
+  <script>
+    const correcaoNomes = {
+      "Kai'sa": "Kaisa",
+      "Aurelion Sol": "AurelionSol",
+      "Xin Zhao": "XinZhao",
+      "Lee Sin": "LeeSin"
+    };
+
+    function obterUrlImagem(nome) {
+      const nomeLower = nome.toLowerCase().trim();
+      
+      // Mapeia nomes locais customizados salvos na pasta
+      if (nomeLower === "yunara") return "yunara.jpg";
+      if (nomeLower === "mel") return "mel.jpg";
+      if (nomeLower === "leblanc") return "leblanc.jpg";
+
+      const versaoPatch = "14.24.1";
+      let imgNome = correcaoNomes[nome] || nome.replace(/['\s]/g, '');
+      return `https://ddragon.leagueoflegends.com/cdn/${versaoPatch}/img/champion/${imgNome}.png`;
+    }
+
+    let dadosCache = [];
+    let colunaAtual = 'picks';
+    let ordemAscendente = false;
+
+    function processarDadosDraft() {
+      if (typeof partidas === 'undefined' || !partidas.length) return;
+
+      const mapa = {};
+
+      function garantir(nome) {
+        if (!mapa[nome]) {
+          mapa[nome] = { nome, picks: 0, bans: 0, vitorias: 0, derrotas: 0 };
+        }
+      }
+
+      partidas.forEach(p => {
+        if (p.bans && Array.isArray(p.bans)) {
+          p.bans.forEach(b => {
+            const nomeB = b.trim();
+            garantir(nomeB);
+            mapa[nomeB].bans += 1;
+          });
+        }
+
+        const procTime = (time, venceu) => {
+          if (time && time.jogadores) {
+            time.jogadores.forEach(j => {
+              if (j.campeao) {
+                const champ = j.campeao.trim();
+                garantir(champ);
+                mapa[champ].picks += 1;
+                if (venceu) mapa[champ].vitorias += 1;
+                else mapa[champ].derrotas += 1;
+              }
+            });
+          }
+        };
+
+        procTime(p.timeAzul, p.timeAzul.venceu);
+        procTime(p.timeVermelho, p.timeVermelho.venceu);
+      });
+
+      dadosCache = Object.values(mapa).map(c => {
+        const total = c.picks;
+        c.winrate = total > 0 ? Math.round((c.vitorias / total) * 100) : -1;
+        return c;
+      });
+
+      renderizarDestaques();
+      executarOrdenacao();
+    }
+
+    function renderizarDestaques() {
+      const container = document.getElementById('highlights-container');
+      if (!dadosCache.length) return;
+
+      const maisPickado = [...dadosCache].sort((a, b) => b.picks - a.picks)[0];
+      const maisBanido = [...dadosCache].sort((a, b) => b.bans - a.bans)[0];
+      const comJogos = dadosCache.filter(c => c.picks > 0);
+      const maiorWinrate = comJogos.length ? [...comJogos].sort((a, b) => b.winrate - a.winrate)[0] : maisPickado;
+
+      container.innerHTML = `
+        <div class="highlight-card">
+          <span class="badge-tag red">Campeão Mais Escolhido</span>
+          <div class="highlight-content">
+            <img src="${obterUrlImagem(maisPickado.nome)}" alt="${maisPickado.nome}" class="highlight-icon" onerror="this.src='logo.jpg'">
+            <div class="highlight-info">
+              <h3>${maisPickado.nome}</h3>
+              <p>${maisPickado.picks} escolha(s) no torneio</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="highlight-card">
+          <span class="badge-tag gold">Campeão Mais Banido</span>
+          <div class="highlight-content">
+            <img src="${obterUrlImagem(maisBanido.nome)}" alt="${maisBanido.nome}" class="highlight-icon" onerror="this.src='logo.jpg'">
+            <div class="highlight-info">
+              <h3>${maisBanido.nome}</h3>
+              <p>${maisBanido.bans} banimento(s)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="highlight-card">
+          <span class="badge-tag green">Maior Winrate</span>
+          <div class="highlight-content">
+            <img src="${obterUrlImagem(maiorWinrate.nome)}" alt="${maiorWinrate.nome}" class="highlight-icon" onerror="this.src='logo.jpg'">
+            <div class="highlight-info">
+              <h3>${maiorWinrate.nome}</h3>
+              <p>${maiorWinrate.winrate !== -1 ? maiorWinrate.winrate + '% WR (' + maiorWinrate.vitorias + 'V/' + maiorWinrate.derrotas + 'D)' : 'Sem jogos'}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function ordenarTabela(coluna) {
+      if (colunaAtual === coluna) {
+        ordemAscendente = !ordemAscendente;
+      } else {
+        colunaAtual = coluna;
+        ordemAscendente = coluna === 'nome';
+      }
+      executarOrdenacao();
+    }
+
+    function executarOrdenacao() {
+      ['nome', 'picks', 'bans', 'vitorias', 'derrotas', 'winrate'].forEach(col => {
+        const span = document.getElementById(`sort-${col}`);
+        if (span) span.textContent = '';
+      });
+
+      const spanAtual = document.getElementById(`sort-${colunaAtual}`);
+      if (spanAtual) {
+        spanAtual.textContent = ordemAscendente ? '▲' : '▼';
+      }
+
+      dadosCache.sort((a, b) => {
+        let valA = a[colunaAtual];
+        let valB = b[colunaAtual];
+
+        if (typeof valA === 'string') {
+          return ordemAscendente ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        } else {
+          return ordemAscendente ? valA - valB : valB - valA;
+        }
+      });
+
+      const corpoTabela = document.getElementById('tabela-draft-corpo');
+      corpoTabela.innerHTML = dadosCache.map(c => {
+        const imgUrl = obterUrlImagem(c.nome);
+        const wrTexto = c.winrate !== -1 ? c.winrate + '%' : '-';
+
+        return `
+          <tr>
+            <td>
+              <div class="champ-cell">
+                <img src="${imgUrl}" alt="${c.nome}" class="champ-icon" onerror="this.src='logo.jpg'">
+                <span>${c.nome}</span>
+              </div>
+            </td>
+            <td class="text-gold">${c.picks}</td>
+            <td style="color: var(--text-muted); font-weight: 600;">${c.bans}</td>
+            <td class="text-win">${c.vitorias}</td>
+            <td class="text-loss">${c.derrotas}</td>
+            <td><strong>${wrTexto}</strong></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', processarDadosDraft);
+  </script>
 </body>
 </html>

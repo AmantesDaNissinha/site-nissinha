@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CAMPEONATO DA NISSINHA · Edição Oficial</title>
+  <title>Início · AMANTES DA NISSINHA</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +20,7 @@
       --gold: #f59e0b;
       --blue-side: #3b82f6;
       --red-side: #ef4444;
+      --green: #10b981;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
       --border: #2a2e37;
@@ -74,11 +75,12 @@
       text-transform: uppercase;
     }
 
-    .brand-logo-img {
-      width: 40px;
-      height: 40px;
-      object-fit: contain;
+    .brand-logo {
+      width: 38px;
+      height: 38px;
       border-radius: 6px;
+      object-fit: cover;
+      display: block;
     }
 
     nav ul {
@@ -108,37 +110,42 @@
       opacity: 0.85;
     }
 
-    /* HERO BANNER */
+    /* HERO / BANNER CENTRALIZADO COM A LOGO */
     .hero {
-      background: radial-gradient(circle at top, rgba(230, 36, 41, 0.22) 0%, rgba(11, 12, 14, 1) 70%);
+      position: relative;
+      background: linear-gradient(rgba(11, 12, 14, 0.75), rgba(11, 12, 14, 0.90)), url('logo.jpg');
+      background-size: cover;
+      background-position: center 35%;
       border-bottom: 1px solid var(--border);
-      padding: 60px 20px;
+      padding: 90px 20px;
       text-align: center;
     }
 
-    .hero-emblem-img {
-      width: 120px;
-      height: 120px;
-      margin: 0 auto 20px;
-      object-fit: contain;
-      display: block;
-      filter: drop-shadow(0 10px 24px rgba(230, 36, 41, 0.4));
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
     }
 
     .hero h1 {
       font-family: 'Oswald', sans-serif;
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-size: 3rem;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
     }
 
     .hero p {
-      color: var(--primary);
-      font-weight: 700;
-      letter-spacing: 3px;
-      font-size: 0.95rem;
-      text-transform: uppercase;
+      font-size: 1.1rem;
+      color: #e5e7eb;
+      letter-spacing: 0.5px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+      max-width: 650px;
     }
 
     /* CONTAINER PRINCIPAL */
@@ -151,17 +158,16 @@
       gap: 50px;
     }
 
-    .section-header {
+    .section-header-wrapper {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      border-left: 4px solid var(--primary);
-      padding-left: 14px;
-      margin-bottom: 24px;
+      align-items: center;
+      margin-bottom: 20px;
     }
 
-    .section-header.gold-accent {
-      border-left-color: var(--gold);
+    .section-header {
+      border-left: 4px solid var(--primary);
+      padding-left: 14px;
     }
 
     .section-header h2 {
@@ -171,118 +177,127 @@
       text-transform: uppercase;
     }
 
-    .btn-link {
+    .section-action {
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
+      text-transform: uppercase;
       color: var(--primary);
-      transition: opacity 0.2s;
+      transition: color 0.2s;
     }
 
-    .btn-link:hover {
-      opacity: 0.8;
-      text-decoration: underline;
+    .section-action:hover {
+      color: var(--primary-hover);
     }
 
-    /* GRIDS & CARDS */
-    .grid-3 {
+    /* CARDS DE ÚLTIMOS RESULTADOS */
+    .matches-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 20px;
     }
 
-    .card {
+    .match-home-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px;
-      transition: background-color 0.2s, border-color 0.2s;
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
     }
 
-    .card:hover {
-      background-color: var(--bg-card);
-      border-color: #3a404c;
+    .match-home-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
     }
 
-    .match-card-meta {
-      font-size: 0.75rem;
+    .match-home-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
       color: var(--text-muted);
       text-transform: uppercase;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
+      letter-spacing: 0.5px;
     }
 
-    .match-card-teams {
-      display: flex;
+    .match-home-teams {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
-      font-weight: 600;
-      font-size: 1rem;
-      gap: 8px;
+      text-align: center;
+      gap: 10px;
     }
 
-    .team-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .team-label.winner {
-      color: #fff;
-      font-weight: 700;
-    }
-
-    .team-label.loser {
-      color: var(--text-muted);
-    }
-
-    .side-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .side-dot.blue { background-color: var(--blue-side); }
-    .side-dot.red { background-color: var(--red-side); }
-
-    .match-card-score {
-      background-color: var(--bg-card);
-      padding: 4px 12px;
-      border-radius: 4px;
+    .match-home-teamname {
       font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .match-home-score {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 6px;
       color: var(--primary);
       letter-spacing: 1px;
-      white-space: nowrap;
     }
 
-    /* DESTAQUES ESTATÍSTICAS & HALL */
-    .stat-badge {
-      display: inline-block;
-      font-size: 0.72rem;
+    /* CARDS DE DESTAQUES & HALL */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .highlight-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .badge-tag {
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.8px;
       padding: 3px 8px;
       border-radius: 4px;
-      background-color: rgba(230, 36, 41, 0.15);
-      color: var(--primary);
-      margin-bottom: 8px;
+      width: fit-content;
     }
 
-    .hall-badge {
-      background-color: rgba(245, 158, 11, 0.15);
-      color: var(--gold);
-    }
+    .badge-tag.red { background-color: rgba(230, 36, 41, 0.15); color: var(--primary); }
+    .badge-tag.gold { background-color: rgba(245, 158, 11, 0.15); color: var(--gold); }
 
-    .highlight-value {
+    .highlight-title {
       font-family: 'Oswald', sans-serif;
       font-size: 1.6rem;
       font-weight: 700;
-      margin: 4px 0;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
     }
 
-    .highlight-sub {
-      font-size: 0.85rem;
+    .highlight-desc {
+      font-size: 0.88rem;
       color: var(--text-muted);
     }
 
@@ -308,6 +323,9 @@
         justify-content: center;
         gap: 12px;
       }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
     }
   </style>
 </head>
@@ -317,7 +335,7 @@
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">
-        <img src="logo.jpg" alt="Logo Amantes da Nissinha" class="brand-logo-img">
+        <img src="logo.jpg" alt="Logo Amantes da Nissinha" class="brand-logo">
         <span>AMANTES DA NISSINHA</span>
       </a>
       <nav>
@@ -334,34 +352,59 @@
     </div>
   </header>
 
-  <!-- HERO BANNER -->
+  <!-- BANNER BASEADO NA LOGO COM ENCAIXE PERFEITO -->
   <section class="hero">
-    <img src="logo.jpg" alt="Emblema Amantes da Nissinha" class="hero-emblem-img">
-    <h1>AMANTES DA NISSINHA</h1>
-    <p>CAMPEONATOS OFICIAIS</p>
+    <div class="hero-content">
+      <h1>Amantes da Nissinha</h1>
+      <p>O site oficial dos campeonatos oficiais dos Amantes da Nissinha. Acompanhe partidas, estatísticas, drafts, clipes e o hall da fama!</p>
+    </div>
   </section>
 
   <!-- CONTEÚDO PRINCIPAL -->
   <main>
-
     <!-- ÚLTIMOS RESULTADOS -->
     <section>
-      <div class="section-header">
-        <h2>Últimos Resultados</h2>
-        <a href="partidas.html" class="btn-link">Ver todas as partidas →</a>
+      <div class="section-header-wrapper">
+        <div class="section-header">
+          <h2>Últimos Resultados</h2>
+        </div>
+        <a href="partidas.html" class="section-action">Ver todas as partidas →</a>
       </div>
-      <div id="ultimos-resultados" class="grid-3"></div>
+      <div class="matches-grid" id="ultimos-resultados-grid">
+        <!-- Preenchido via JavaScript -->
+      </div>
     </section>
 
-    <!-- RESUMO ESTATÍSTICAS & HALL OF NISSINHA -->
+    <!-- DESTAQUES & HALL OF NISSINHA -->
     <section>
-      <div class="section-header gold-accent">
-        <h2>Destaques & Hall of Nissinha</h2>
-        <a href="estatisticas.html" class="btn-link">Ver estatísticas completas →</a>
+      <div class="section-header-wrapper">
+        <div class="section-header">
+          <h2>Destaques & Hall of Nissinha</h2>
+        </div>
+        <a href="estatisticas.html" class="section-action">Ver estatísticas completas →</a>
       </div>
-      <div id="destaques-torneio" class="grid-3"></div>
-    </section>
+      <div class="highlights-grid">
+        
+        <a href="estatisticas.html" class="highlight-card">
+          <span class="badge-tag red">Maior KDA</span>
+          <h3 class="highlight-title">Jogador Destaque</h3>
+          <p class="highlight-desc">Líder em KDA e impacto individual da edição atual</p>
+        </a>
 
+        <a href="draft.html" class="highlight-card">
+          <span class="badge-tag red">Estatísticas de Draft</span>
+          <h3 class="highlight-title">Campeão Meta</h3>
+          <p class="highlight-desc">Campeões com maior presença e taxa de escolha nos bans/picks</p>
+        </a>
+
+        <a href="hall-of-nissinha.html" class="highlight-card">
+          <span class="badge-tag gold">Hall of Nissinha</span>
+          <h3 class="highlight-title">Galeria das Lendas</h3>
+          <p class="highlight-desc">Campeões, MVPs históricos e momentos marcantes do torneio</p>
+        </a>
+
+      </div>
+    </section>
   </main>
 
   <!-- RODAPÉ -->
@@ -369,75 +412,48 @@
     <p>AMANTES DA NISSINHA © 2026 · TODOS OS DIREITOS RESERVADOS</p>
   </footer>
 
-  <!-- SCRIPT DE DADOS -->
+  <!-- DADOS E SCRIPT PARA CARREGAR OS ÚLTIMOS JOGOS -->
+  <script src="dados-partidas.js"></script>
   <script>
-    const dadosNissinha = {
-      ultimosResultados: [
-        { fase: "Partida 03 · MD1", data: "Último Jogo", timeA: "Time Azul", placarA: 1, timeB: "Time Vermelho", placarB: 0 },
-        { fase: "Partida 02 · MD1", data: "Jogo 2", timeA: "Time Azul", placarA: 0, timeB: "Time Vermelho", placarB: 1 },
-        { fase: "Partida 01 · MD1", data: "Jogo 1", timeA: "Time Azul", placarA: 1, timeB: "Time Vermelho", placarB: 0 }
-      ],
-      destaques: [
-        {
-          tipo: "stat",
-          tag: "Maior KDA",
-          titulo: "Jogador Destaque",
-          detalhe: "Líder em KDA da edição",
-          link: "estatisticas.html"
-        },
-        {
-          tipo: "stat",
-          tag: "Mais Pickado / Banido",
-          titulo: "Campeão Meta",
-          detalhe: "Maior presença nos drafts",
-          link: "draft.html"
-        },
-        {
-          tipo: "hall",
-          tag: "Hall of Nissinha",
-          titulo: "Galeria das Lendas",
-          detalhe: "Campeões, MVPs e momentos históricos",
-          link: "hall-of-nissinha.html"
-        }
-      ]
-    };
+    function carregarUltimosResultados() {
+      const container = document.getElementById('ultimos-resultados-grid');
+      if (typeof partidas === 'undefined' || partidas.length === 0) return;
 
-    function renderizarPagina() {
-      document.getElementById('ultimos-resultados').innerHTML = dadosNissinha.ultimosResultados.map(jogo => {
-        const azulVenceu = jogo.placarA > jogo.placarB;
-        const vermelhoVenceu = jogo.placarB > jogo.placarA;
+      const ultimas = partidas.slice(-3).reverse();
+
+      container.innerHTML = ultimas.map((p, idx) => {
+        const isUltimo = idx === 0;
+        const tagJogo = isUltimo ? "Último Jogo" : `Jogo ${partidas.length - idx}`;
+        const vencedorAzul = p.timeAzul.venceu;
+        const placarTexto = vencedorAzul ? "1 x 0" : "0 x 1";
 
         return `
-          <div class="card">
-            <div class="match-card-meta">
-              <span>${jogo.fase}</span>
-              <span>${jogo.data}</span>
+          <a href="detalhes-partida.html?id=${p.id}" class="match-home-card">
+            <div class="match-home-header">
+              <span>${p.titulo} · ${p.formato || 'MD1'}</span>
+              <span>${tagJogo}</span>
             </div>
-            <div class="match-card-teams">
-              <span class="team-label ${azulVenceu ? 'winner' : 'loser'}">
-                <span class="side-dot blue"></span>
-                ${jogo.timeA}
-              </span>
-              <span class="match-card-score">${jogo.placarA} x ${jogo.placarB}</span>
-              <span class="team-label ${vermelhoVenceu ? 'winner' : 'loser'}">
-                ${jogo.timeB}
-                <span class="side-dot red"></span>
-              </span>
+            <div class="match-home-teams">
+              <div>
+                <div class="match-home-teamname">${p.timeAzul.nome}</div>
+                <span style="font-size: 0.72rem; color: ${vencedorAzul ? 'var(--green)' : 'var(--red-side)'}; font-weight: 700; text-transform: uppercase;">
+                  ${vencedorAzul ? 'Vitória' : 'Derrota'}
+                </span>
+              </div>
+              <div class="match-home-score">${placarTexto}</div>
+              <div>
+                <div class="match-home-teamname">${p.timeVermelho.nome}</div>
+                <span style="font-size: 0.72rem; color: ${!vencedorAzul ? 'var(--green)' : 'var(--red-side)'}; font-weight: 700; text-transform: uppercase;">
+                  ${!vencedorAzul ? 'Vitória' : 'Derrota'}
+                </span>
+              </div>
             </div>
-          </div>
+          </a>
         `;
       }).join('');
-
-      document.getElementById('destaques-torneio').innerHTML = dadosNissinha.destaques.map(item => `
-        <a href="${item.link}" class="card">
-          <span class="stat-badge ${item.tipo === 'hall' ? 'hall-badge' : ''}">${item.tag}</span>
-          <div class="highlight-value">${item.titulo}</div>
-          <p class="highlight-sub">${item.detalhe}</p>
-        </a>
-      `).join('');
     }
 
-    document.addEventListener('DOMContentLoaded', renderizarPagina);
+    document.addEventListener('DOMContentLoaded', carregarUltimosResultados);
   </script>
 </body>
 </html>

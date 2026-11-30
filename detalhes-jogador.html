@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil do Jogador · AMANTES DA NISSINHA</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-body: #0b0c0e;
+      --bg-surface: #14161a;
+      --bg-card: #1c1f26;
+      --bg-card-hover: #252932;
+      --primary: #e62429;
+      --primary-hover: #ff3338;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --red-side: #ef4444;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2a2e37;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* NAVBAR */
+    header {
+      background-color: rgba(11, 12, 14, 0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--primary);
+    }
+
+    nav a.hall-link {
+      color: var(--gold);
+    }
+
+    /* BACK LINK */
+    .back-container {
+      max-width: 1200px;
+      margin: 30px auto 0;
+      padding: 0 20px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--primary);
+    }
+
+    /* PERFIL HEADER */
+    .profile-header {
+      max-width: 1200px;
+      margin: 20px auto 0;
+      padding: 0 20px;
+    }
+
+    .profile-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, #8f1115 100%);
+      border: 2px solid var(--primary);
+      display: grid;
+      place-items: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .profile-info h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .profile-meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: rgba(230, 36, 41, 0.15);
+      color: var(--primary);
+    }
+
+    /* MAIN CONTAINER */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .section-header {
+      border-left: 4px solid var(--primary);
+      padding-left: 14px;
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* STATS GRID */
+    .stats-overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .stat-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-box-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-box-val {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* TABELA DE PARTIDAS DO JOGADOR */
+    .matches-table-container {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .player-match-row {
+      display: grid;
+      grid-template-columns: 120px 140px 1fr 120px 100px;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.2s;
+    }
+
+    .player-match-row:last-child {
+      border-bottom: none;
+    }
+
+    .player-match-row:hover {
+      background-color: var(--bg-card);
+    }
+
+    .match-result-tag {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .match-result-tag.win {
+      color: var(--green);
+    }
+
+    .match-result-tag.loss {
+      color: var(--red-side);
+    }
+
+    .match-champion {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .match-kda {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .match-kda span {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .match-date {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .match-link-btn {
+      text-align: right;
+    }
+
+    .match-link-btn a {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      background-color: rgba(230, 36, 41, 0.12);
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background-color 0.2s;
+    }
+
+    .match-link-btn a:hover {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 768px) {
+      .player-match-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 14px;
+      }
+      .nav-container {
+        flex-direction: column;
+        height: auto;
+        padding: 14px 20px;
+        gap: 12px;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Logo Amantes da Nissinha" class="brand-logo">
+        <span>AMANTES DA NISSINHA</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="jogadores.html" class="active">Jogadores</a></li>
+          <li><a href="partidas.html">Partidas</a></li>
+          <li><a href="draft.html">Draft</a></li>
+          <li><a href="estatisticas.html">Estatísticas</a></li>
+          <li><a href="clipes.html">Clipes</a></li>
+          <li><a href="hall-of-nissinha.html" class="hall-link">Hall of Nissinha</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="back-container">
+    <a href="jogadores.html" class="back-link">← Voltar para Jogadores</a>
+  </div>
+
+  <div class="profile-header">
+    <div class="profile-card" id="perfil-card">
+      <!-- Preenchido via JavaScript -->
+    </div>
+  </div>
+
+  <main>
+    <!-- OVERVIEW DE ESTATÍSTICAS -->
+    <section>
+      <div class="section-header">
+        <h2>Estatísticas Gerais</h2>
+      </div>
+      <div class="stats-overview" id="stats-overview">
+        <!-- Preenchido via JavaScript -->
+      </div>
+    </section>
+
+    <!-- HISTÓRICO DE PARTIDAS DO JOGADOR -->
+    <section>
+      <div class="section-header">
+        <h2>Partidas Jogadas</h2>
+      </div>
+      <div class="matches-table-container" id="historico-partidas">
+        <!-- Preenchido via JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>AMANTES DA NISSINHA © 2026 · TODOS OS DIREITOS RESERVADOS</p>
+  </footer>
+
+  <script src="dados-partidas.js"></script>
+  <script>
+    function carregarPerfil() {
+      const params = new URLSearchParams(window.location.search);
+      const nickParam = params.get('nick');
+
+      if (!nickParam || typeof partidas === 'undefined') {
+        document.getElementById('perfil-card').innerHTML = `<p>Jogador não encontrado.</p>`;
+        return;
+      }
+
+      const nickLimpo = decodeURIComponent(nickParam);
+      
+      let totalJogos = 0;
+      let totalVitorias = 0;
+      let somaK = 0, somaD = 0, somaA = 0;
+      let partidasDoJogador = [];
+
+      partidas.forEach(p => {
+        const lados = [
+          { time: p.timeAzul, nomeTime: p.timeAzul.nome, venceu: p.timeAzul.venceu },
+          { time: p.timeVermelho, nomeTime: p.timeVermelho.nome, venceu: p.timeVermelho.venceu }
+        ];
+
+        lados.forEach(l => {
+          const reg = l.time.jogadores.find(j => j.nick.toLowerCase() === nickLimpo.toLowerCase());
+          if (reg) {
+            totalJogos++;
+            if (l.venceu) totalVitorias++;
+            somaK += reg.k || 0;
+            somaD += reg.d || 0;
+            somaA += reg.a || 0;
+
+            partidasDoJogador.push({
+              idPartida: p.id,
+              titulo: p.titulo,
+              data: p.data,
+              campeao: reg.campeao,
+              k: reg.k,
+              d: reg.d,
+              a: reg.a,
+              venceu: l.venceu,
+              time: l.nomeTime,
+              rota: reg.rota
+            });
+          }
+        });
+      });
+
+      const winrateNum = totalJogos > 0 ? Math.round((totalVitorias / totalJogos) * 100) : 0;
+      const kdaMedio = somaD > 0 ? ((somaK + somaA) / somaD).toFixed(2) : (somaK + somaA).toFixed(2);
+      const fotoArquivo = `${nickLimpo.toLowerCase()}.png`;
+
+      document.getElementById('perfil-card').innerHTML = `
+        <div class="profile-avatar">
+          <img src="${fotoArquivo}" alt="${nickLimpo}" onerror="this.parentElement.textContent='${nickLimpo.slice(0,2).toUpperCase()}'">
+        </div>
+        <div class="profile-info">
+          <h1>${nickLimpo}</h1>
+          <div class="profile-meta">
+            <span class="badge">Partidas: ${totalJogos}</span>
+            <span class="badge">Winrate: ${winrateNum}%</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('stats-overview').innerHTML = `
+        <div class="stat-box">
+          <div class="stat-box-label">Partidas Disputadas</div>
+          <div class="stat-box-val">${totalJogos}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Taxa de Vitórias (Winrate)</div>
+          <div class="stat-box-val" style="color: ${winrateNum >= 50 ? 'var(--green)' : 'var(--red-side)'};">${winrateNum}%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">KDA Médio</div>
+          <div class="stat-box-val" style="color: var(--primary);">${kdaMedio}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Média K / D / A</div>
+          <div class="stat-box-val" style="font-size: 1.5rem; padding-top: 6px;">
+            ${totalJogos > 0 ? (somaK/totalJogos).toFixed(1) : 0} / ${totalJogos > 0 ? (somaD/totalJogos).toFixed(1) : 0} / ${totalJogos > 0 ? (somaA/totalJogos).toFixed(1) : 0}
+          </div>
+        </div>
+      `;
+
+      const histContainer = document.getElementById('historico-partidas');
+      if (partidasDoJogador.length === 0) {
+        histContainer.innerHTML = `<p style="padding: 20px; color: var(--text-muted); text-align: center;">Este jogador ainda não possui partidas registradas.</p>`;
+        return;
+      }
+
+      histContainer.innerHTML = partidasDoJogador.map(m => {
+        const kdaPartida = m.d > 0 ? ((m.k + m.a) / m.d).toFixed(2) : (m.k + m.a).toFixed(2);
+        return `
+          <div class="player-match-row">
+            <div>
+              <span class="match-result-tag ${m.venceu ? 'win' : 'loss'}">${m.venceu ? 'Vitória' : 'Derrota'}</span>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">${m.data}</div>
+            </div>
+            <div>
+              <div class="match-champion">${m.campeao}</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">Rota: ${m.rota || 'N/A'}</div>
+            </div>
+            <div class="match-kda">
+              ${m.k} / ${m.d} / ${m.a} <span>(${kdaPartida})</span>
+            </div>
+            <div class="match-date">${m.titulo}</div>
+            <div class="match-link-btn">
+              <a href="detalhes-partida.html?id=${m.id}">Ver Jogo</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', carregarPerfil);
+  </script>
+</body>
+</html>

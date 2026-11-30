@@ -580,7 +580,8 @@
   <!-- IMPORTA AS PARTIDAS -->
   <script src="dados-partidas.js"></script>
   <script>
-    const listaNicks = ["Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China", "Kall", "Ryan", "Pancada", "Deimos", "Nando", "Complete"];
+    // 'Complete' foi removido da lista de nicks do elenco principal
+    const listaNicks = ["Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China", "Kall", "Ryan", "Pancada", "Deimos", "Nando"];
 
     const LANES_ORDEM = ["TOP", "JUNGLE", "MID", "ADC", "SUP"];
     const LANES_NOMES = {
@@ -625,9 +626,8 @@
           lados.forEach(l => {
             l.time.jogadores.forEach(reg => {
               const nick = reg.nick;
-              if (!estatisticasJogadores[nick]) {
-                estatisticasJogadores[nick] = { nick: nick, jogos: 0, vitorias: 0, somaK: 0, somaD: 0, somaA: 0, rotas: {}, campeoes: {} };
-              }
+              // Se o jogador não estiver na lista principal do elenco (ex: Complete), ignoramos nos cards
+              if (!estatisticasJogadores[nick]) return;
 
               const est = estatisticasJogadores[nick];
               est.jogos += 1;

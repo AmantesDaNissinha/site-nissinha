@@ -159,7 +159,7 @@
     /* GRID DE LÍDERES */
     .leaders-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 20px;
     }
 
@@ -167,7 +167,7 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 22px;
+      padding: 20px;
       position: relative;
       overflow: hidden;
       transition: transform 0.2s, border-color 0.2s;
@@ -182,7 +182,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -190,14 +190,17 @@
 
     .leader-name {
       font-family: 'Oswald', sans-serif;
-      font-size: 1.8rem;
+      font-size: 1.6rem;
       font-weight: 700;
       margin-bottom: 4px;
       letter-spacing: 0.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .leader-sub {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
@@ -212,11 +215,11 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 700px;
+      min-width: 820px;
     }
 
     th {
-      padding: 14px 16px;
+      padding: 14px 14px;
       text-align: left;
       font-size: 0.72rem;
       text-transform: uppercase;
@@ -225,6 +228,7 @@
       cursor: pointer;
       user-select: none;
       transition: color 0.2s;
+      white-space: nowrap;
     }
 
     th:hover {
@@ -236,7 +240,7 @@
     }
 
     td {
-      padding: 14px 16px;
+      padding: 14px 14px;
       border-bottom: 1px solid var(--border);
       font-size: 0.92rem;
     }
@@ -390,16 +394,17 @@
         <table id="tabela-ranking">
           <thead>
             <tr>
-              <th onclick="ordenarTabela(0)">#</th>
-              <th onclick="ordenarTabela(1)">Jogador</th>
-              <th onclick="ordenarTabela(2)" class="num">Jogos</th>
-              <th onclick="ordenarTabela(3)" class="num">Vitórias</th>
-              <th onclick="ordenarTabela(4)" class="num">KDA</th>
-              <th onclick="ordenarTabela(5)" class="num">Abates</th>
-              <th onclick="ordenarTabela(6)" class="num">Mortes</th>
-              <th onclick="ordenarTabela(7)" class="num">Assist.</th>
-              <th onclick="ordenarTabela(8)" class="num">Visão</th>
-              <th onclick="ordenarTabela(9)" class="num">CS/Min</th>
+              <th>#</th>
+              <th onclick="ordenarTabela('nick')">Jogador ↕</th>
+              <th onclick="ordenarTabela('jogos')" class="num">Jogos ↕</th>
+              <th onclick="ordenarTabela('vitorias')" class="num">Vitórias ↕</th>
+              <th onclick="ordenarTabela('kda')" class="num">KDA ↕</th>
+              <th onclick="ordenarTabela('k')" class="num">Abates ↕</th>
+              <th onclick="ordenarTabela('d')" class="num">Mortes ↕</th>
+              <th onclick="ordenarTabela('a')" class="num">Assist. ↕</th>
+              <th onclick="ordenarTabela('visao')" class="num">Visão ↕</th>
+              <th onclick="ordenarTabela('mediaCs')" class="num">Média CS ↕</th>
+              <th onclick="ordenarTabela('csMin')" class="num">CS/Min ↕</th>
             </tr>
           </thead>
           <tbody id="corpo-ranking">
@@ -417,6 +422,14 @@
   <script src="dados-partidas.js"></script>
   <script>
     const listaNicksEst = ["Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China", "Kall", "Ryan", "Pancada", "Deimos", "Nando"];
+    let dadosGlobais = [];
+    let ordemAtual = { coluna: 'kda', direcao: 'desc' };
+
+    function duracaoParaMinutos(duracaoStr) {
+      if (!duracaoStr || !duracaoStr.includes(':')) return 0;
+      const [min, seg] = duracaoStr.split(':').map(Number);
+      return min + (seg / 60);
+    }
 
     function calcularEstatisticas() {
       const mapa = {};
@@ -430,13 +443,15 @@
           a: 0,
           visao: 0,
           csTotal: 0,
+          minutosTotais: 0,
           mvps: 0
         };
       });
 
       if (typeof partidas !== "undefined") {
         partidas.forEach(p => {
-          // Conta MVP
+          const minutosPartida = duracaoParaMinutos(p.duracao);
+
           if (p.mvp && mapa[p.mvp]) {
             mapa[p.mvp].mvps += 1;
           }
@@ -458,6 +473,7 @@
               mapa[nick].a += reg.a || 0;
               mapa[nick].visao += reg.visao || 0;
               mapa[nick].csTotal += reg.cs || 0;
+              mapa[nick].minutosTotais += minutosPartida;
             });
           });
         });
@@ -466,26 +482,27 @@
       return Object.values(mapa).map(j => {
         const kda = j.d > 0 ? ((j.k + j.a) / j.d).toFixed(2) : (j.k + j.a).toFixed(2);
         const winrate = j.jogos > 0 ? Math.round((j.vitorias / j.jogos) * 100) : 0;
-        const csMin = j.jogos > 0 ? (j.csTotal / (j.jogos * 25)).toFixed(1) : "0.0"; // estimativa de cs/min
-        return { ...j, kda: parseFloat(kda), winrate, csMin };
+        const mediaCs = j.jogos > 0 ? (j.csTotal / j.jogos).toFixed(1) : "0.0";
+        const csMin = j.minutosTotais > 0 ? (j.csTotal / j.minutosTotais).toFixed(1) : "0.0";
+        return { 
+          ...j, 
+          kda: parseFloat(kda), 
+          winrate, 
+          mediaCs: parseFloat(mediaCs), 
+          csMin: parseFloat(csMin) 
+        };
       });
     }
 
-    function renderizarEstatisticas() {
-      const dados = calcularEstatisticas();
-
-      if (dados.length === 0) return;
-
-      // Definir Líderes
+    function preencherLideres(dados) {
       const mvpLider = [...dados].sort((a, b) => b.mvps - a.mvps)[0];
       const kdaLider = [...dados].filter(j => j.jogos > 0).sort((a, b) => b.kda - a.kda)[0];
       const abateLider = [...dados].sort((a, b) => b.k - a.k)[0];
       const assistLider = [...dados].sort((a, b) => b.a - a.a)[0];
       const visaoLider = [...dados].sort((a, b) => b.visao - a.visao)[0];
-      const farmLider = [...dados].filter(j => j.jogos > 0).sort((a, b) => parseFloat(b.csMin) - parseFloat(a.csMin))[0];
+      const farmLider = [...dados].filter(j => j.jogos > 0).sort((a, b) => b.csMin - a.csMin)[0];
       const morreLider = [...dados].sort((a, b) => b.d - a.d)[0];
 
-      // Preencher Cards
       document.getElementById('lider-mvp').textContent = mvpLider && mvpLider.mvps > 0 ? mvpLider.nick : "Nenhum";
       document.getElementById('lider-mvp-sub').textContent = mvpLider && mvpLider.mvps > 0 ? `${mvpLider.mvps} vez(es) MVP` : "Sem registro";
 
@@ -502,16 +519,15 @@
       document.getElementById('lider-visao-sub').textContent = visaoLider ? `${visaoLider.visao} placar total` : "-";
 
       document.getElementById('lider-farm').textContent = farmLider && farmLider.jogos > 0 ? farmLider.nick : "-";
-      document.getElementById('lider-farm-sub').textContent = farmLider && farmLider.jogos > 0 ? `${farmLider.csMin} CS/min` : "-";
+      document.getElementById('lider-farm-sub').textContent = farmLider && farmLider.jogos > 0 ? `${farmLider.csMin.toFixed(1)} CS/min (${farmLider.mediaCs.toFixed(1)}/jogo)` : "-";
 
       document.getElementById('lider-morre').textContent = morreLider && morreLider.d > 0 ? morreLider.nick : "-";
       document.getElementById('lider-morre-sub').textContent = morreLider ? `${morreLider.d} mortes` : "-";
+    }
 
-      // Ordenar e preencher a Tabela de Ranking (por KDA inicialmente)
-      dados.sort((a, b) => b.kda - a.kda);
-
+    function renderizarTabela() {
       const tbody = document.getElementById('corpo-ranking');
-      tbody.innerHTML = dados.map((j, index) => {
+      tbody.innerHTML = dadosGlobais.map((j, index) => {
         const foto = `${j.nick.toLowerCase()}.png`;
         const corKda = j.kda >= 3 ? 'var(--primary)' : 'var(--text-main)';
 
@@ -531,13 +547,43 @@
             <td class="num">${j.d}</td>
             <td class="num">${j.a}</td>
             <td class="num">${j.visao}</td>
-            <td class="num">${j.csMin}</td>
+            <td class="num">${j.mediaCs.toFixed(1)}</td>
+            <td class="num">${j.csMin.toFixed(1)}</td>
           </tr>
         `;
       }).join('');
     }
 
-    document.addEventListener('DOMContentLoaded', renderizarEstatisticas);
+    function ordenarTabela(coluna) {
+      if (ordemAtual.coluna === coluna) {
+        ordemAtual.direcao = ordemAtual.direcao === 'desc' ? 'asc' : 'desc';
+      } else {
+        ordemAtual.coluna = coluna;
+        ordemAtual.direcao = 'desc';
+      }
+
+      dadosGlobais.sort((a, b) => {
+        let valorA = a[coluna];
+        let valorB = b[coluna];
+
+        if (typeof valorA === 'string') {
+          return ordemAtual.direcao === 'desc' 
+            ? valorB.localeCompare(valorA) 
+            : valorA.localeCompare(valorB);
+        }
+
+        return ordemAtual.direcao === 'desc' ? valorB - valorA : valorA - valorB;
+      });
+
+      renderizarTabela();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      dadosGlobais = calcularEstatisticas();
+      preencherLideres(dadosGlobais);
+      dadosGlobais.sort((a, b) => b.kda - a.kda);
+      renderizarTabela();
+    });
   </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Estatísticas de Draft · AMANTES DA NISSINHA</title>
+  <title>Draft · AMANTES DA NISSINHA</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,12 +14,8 @@
       --bg-body: #0b0c0e;
       --bg-surface: #14161a;
       --bg-card: #1c1f26;
-      --bg-card-hover: #252932;
       --primary: #e62429;
-      --primary-hover: #ff3338;
       --gold: #f59e0b;
-      --green: #10b981;
-      --red-side: #ef4444;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
       --border: #2a2e37;
@@ -86,6 +82,8 @@
       display: flex;
       list-style: none;
       gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
     nav a {
@@ -119,11 +117,6 @@
     .page-banner-inner {
       max-width: 1200px;
       margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
     }
 
     .page-banner h1 {
@@ -139,23 +132,6 @@
       margin-top: 4px;
     }
 
-    .search-input {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 10px 14px;
-      border-radius: 6px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      min-width: 240px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .search-input:focus {
-      border-color: var(--primary);
-    }
-
     /* CONTAINER PRINCIPAL */
     main {
       max-width: 1200px;
@@ -163,200 +139,29 @@
       padding: 40px 20px;
       display: flex;
       flex-direction: column;
-      gap: 50px;
+      gap: 30px;
     }
 
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-left: 4px solid var(--primary);
-      padding-left: 14px;
-      margin-bottom: 24px;
+    .content-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 30px;
     }
 
-    .section-header h2 {
+    .content-card h2 {
       font-family: 'Oswald', sans-serif;
       font-size: 1.5rem;
-      letter-spacing: 1px;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
-    }
-
-    .section-hint {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* DESTAQUES DO META (CARDS) */
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    @media (max-width: 1024px) {
-      .meta-grid {
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      }
-    }
-
-    .meta-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .meta-card::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background-color: var(--primary);
-    }
-
-    .meta-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--primary);
-    }
-
-    .meta-content {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .meta-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 8px;
-      object-fit: cover;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-    }
-
-    .meta-info {
-      overflow: hidden;
-    }
-
-    .meta-name {
-      font-family: 'Oswald', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .meta-metric {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* TABELA DE CAMPEÕES */
-    .table-wrapper {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 760px;
-    }
-
-    thead {
-      background-color: var(--bg-card);
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      padding: 14px 16px;
-      text-align: left;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--text-muted);
-      cursor: pointer;
-      user-select: none;
-      transition: color 0.2s;
-    }
-
-    th:hover {
-      color: var(--primary);
-    }
-
-    th.num, td.num {
-      text-align: center;
-    }
-
-    tbody tr {
-      border-bottom: 1px solid var(--border);
-      transition: background-color 0.15s;
-    }
-
-    tbody tr:last-child {
-      border-bottom: none;
-    }
-
-    tbody tr:hover {
-      background-color: var(--bg-card-hover);
-    }
-
-    td {
-      padding: 14px 16px;
-      font-size: 0.92rem;
-    }
-
-    .rank-pos {
-      font-family: 'Oswald', sans-serif;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .rank-pos.top-1 { color: var(--gold); }
-    .rank-pos.top-2 { color: #e5e7eb; }
-    .rank-pos.top-3 { color: #d97706; }
-
-    .champ-cell {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
       color: #fff;
     }
 
-    .champ-cell img {
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      object-fit: cover;
-      background-color: var(--bg-card);
-    }
-
-    .presence-badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 4px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      background-color: rgba(230, 36, 41, 0.15);
-      color: var(--primary);
+    .content-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
     }
 
     /* FOOTER */
@@ -386,7 +191,7 @@
 </head>
 <body>
 
-  <!-- NAVEGAÇÃO -->
+  <!-- NAVBAR -->
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">
@@ -401,6 +206,7 @@
           <li><a href="draft.html" class="active">Draft</a></li>
           <li><a href="estatisticas.html">Estatísticas</a></li>
           <li><a href="clipes.html">Clipes</a></li>
+          <li><a href="youtube.html">YouTube</a></li>
           <li><a href="hall-of-nissinha.html" class="hall-link">Hall of Nissinha</a></li>
         </ul>
       </nav>
@@ -410,53 +216,21 @@
   <!-- BANNER -->
   <section class="page-banner">
     <div class="page-banner-inner">
-      <div>
-        <h1>Estatísticas de Draft</h1>
-        <p id="subtitulo-banner">Campeões mais pickados, banidos e presença no torneio</p>
-      </div>
-      <div>
-        <input type="text" id="busca-campeao" class="search-input" placeholder="Buscar campeão...">
-      </div>
+      <h1>Estatísticas de Draft & Meta</h1>
+      <p>Análise de escolhas, banimentos e campeões mais disputados do torneio</p>
     </div>
   </section>
 
   <!-- CONTEÚDO PRINCIPAL -->
   <main>
-
-    <!-- DESTAQUES DO META -->
-    <section>
-      <div class="section-header">
-        <h2>Destaques do Meta</h2>
+    <div class="content-card">
+      <h2>Painel de Draft</h2>
+      <p>Aqui você acompanha o panorama dos campeões mais picked e banned nas edições do campeonato com regras de Fearless Draft.</p>
+      <div id="draft-content" style="color: var(--text-muted);">
+        <!-- Conteúdo dinâmico ou estático do draft -->
+        <p>Estatísticas de picks e bans em breve...</p>
       </div>
-      <div id="cards-meta" class="meta-grid"></div>
-    </section>
-
-    <!-- TABELA GERAL DE CAMPEÕES NO DRAFT -->
-    <section>
-      <div class="section-header">
-        <h2>Todos os Campeões no Draft</h2>
-        <span class="section-hint">Clique no cabeçalho da coluna para ordenar</span>
-      </div>
-
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th class="num">#</th>
-              <th data-sort="nome">Campeão</th>
-              <th class="num" data-sort="presencaPct">Presença ▾</th>
-              <th class="num" data-sort="picks">Picks</th>
-              <th class="num" data-sort="bans">Bans</th>
-              <th class="num" data-sort="vitorias">Vitórias</th>
-              <th class="num" data-sort="winrate">Winrate</th>
-              <th class="num" data-sort="kdaMedioNum">KDA Médio</th>
-            </tr>
-          </thead>
-          <tbody id="tabela-campeoes"></tbody>
-        </table>
-      </div>
-    </section>
-
+    </div>
   </main>
 
   <!-- RODAPÉ -->
@@ -464,263 +238,5 @@
     <p>AMANTES DA NISSINHA © 2026 · TODOS OS DIREITOS RESERVADOS</p>
   </footer>
 
-  <!-- SCRIPT DE PROCESSAMENTO DE DADOS DE DRAFT -->
-  <script src="dados-partidas.js"></script>
-  <script>
-    const EXCECOES_DDRAGON = {
-      "yuumi": "Yuumi",
-      "aurelion sol": "AurelionSol",
-      "lee sin": "LeeSin",
-      "rek'sai": "RekSai",
-      "kai'sa": "Kaisa",
-      "xin zhao": "XinZhao",
-      "master yi": "MasterYi",
-      "miss fortune": "MissFortune",
-      "twisted fate": "TwistedFate",
-      "tahm kench": "TahmKench",
-      "jarvan iv": "JarvanIV",
-      "dr. mundo": "DrMundo",
-      "kha'zix": "Khazix",
-      "vel'koz": "Velkoz",
-      "cho'gath": "Chogath",
-      "kog'maw": "KogMaw",
-      "nunu & willump": "Nunu",
-      "nunu": "Nunu",
-      "renata glasc": "Renata",
-      "k'sante": "KSante",
-      "bel'veth": "Belveth",
-      "wukong": "MonkeyKing",
-      "leblanc": "Leblanc"
-    };
-
-    const IMAGENS_LOCAIS = {
-      "mel": "mel.jpg",
-      "yunara": "yunara.jpg"
-    };
-
-    function obterIconeCampeao(nome) {
-      if (!nome) return '';
-      const chave = nome.trim().toLowerCase();
-
-      if (IMAGENS_LOCAIS[chave]) {
-        return IMAGENS_LOCAIS[chave];
-      }
-
-      const slug = EXCECOES_DDRAGON[chave] || nome.trim().replace(/[^a-zA-Z0-9]/g, '');
-      return `https://ddragon.leagueoflegends.com/cdn/14.24.1/img/champion/${slug}.png`;
-    }
-
-    let colunaOrdenacao = "presencaPct";
-    let ordemCrescente = false;
-    let termoBusca = "";
-
-    function analisarDrafts() {
-      const mapa = {};
-      let totalPartidas = 0;
-
-      if (typeof partidas !== "undefined" && Array.isArray(partidas)) {
-        totalPartidas = partidas.length;
-
-        partidas.forEach(p => {
-          // 1. Processa os Picks (jogadores dos times azul e vermelho)
-          const lados = [p.timeAzul, p.timeVermelho];
-          lados.forEach(time => {
-            if (time.jogadores) {
-              time.jogadores.forEach(j => {
-                if (!j.campeao) return;
-                const nome = j.campeao.trim();
-                if (!mapa[nome]) {
-                  mapa[nome] = { nome, picks: 0, bans: 0, vitorias: 0, k: 0, d: 0, a: 0, jogosKda: 0 };
-                }
-                mapa[nome].picks += 1;
-                if (time.venceu) mapa[nome].vitorias += 1;
-                
-                if (j.k !== undefined && j.d !== undefined && j.a !== undefined) {
-                  mapa[nome].k += j.k;
-                  mapa[nome].d += j.d;
-                  mapa[nome].a += j.a;
-                  mapa[nome].jogosKda += 1;
-                }
-              });
-            }
-          });
-
-          // 2. Processa os Bans (propriedade p.bans de cada partida)
-          if (p.bans && Array.isArray(p.bans)) {
-            p.bans.forEach(banNome => {
-              if (!banNome) return;
-              const nome = banNome.trim();
-              if (!mapa[nome]) {
-                mapa[nome] = { nome, picks: 0, bans: 0, vitorias: 0, k: 0, d: 0, a: 0, jogosKda: 0 };
-              }
-              mapa[nome].bans += 1;
-            });
-          }
-        });
-      }
-
-      const lista = Object.values(mapa).map(c => {
-        const presencaCount = c.picks + c.bans;
-        const presencaPct = totalPartidas > 0 ? Math.round((presencaCount / totalPartidas) * 100) : 0;
-        const winrate = c.picks > 0 ? Math.round((c.vitorias / c.picks) * 100) : 0;
-        const divisorMortes = c.d === 0 ? 1 : c.d;
-        const kdaMedio = c.jogosKda > 0 ? ((c.k + c.a) / divisorMortes).toFixed(2) : "-";
-
-        return {
-          ...c,
-          presencaCount,
-          presencaPct,
-          winrate,
-          kdaMedioNum: c.jogosKda > 0 ? (c.k + c.a) / divisorMortes : -1,
-          kdaMedio
-        };
-      });
-
-      return { lista, totalPartidas };
-    }
-
-    function renderizarDestaques(lista, totalPartidas) {
-      const container = document.getElementById('cards-meta');
-      document.getElementById('subtitulo-banner').textContent = `Campeões mais pickados, banidos e presença em ${totalPartidas} partida(s) registrada(s)`;
-
-      if (lista.length === 0 || totalPartidas === 0) {
-        container.innerHTML = `
-          <div class="meta-card"><span class="meta-label">Maior Presença</span><div class="meta-name">N/D</div><div class="meta-metric">Sem dados</div></div>
-          <div class="meta-card"><span class="meta-label">Mais Pickado</span><div class="meta-name">N/D</div><div class="meta-metric">Sem dados</div></div>
-          <div class="meta-card"><span class="meta-label">Mais Banido</span><div class="meta-name">N/D</div><div class="meta-metric">Sem dados</div></div>
-          <div class="meta-card"><span class="meta-label">Maior Winrate</span><div class="meta-name">N/D</div><div class="meta-metric">Sem dados</div></div>
-        `;
-        return;
-      }
-
-      const maiorPresenca = [...lista].sort((a, b) => b.presencaCount - a.presencaCount || b.picks - a.picks)[0];
-      const maisPickado = [...lista].sort((a, b) => b.picks - a.picks || b.winrate - a.winrate)[0];
-      const maisBanido = [...lista].sort((a, b) => b.bans - a.bans)[0];
-      const comPicks = lista.filter(c => c.picks > 0);
-      const maiorWinrate = comPicks.length > 0 ? [...comPicks].sort((a, b) => b.winrate - a.winrate || b.picks - a.picks)[0] : null;
-
-      container.innerHTML = `
-        <div class="meta-card">
-          <span class="meta-label">Maior Presença</span>
-          <div class="meta-content">
-            <img src="${obterIconeCampeao(maiorPresenca.nome)}" alt="${maiorPresenca.nome}" class="meta-avatar" onerror="this.style.display='none'">
-            <div class="meta-info">
-              <div class="meta-name">${maiorPresenca.nome}</div>
-              <div class="meta-metric">${maiorPresenca.presencaPct}% (${maiorPresenca.picks}P / ${maiorPresenca.bans}B)</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="meta-card">
-          <span class="meta-label">Mais Pickado</span>
-          <div class="meta-content">
-            <img src="${obterIconeCampeao(maisPickado.nome)}" alt="${maisPickado.nome}" class="meta-avatar" onerror="this.style.display='none'">
-            <div class="meta-info">
-              <div class="meta-name">${maisPickado.nome}</div>
-              <div class="meta-metric">${maisPickado.picks} pick(s) · ${maisPickado.winrate}% WR</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="meta-card">
-          <span class="meta-label">Mais Banido</span>
-          <div class="meta-content">
-            <img src="${obterIconeCampeao(maisBanido.nome)}" alt="${maisBanido.nome}" class="meta-avatar" onerror="this.style.display='none'">
-            <div class="meta-info">
-              <div class="meta-name">${maisBanido.nome}</div>
-              <div class="meta-metric">${maisBanido.bans} ban(s)</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="meta-card">
-          <span class="meta-label">Maior Winrate</span>
-          <div class="meta-content">
-            <img src="${obterIconeCampeao(maiorWinrate ? maiorWinrate.nome : '')}" alt="${maiorWinrate ? maiorWinrate.nome : ''}" class="meta-avatar" onerror="this.style.display='none'">
-            <div class="meta-info">
-              <div class="meta-name">${maiorWinrate ? maiorWinrate.nome : 'N/D'}</div>
-              <div class="meta-metric">${maiorWinrate ? `${maiorWinrate.winrate}% (${maiorWinrate.vitorias}V - ${maiorWinrate.picks - maiorWinrate.vitorias}D)` : 'Sem picks'}</div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderizarTabela(lista) {
-      const tbody = document.getElementById('tabela-campeoes');
-
-      const filtrados = lista.filter(c => c.nome.toLowerCase().includes(termoBusca.toLowerCase()));
-
-      const ordenados = filtrados.sort((a, b) => {
-        if (colunaOrdenacao === "nome") {
-          return ordemCrescente ? a.nome.localeCompare(b.nome) : b.nome.localeCompare(a.nome);
-        }
-
-        const valA = a[colunaOrdenacao];
-        const valB = b[colunaOrdenacao];
-        return ordemCrescente ? valA - valB : valB - valA;
-      });
-
-      if (ordenados.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 24px;">Nenhum campeão encontrado.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = ordenados.map((c, idx) => {
-        const rankClass = idx === 0 ? "top-1" : idx === 1 ? "top-2" : idx === 2 ? "top-3" : "";
-        const icone = obterIconeCampeao(c.nome);
-        const wrStr = c.picks > 0 ? `${c.winrate}%` : "-";
-        const kdaStr = c.kdaMedio;
-
-        return `
-          <tr>
-            <td class="num rank-pos ${rankClass}">${idx + 1}º</td>
-            <td>
-              <div class="champ-cell">
-                <img src="${icone}" alt="${c.nome}" onerror="this.style.display='none'">
-                <span>${c.nome}</span>
-              </div>
-            </td>
-            <td class="num"><span class="presence-badge">${c.presencaPct}%</span></td>
-            <td class="num"><strong>${c.picks}</strong></td>
-            <td class="num">${c.bans}</td>
-            <td class="num">${c.vitorias}</td>
-            <td class="num" style="color: ${c.winrate >= 50 && c.picks > 0 ? 'var(--green)' : 'inherit'};">${wrStr}</td>
-            <td class="num" style="color: var(--primary); font-weight: 700;">${kdaStr}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    document.querySelectorAll('th[data-sort]').forEach(th => {
-      th.addEventListener('click', () => {
-        const col = th.dataset.sort;
-        if (colunaOrdenacao === col) {
-          ordemCrescente = !ordemCrescente;
-        } else {
-          colunaOrdenacao = col;
-          ordemCrescente = col === "nome";
-        }
-        
-        document.querySelectorAll('th[data-sort]').forEach(t => t.textContent = t.textContent.replace(/ [▴▾]/g, ''));
-        th.textContent += ordemCrescente ? " ▴" : " ▾";
-
-        const { lista } = analisarDrafts();
-        renderizarTabela(lista);
-      });
-    });
-
-    document.getElementById('busca-campeao').addEventListener('input', (e) => {
-      termoBusca = e.target.value;
-      const { lista } = analisarDrafts();
-      renderizarTabela(lista);
-    });
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const { lista, totalPartidas } = analisarDrafts();
-      renderizarDestaques(lista, totalPartidas);
-      renderizarTabela(lista);
-    });
-  </script>
 </body>
 </html>

@@ -548,6 +548,7 @@
           <button class="filter-btn" data-rota="MID">Mid</button>
           <button class="filter-btn" data-rota="ADC">ADC</button>
           <button class="filter-btn" data-rota="SUP">Sup</button>
+          <button class="filter-btn" data-rota="SOLO">X1</button>
           <button class="filter-btn" data-rota="SEM JOGOS">Sem Jogos</button>
         </div>
       </div>
@@ -568,8 +569,8 @@
     <!-- ESTATÍSTICAS POR LANE -->
     <section>
       <div class="section-header">
-        <h2>Estatísticas por Lane</h2>
-        <span class="section-hint">Jogos, Winrate e KDA divididos por posição</span>
+        <h2>Estatísticas por Lane & X1</h2>
+        <span class="section-hint">Jogos, Winrate e KDA divididos por posição e duelos</span>
       </div>
       <div id="grid-lanes" class="lanes-grid"></div>
     </section>
@@ -585,13 +586,14 @@
   <script>
     const listaNicks = ["Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China", "Kall", "Ryan", "Pancada", "Deimos", "Nando"];
 
-    const LANES_ORDEM = ["TOP", "JUNGLE", "MID", "ADC", "SUP"];
+    const LANES_ORDEM = ["TOP", "JUNGLE", "MID", "ADC", "SUP", "SOLO"];
     const LANES_NOMES = {
       TOP: "Top Lane",
       JUNGLE: "Jungle",
       MID: "Mid Lane",
       ADC: "Bot Lane (ADC)",
-      SUP: "Suporte"
+      SUP: "Suporte",
+      SOLO: "X1 / Duelos"
     };
 
     let rotaSelecionada = "TODOS";
@@ -603,7 +605,7 @@
 
     function analisarDadosTorneio() {
       const estatisticasJogadores = {};
-      const mapaLanes = { TOP: {}, JUNGLE: {}, MID: {}, ADC: {}, SUP: {} };
+      const mapaLanes = { TOP: {}, JUNGLE: {}, MID: {}, ADC: {}, SUP: {}, SOLO: {} };
 
       listaNicks.forEach(nick => {
         estatisticasJogadores[nick] = {
@@ -637,20 +639,22 @@
               est.somaD += reg.d || 0;
               est.somaA += reg.a || 0;
 
-              if (reg.rota) {
-                const rota = reg.rota.toUpperCase();
-                est.rotas[rota] = (est.rotas[rota] || 0) + 1;
+              let rota = reg.rota ? reg.rota.toUpperCase() : "TOP";
+              if (p.formato === "X1" || p.formato === "MELHOR DE TRÊS (MD3)") {
+                rota = "SOLO";
+              }
 
-                if (mapaLanes[rota]) {
-                  if (!mapaLanes[rota][nick]) {
-                    mapaLanes[rota][nick] = { nick: nick, jogos: 0, vitorias: 0, k: 0, d: 0, a: 0 };
-                  }
-                  mapaLanes[rota][nick].jogos += 1;
-                  if (l.venceu) mapaLanes[rota][nick].vitorias += 1;
-                  mapaLanes[rota][nick].k += reg.k || 0;
-                  mapaLanes[rota][nick].d += reg.d || 0;
-                  mapaLanes[rota][nick].a += reg.a || 0;
+              est.rotas[rota] = (est.rotas[rota] || 0) + 1;
+
+              if (mapaLanes[rota]) {
+                if (!mapaLanes[rota][nick]) {
+                  mapaLanes[rota][nick] = { nick: nick, jogos: 0, vitorias: 0, k: 0, d: 0, a: 0 };
                 }
+                mapaLanes[rota][nick].jogos += 1;
+                if (l.venceu) mapaLanes[rota][nick].vitorias += 1;
+                mapaLanes[rota][nick].k += reg.k || 0;
+                mapaLanes[rota][nick].d += reg.d || 0;
+                mapaLanes[rota][nick].a += reg.a || 0;
               }
 
               if (reg.campeao) {
@@ -812,13 +816,13 @@
 
             <div class="lane-highlights">
               <div class="lane-highlight-box">
-                <span class="lane-highlight-label">Mais Jogou na Rota</span>
+                <span class="lane-highlight-label">Mais Jogou</span>
                 <span class="lane-highlight-val">${maisJogou ? maisJogou.nick : "-"}</span>
                 <span class="lane-highlight-sub">${maisJogou ? maisJogou.jogos + " jogo(s)" : "Sem dados"}</span>
               </div>
 
               <div class="lane-highlight-box">
-                <span class="lane-highlight-label">Melhor KDA na Rota</span>
+                <span class="lane-highlight-label">Melhor KDA</span>
                 <span class="lane-highlight-val">${melhorKdaObj ? melhorKdaObj.nick : "-"}</span>
                 <span class="lane-highlight-sub">${
                   melhorKdaObj
@@ -838,7 +842,7 @@
                 </tr>
               </thead>
               <tbody>
-                ${linhasTabela || `<tr><td colspan="4" style="color: var(--text-muted); text-align: center;">Nenhum registro nesta lane.</td></tr>`}
+                ${linhasTabela || `<tr><td colspan="4" style="color: var(--text-muted); text-align: center;">Nenhum registro nesta categoria.</td></tr>`}
               </tbody>
             </table>
           </article>

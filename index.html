@@ -429,7 +429,11 @@
         const isUltimo = idx === 0;
         const tagJogo = isUltimo ? "Último Jogo" : `Jogo ${partidas.length - idx}`;
         const vencedorAzul = p.timeAzul.venceu;
-        const placarTexto = vencedorAzul ? "1 x 0" : "0 x 1";
+        
+        // Pega o placar real definido no dados-partidas.js (ex: 2 x 1)
+        const placarAzul = p.timeAzul.placarSerie !== undefined ? p.timeAzul.placarSerie : (vencedorAzul ? 1 : 0);
+        const placarVermelho = p.timeVermelho.placarSerie !== undefined ? p.timeVermelho.placarSerie : (!vencedorAzul ? 1 : 0);
+        const placarTexto = `${placarAzul} x ${placarVermelho}`;
 
         return `
           <a href="detalhes-partida.html?id=${p.id}" class="match-home-card">

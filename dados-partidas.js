@@ -188,7 +188,7 @@ const partidas = [
       abatesTotais: 2,
       venceu: true,
       jogadores: [
-        { nick: "Chico", rota: "SOLO", campeao: "Pantheon", k: 2, d: 0, a: 0, cs: 0, visao: 0 }
+        { nick: "Chico", rota: "SOLO", campeao: "Pantheon", k: 2, d: 1, a: 0, cs: 0, visao: 0 }
       ]
     },
     timeVermelho: {
@@ -197,7 +197,7 @@ const partidas = [
       abatesTotais: 1,
       venceu: false,
       jogadores: [
-        { nick: "Ryan", rota: "SOLO", campeao: "Aatrox", k: 1, d: 0, a: 0, cs: 0, visao: 0 }
+        { nick: "Ryan", rota: "SOLO", campeao: "Aatrox", k: 1, d: 2, a: 0, cs: 0, visao: 0 }
       ]
     }
   }

@@ -179,7 +179,7 @@ const partidas = [
     titulo: "X1 Valendo a Alma: Chico vs Ryan",
     data: "01/12/2026",
     formato: "MELHOR DE TRÊS (MD3)",
-    duracao: "35:00",
+    duracao: "O Suficiente",
     mvp: "Chico",
     bans: [],
     timeAzul: {

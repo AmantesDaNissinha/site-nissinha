@@ -325,7 +325,7 @@
       <h1>Estatísticas da Competição</h1>
       <p>Desempenho individual e líderes das estatísticas da temporada</p>
     </div>
-  </section>
+  </main>
 
   <!-- CONTEÚDO PRINCIPAL -->
   <main>
@@ -385,6 +385,13 @@
           <div class="leader-sub" id="lider-morre-sub">-</div>
         </div>
 
+        <!-- Rei do X1 -->
+        <div class="leader-card" style="border-left: 4px solid #f59e0b;">
+          <div class="leader-title" style="color: #f59e0b;">👑 Rei do X1</div>
+          <div class="leader-name" id="lider-x1">-</div>
+          <div class="leader-sub" id="lider-x1-sub">-</div>
+        </div>
+
       </div>
     </section>
 
@@ -416,6 +423,30 @@
         </table>
       </div>
     </section>
+
+    <!-- RANKING DE X1 -->
+    <section>
+      <div class="section-header">
+        <h2>Ranking de X1 & MD3</h2>
+      </div>
+      <div class="ranking-container">
+        <table id="tabela-x1">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Jogador</th>
+              <th class="num">Séries Jogadas</th>
+              <th class="num">Séries Vencidas</th>
+              <th class="num">Placar (V - D)</th>
+              <th class="num">Winrate X1</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-x1">
+            <!-- Preenchido via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -426,6 +457,7 @@
   <script>
     const listaNicksEst = ["Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China", "Kall", "Ryan", "Pancada", "Deimos", "Nando"];
     let dadosGlobais = [];
+    let dadosX1Globais = [];
     let ordemAtual = { coluna: 'kda', direcao: 'desc' };
 
     function duracaoParaMinutos(duracaoStr) {
@@ -436,6 +468,8 @@
 
     function calcularEstatisticas() {
       const mapa = {};
+      const mapaX1 = {};
+
       listaNicksEst.forEach(nick => {
         mapa[nick] = {
           nick,
@@ -449,6 +483,14 @@
           minutosTotais: 0,
           mvps: 0
         };
+
+        mapaX1[nick] = {
+          nick,
+          seriesJogadas: 0,
+          seriesVencidas: 0,
+          placarV: 0,
+          placarD: 0
+        };
       });
 
       if (typeof partidas !== "undefined") {
@@ -457,6 +499,28 @@
 
           if (p.mvp && mapa[p.mvp]) {
             mapa[p.mvp].mvps += 1;
+          }
+
+          // Computar dados de X1 / MD3
+          if (p.formato === "X1" || p.formato === "MELHOR DE TRÊS (MD3)") {
+            const nomeAzul = p.timeAzul.nome;
+            const nomeVermelho = p.timeVermelho.nome;
+            const venceuAzul = p.timeAzul.venceu;
+            const venceuVermelho = p.timeVermelho.venceu;
+
+            if (mapaX1[nomeAzul]) {
+              mapaX1[nomeAzul].seriesJogadas += 1;
+              if (venceuAzul) mapaX1[nomeAzul].seriesVencidas += 1;
+              mapaX1[nomeAzul].placarV += p.timeAzul.placarSerie || 0;
+              mapaX1[nomeAzul].placarD += p.timeVermelho.placarSerie || 0;
+            }
+
+            if (mapaX1[nomeVermelho]) {
+              mapaX1[nomeVermelho].seriesJogadas += 1;
+              if (venceuVermelho) mapaX1[nomeVermelho].seriesVencidas += 1;
+              mapaX1[nomeVermelho].placarV += p.timeVermelho.placarSerie || 0;
+              mapaX1[nomeVermelho].placarD += p.timeAzul.placarSerie || 0;
+            }
           }
 
           const lados = [
@@ -482,6 +546,14 @@
         });
       }
 
+      dadosX1Globais = Object.values(mapaX1)
+        .filter(x => x.seriesJogadas > 0)
+        .map(x => {
+          const wr = x.seriesJogadas > 0 ? Math.round((x.seriesVencidas / x.seriesJogadas) * 100) : 0;
+          return { ...x, winrate: wr };
+        })
+        .sort((a, b) => b.seriesVencidas - a.seriesVencidas || b.placarV - a.placarV);
+
       return Object.values(mapa).map(j => {
         const kda = j.d > 0 ? ((j.k + j.a) / j.d).toFixed(2) : (j.k + j.a).toFixed(2);
         const winrate = j.jogos > 0 ? Math.round((j.vitorias / j.jogos) * 100) : 0;
@@ -505,6 +577,7 @@
       const visaoLider = [...dados].sort((a, b) => b.visao - a.visao)[0];
       const farmLider = [...dados].filter(j => j.jogos > 0).sort((a, b) => b.csMin - a.csMin)[0];
       const morreLider = [...dados].sort((a, b) => b.d - a.d)[0];
+      const x1Lider = dadosX1Globais[0];
 
       document.getElementById('lider-mvp').textContent = mvpLider && mvpLider.mvps > 0 ? mvpLider.nick : "Nenhum";
       document.getElementById('lider-mvp-sub').textContent = mvpLider && mvpLider.mvps > 0 ? `${mvpLider.mvps} vez(es) MVP` : "Sem registro";
@@ -526,9 +599,13 @@
 
       document.getElementById('lider-morre').textContent = morreLider && morreLider.d > 0 ? morreLider.nick : "-";
       document.getElementById('lider-morre-sub').textContent = morreLider ? `${morreLider.d} mortes` : "-";
+
+      document.getElementById('lider-x1').textContent = x1Lider ? x1Lider.nick : "Nenhum";
+      document.getElementById('lider-x1-sub').textContent = x1Lider ? `${x1Lider.seriesVencidas} vitória(s) no X1` : "Sem registro";
     }
 
-    function renderizarTabela() {
+    function renderizarTabelas() {
+      // Tabela de Ranking Individual
       const tbody = document.getElementById('corpo-ranking');
       tbody.innerHTML = dadosGlobais.map((j, index) => {
         const foto = `${j.nick.toLowerCase()}.png`;
@@ -555,6 +632,31 @@
           </tr>
         `;
       }).join('');
+
+      // Tabela de X1
+      const tbodyX1 = document.getElementById('corpo-x1');
+      if (dadosX1Globais.length === 0) {
+        tbodyX1.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Nenhum X1 registrado ainda.</td></tr>`;
+      } else {
+        tbodyX1.innerHTML = dadosX1Globais.map((x, index) => {
+          const foto = `${x.nick.toLowerCase()}.png`;
+          return `
+            <tr>
+              <td><strong>${index + 1}º</strong></td>
+              <td>
+                <div class="player-row-cell">
+                  <img src="${foto}" alt="${x.nick}" onerror="this.style.display='none'">
+                  <span>${x.nick}</span>
+                </div>
+              </td>
+              <td class="num">${x.seriesJogadas}</td>
+              <td class="num">${x.seriesVencidas}</td>
+              <td class="num"><strong>${x.placarV} - ${x.placarD}</strong></td>
+              <td class="num">${x.winrate}%</td>
+            </tr>
+          `;
+        }).join('');
+      }
     }
 
     function ordenarTabela(coluna) {
@@ -578,14 +680,14 @@
         return ordemAtual.direcao === 'desc' ? valorB - valorA : valorA - valorB;
       });
 
-      renderizarTabela();
+      renderizarTabelas();
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       dadosGlobais = calcularEstatisticas();
       preencherLideres(dadosGlobais);
       dadosGlobais.sort((a, b) => b.kda - a.kda);
-      renderizarTabela();
+      renderizarTabelas();
     });
   </script>
 </body>

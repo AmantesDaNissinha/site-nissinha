@@ -5,7 +5,7 @@ const partidas = [
     data: "29/11/2026",
     formato: "PARTIDA ÚNICA",
     duracao: "43:20",
-    mvp: "Igor",
+    mvp: "Jotaeme",
     bans: ["Nocturne", "Shaco", "Yuumi", "Mordekaiser", "Samira", "Katarina", "Yunara", "Sivir"],
     timeAzul: {
       nome: "Time Azul",
@@ -40,7 +40,7 @@ const partidas = [
     data: "29/11/2026",
     formato: "PARTIDA ÚNICA",
     duracao: "34:34",
-    mvp: "Leuxz",
+    mvp: "Pancada",
     bans: ["Yuumi", "LeBlanc", "Zed", "Aatrox", "Warwick", "Yunara", "Ambessa", "Orianna", "Briar", "Blitzcrank"],
     timeAzul: {
       nome: "Time Azul",

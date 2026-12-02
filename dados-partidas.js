@@ -5,7 +5,7 @@ const partidas = [
     data: "29/11/2026",
     formato: "PARTIDA ÚNICA",
     duracao: "43:20",
-    mvp: "Jotaeme",
+    mvp: "Igor",
     bans: ["Nocturne", "Shaco", "Yuumi", "Mordekaiser", "Samira", "Katarina", "Yunara", "Sivir"],
     timeAzul: {
       nome: "Time Azul",
@@ -40,7 +40,7 @@ const partidas = [
     data: "29/11/2026",
     formato: "PARTIDA ÚNICA",
     duracao: "34:34",
-    mvp: "Jotaeme",
+    mvp: "Leuxz",
     bans: ["Yuumi", "LeBlanc", "Zed", "Aatrox", "Warwick", "Yunara", "Ambessa", "Orianna", "Briar", "Blitzcrank"],
     timeAzul: {
       nome: "Time Azul",
@@ -169,8 +169,35 @@ const partidas = [
         { nick: "Complete", rota: "TOP",    campeao: "Jax",      k: 13, d: 1,  a: 5,  cs: 232, visao: 22 },
         { nick: "Leuxz",    rota: "JUNGLE", campeao: "Cho'Gath", k: 6,  d: 3,  a: 7,  cs: 159, visao: 13 },
         { nick: "Ryan",     rota: "MID",    campeao: "Akali",    k: 5,  d: 3,  a: 7,  cs: 151, visao: 29 },
-        { nick: "Galado", rota: "ADC",    campeao: "Ezreal",   k: 6,  d: 4,  a: 14, cs: 215, visao: 24 },
-        { nick: "Deimos",    rota: "SUP",    campeao: "Blitzcrank",k: 0, d: 4,  a: 18, cs: 36,  visao: 80 }
+        { nick: "Galado",   rota: "ADC",    campeao: "Ezreal",   k: 6,  d: 4,  a: 14, cs: 215, visao: 24 },
+        { nick: "Deimos",   rota: "SUP",    campeao: "Blitzcrank",k: 0, d: 4,  a: 18, cs: 36,  visao: 80 }
+      ]
+    }
+  },
+  {
+    id: "6",
+    titulo: "X1 Valendo a Alma: Chico vs Ryan",
+    data: "01/12/2026",
+    formato: "MELHOR DE TRÊS (MD3)",
+    duracao: "35:00",
+    mvp: "Chico",
+    bans: [],
+    timeAzul: {
+      nome: "Chico",
+      placarSerie: 2,
+      abatesTotais: 2,
+      venceu: true,
+      jogadores: [
+        { nick: "Chico", rota: "SOLO", campeao: "Pantheon", k: 2, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Ryan",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: false,
+      jogadores: [
+        { nick: "Ryan", rota: "SOLO", campeao: "Aatrox", k: 1, d: 0, a: 0, cs: 0, visao: 0 }
       ]
     }
   }

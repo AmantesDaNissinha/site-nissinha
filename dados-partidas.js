@@ -169,8 +169,8 @@ const partidas = [
         { nick: "Complete", rota: "TOP",    campeao: "Jax",      k: 13, d: 1,  a: 5,  cs: 232, visao: 22 },
         { nick: "Leuxz",    rota: "JUNGLE", campeao: "Cho'Gath", k: 6,  d: 3,  a: 7,  cs: 159, visao: 13 },
         { nick: "Ryan",     rota: "MID",    campeao: "Akali",    k: 5,  d: 3,  a: 7,  cs: 151, visao: 29 },
-        { nick: "Complete", rota: "ADC",    campeao: "Ezreal",   k: 6,  d: 4,  a: 14, cs: 215, visao: 24 },
-        { nick: "Leuxz",    rota: "SUP",    campeao: "Blitzcrank",k: 0, d: 4,  a: 18, cs: 36,  visao: 80 }
+        { nick: "Galado", rota: "ADC",    campeao: "Ezreal",   k: 6,  d: 4,  a: 14, cs: 215, visao: 24 },
+        { nick: "Deimos",    rota: "SUP",    campeao: "Blitzcrank",k: 0, d: 4,  a: 18, cs: 36,  visao: 80 }
       ]
     }
   }

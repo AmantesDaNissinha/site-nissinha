@@ -103,5 +103,75 @@ const partidas = [
         { nick: "Leuxz",    rota: "TOP",    campeao: "Heimerdinger", k: 4,  d: 9,  a: 7,  cs: 142, visao: 22 }
       ]
     }
+  },
+  {
+    id: "4",
+    titulo: "Jogo 4",
+    data: "30/12/2026",
+    formato: "PARTIDA ÚNICA",
+    duracao: "25:32",
+    mvp: "Igor",
+    bans: ["LeBlanc", "Yuumi", "Zed", "Nocturne", "Diana", "Warwick", "Ambessa", "Yunara", "Volibear", "Yorick"],
+    timeAzul: {
+      nome: "Time Azul",
+      placarSerie: 1,
+      abatesTotais: 0,
+      venceu: true,
+      jogadores: [
+        { nick: "Jotaeme",  rota: "TOP",    campeao: "Gnar",     k: 4,  d: 6,  a: 5,  cs: 179, visao: 21 },
+        { nick: "Kall",     rota: "JUNGLE", campeao: "Naafiri",  k: 8,  d: 6,  a: 5,  cs: 139, visao: 23 },
+        { nick: "Igor",     rota: "MID",    campeao: "Yasuo",    k: 5,  d: 5,  a: 12, cs: 173, visao: 24 },
+        { nick: "Chico",    rota: "ADC",    campeao: "Lucian",   k: 8,  d: 5,  a: 3,  cs: 162, visao: 32 },
+        { nick: "Complete", rota: "SUP",    campeao: "Karma",    k: 9,  d: 6,  a: 13, cs: 8,   visao: 66 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Time Vermelho",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Ryan",     rota: "TOP",    campeao: "Aatrox",   k: 4,  d: 5,  a: 1,  cs: 166, visao: 17 },
+        { nick: "Galado",   rota: "JUNGLE", campeao: "Viego",    k: 9,  d: 6,  a: 8,  cs: 152, visao: 10 },
+        { nick: "Deimos",   rota: "MID",    campeao: "Irelia",   k: 7,  d: 8,  a: 3,  cs: 188, visao: 17 },
+        { nick: "Complete", rota: "ADC",    campeao: "Ezreal",   k: 7,  d: 7,  a: 6,  cs: 162, visao: 20 },
+        { nick: "Leuxz",    rota: "SUP",    campeao: "Blitzcrank",k: 1, d: 8,  a: 8,  cs: 10,  visao: 28 }
+      ]
+    }
+  },
+  {
+    id: "5",
+    titulo: "Jogo 5",
+    data: "01/12/2026",
+    formato: "PARTIDA ÚNICA",
+    duracao: "25:32",
+    mvp: "Leuxz",
+    bans: ["LeBlanc", "Yuumi", "Zed", "Nocturne", "Diana", "Warwick", "Ambessa", "Yunara", "Volibear", "Yorick"],
+    timeAzul: {
+      nome: "Time Azul",
+      placarSerie: 1,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Kall",     rota: "TOP",    campeao: "Warwick",  k: 2,  d: 2,  a: 2,  cs: 179, visao: 20 },
+        { nick: "Complete", rota: "JUNGLE", campeao: "Vi",       k: 4,  d: 7,  a: 6,  cs: 139, visao: 25 },
+        { nick: "Chico",    rota: "MID",    campeao: "Lissandra",k: 4,  d: 5,  a: 3,  cs: 214, visao: 19 },
+        { nick: "Jotaeme",  rota: "ADC",    campeao: "Samira",   k: 5,  d: 7,  a: 6,  cs: 226, visao: 22 },
+        { nick: "Igor",     rota: "SUP",    campeao: "Nautilus", k: 0,  d: 8,  a: 12, cs: 21,  visao: 59 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Time Vermelho",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: true,
+      jogadores: [
+        { nick: "Complete", rota: "TOP",    campeao: "Jax",      k: 13, d: 1,  a: 5,  cs: 232, visao: 22 },
+        { nick: "Leuxz",    rota: "JUNGLE", campeao: "Cho'Gath", k: 6,  d: 3,  a: 7,  cs: 159, visao: 13 },
+        { nick: "Ryan",     rota: "MID",    campeao: "Akali",    k: 5,  d: 3,  a: 7,  cs: 151, visao: 29 },
+        { nick: "Complete", rota: "ADC",    campeao: "Ezreal",   k: 6,  d: 4,  a: 14, cs: 215, visao: 24 },
+        { nick: "Leuxz",    rota: "SUP",    campeao: "Blitzcrank",k: 0, d: 4,  a: 18, cs: 36,  visao: 80 }
+      ]
+    }
   }
 ];

@@ -224,7 +224,7 @@ const partidas = [
       abatesTotais: 0,
       venceu: false,
       jogadores: [
-        { nick: "Ryan", rota: "SOLO", campeao: "Zeri", k: 0, d: 2, a: 0, cs: 0, visao: 0 }
+        { nick: "Ryan", rota: "SOLO", campeao: "Zed", k: 0, d: 2, a: 0, cs: 0, visao: 0 }
       ]
     }
   },

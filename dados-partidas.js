@@ -5,7 +5,7 @@ const partidas = [
     data: "29/11/2026",
     formato: "PARTIDA ÚNICA",
     duracao: "43:20",
-    mvp: "Jotaeme",
+    mvp: "Igor",
     bans: ["Nocturne", "Shaco", "Yuumi", "Mordekaiser", "Samira", "Katarina", "Yunara", "Sivir"],
     timeAzul: {
       nome: "Time Azul",
@@ -198,6 +198,60 @@ const partidas = [
       venceu: false,
       jogadores: [
         { nick: "Ryan", rota: "SOLO", campeao: "Aatrox", k: 1, d: 2, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "7",
+    titulo: "X1: Jotaeme vs Ryan",
+    data: "01/12/2026",
+    formato: "MELHOR DE TRÊS (MD3)",
+    duracao: "O Suficiente",
+    mvp: "Jotaeme",
+    bans: [],
+    timeAzul: {
+      nome: "Jotaeme",
+      placarSerie: 2,
+      abatesTotais: 2,
+      venceu: true,
+      jogadores: [
+        { nick: "Jotaeme", rota: "SOLO", campeao: "LeBlanc", k: 2, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Ryan",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Ryan", rota: "SOLO", campeao: "Zeri", k: 0, d: 2, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "8",
+    titulo: "X1: Jotaeme vs Ryan",
+    data: "01/12/2026",
+    formato: "MELHOR DE TRÊS (MD3)",
+    duracao: "O Suficiente",
+    mvp: "Jotaeme",
+    bans: [],
+    timeAzul: {
+      nome: "Jotaeme",
+      placarSerie: 2,
+      abatesTotais: 2,
+      venceu: true,
+      jogadores: [
+        { nick: "Jotaeme", rota: "SOLO", campeao: "Sett", k: 2, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Ryan",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: false,
+      jogadores: [
+        { nick: "Ryan", rota: "SOLO", campeao: "Jax", k: 1, d: 2, a: 0, cs: 0, visao: 0 }
       ]
     }
   }

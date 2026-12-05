@@ -257,7 +257,7 @@ const partidas = [
   },
   {
     id: "9",
-    titulo: "Partida 5x5 - Jogo 1",
+    titulo: "Jogo 6",
     data: "04/12/2026",
     formato: "PARTIDA ÚNICA",
     duracao: "25:36",
@@ -292,7 +292,7 @@ const partidas = [
   },
   {
     id: "10",
-    titulo: "Partida 5x5 - Jogo 2",
+    titulo: "Jogo 7",
     data: "05/12/2026",
     formato: "PARTIDA ÚNICA",
     duracao: "36:13",
@@ -327,7 +327,7 @@ const partidas = [
   },
   {
     id: "11",
-    titulo: "Partida 5x5 - Jogo da Discórdia",
+    titulo: "Jogo 8 - Partida da Discórdia",
     data: "05/12/2026",
     formato: "PARTIDA ÚNICA",
     duracao: "21:10",

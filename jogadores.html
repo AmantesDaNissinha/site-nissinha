@@ -19,6 +19,7 @@
       --primary-hover: #ff3338;
       --gold: #f59e0b;
       --green: #10b981;
+      --red-side: #ef4444;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
       --border: #2a2e37;
@@ -357,7 +358,7 @@
     /* SEÇÃO ESTATÍSTICAS POR LANE */
     .lanes-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
       gap: 20px;
     }
 
@@ -400,9 +401,9 @@
 
     .lane-highlights {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding: 14px 18px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border);
       background-color: rgba(0, 0, 0, 0.15);
     }
@@ -411,28 +412,37 @@
       background-color: var(--bg-body);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 10px 12px;
+      padding: 8px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .lane-highlight-label {
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--text-muted);
       display: block;
+      line-height: 1.25;
+      margin-bottom: 4px;
     }
 
     .lane-highlight-val {
       font-family: 'Oswald', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .lane-highlight-sub {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--gold);
       display: block;
+      margin-top: 2px;
     }
 
     .lane-table {
@@ -606,6 +616,7 @@
     function analisarDadosTorneio() {
       const estatisticasJogadores = {};
       const mapaLanes = { TOP: {}, JUNGLE: {}, MID: {}, ADC: {}, SUP: {}, SOLO: {} };
+      const recordesUnicosLane = { TOP: null, JUNGLE: null, MID: null, ADC: null, SUP: null, SOLO: null };
 
       listaNicks.forEach(nick => {
         estatisticasJogadores[nick] = {
@@ -655,6 +666,29 @@
                 mapaLanes[rota][nick].k += reg.k || 0;
                 mapaLanes[rota][nick].d += reg.d || 0;
                 mapaLanes[rota][nick].a += reg.a || 0;
+
+                // Calcula KDA na partida única para o recorde da lane
+                const k = reg.k || 0;
+                const d = reg.d || 0;
+                const a = reg.a || 0;
+                if ((k + d + a) > 0) {
+                  const kdaPartida = (k + a) / (d || 1);
+                  const atual = recordesUnicosLane[rota];
+                  // Critério de desempate: maior KDA; se empatar, prefere quem teve 0 mortes (Perfeito)
+                  if (
+                    !atual ||
+                    kdaPartida > atual.kda ||
+                    (kdaPartida === atual.kda && d === 0 && atual.d > 0)
+                  ) {
+                    recordesUnicosLane[rota] = {
+                      nick: nick,
+                      kda: kdaPartida,
+                      k: k,
+                      d: d,
+                      a: a
+                    };
+                  }
+                }
               }
 
               if (reg.campeao) {
@@ -665,7 +699,7 @@
         });
       }
 
-      return { estatisticasJogadores, mapaLanes };
+      return { estatisticasJogadores, mapaLanes, recordesUnicosLane };
     }
 
     function renderizarJogadores() {
@@ -770,7 +804,7 @@
     function renderizarLanes() {
       const container = document.getElementById('grid-lanes');
       if (!container) return;
-      const { mapaLanes } = analisarDadosTorneio();
+      const { mapaLanes, recordesUnicosLane } = analisarDadosTorneio();
 
       container.innerHTML = LANES_ORDEM.map(lane => {
         const laneData = mapaLanes[lane] || {};
@@ -782,9 +816,11 @@
         const maisJogou = listaJogadores[0];
         const totalPartidasLane = listaJogadores.reduce((acc, j) => acc + j.jogos, 0);
 
-        const melhorKdaObj = [...listaJogadores]
+        const melhorKdaGeralObj = [...listaJogadores]
           .filter(j => (j.k + j.d + j.a) > 0)
           .sort((a, b) => ((b.k + b.a) / (b.d || 1)) - ((a.k + a.a) / (a.d || 1)))[0];
+
+        const recordeUnico = recordesUnicosLane[lane];
 
         const linhasTabela = listaJogadores.map(j => {
           const wr = j.jogos > 0 ? Math.round((j.vitorias / j.jogos) * 100) + "%" : "0%";
@@ -822,12 +858,22 @@
               </div>
 
               <div class="lane-highlight-box">
-                <span class="lane-highlight-label">Melhor KDA</span>
-                <span class="lane-highlight-val">${melhorKdaObj ? melhorKdaObj.nick : "-"}</span>
+                <span class="lane-highlight-label">Melhor KDA (Partida)</span>
+                <span class="lane-highlight-val">${recordeUnico ? recordeUnico.nick : "-"}</span>
                 <span class="lane-highlight-sub">${
-                  melhorKdaObj
-                    ? ((melhorKdaObj.k + melhorKdaObj.a) / (melhorKdaObj.d || 1)).toFixed(2) + " KDA"
-                    : "Preencha K/D/A"
+                  recordeUnico
+                    ? recordeUnico.kda.toFixed(2) + " KDA"
+                    : "Sem dados"
+                }</span>
+              </div>
+
+              <div class="lane-highlight-box">
+                <span class="lane-highlight-label">Melhor KDA Geral</span>
+                <span class="lane-highlight-val">${melhorKdaGeralObj ? melhorKdaGeralObj.nick : "-"}</span>
+                <span class="lane-highlight-sub">${
+                  melhorKdaGeralObj
+                    ? ((melhorKdaGeralObj.k + melhorKdaGeralObj.a) / (melhorKdaGeralObj.d || 1)).toFixed(2) + " KDA"
+                    : "Sem dados"
                 }</span>
               </div>
             </div>

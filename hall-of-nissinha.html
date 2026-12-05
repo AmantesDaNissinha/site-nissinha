@@ -213,6 +213,10 @@
       gap: 14px;
     }
 
+    .moggador-card.negative {
+      border-color: rgba(230, 36, 41, 0.4);
+    }
+
     .moggador-info {
       display: flex;
       align-items: center;
@@ -224,7 +228,7 @@
       width: 65px;
       height: 65px;
       flex-shrink: 0;
-      margin-top: 8px; /* Espaço para a coroa encaixar no canto superior */
+      margin-top: 8px;
     }
 
     .moggador-avatar {
@@ -236,7 +240,7 @@
       background-color: var(--bg-body);
     }
 
-    /* COROA NO CANTO SUPERIOR ESQUERDO E INCLINADA */
+    /* COROA / SÍMBOLO NO CANTO SUPERIOR ESQUERDO E INCLINADO */
     .player-crown {
       position: absolute;
       top: -14px;
@@ -275,6 +279,10 @@
       letter-spacing: 0.5px;
     }
 
+    .moggador-role.negative {
+      color: var(--primary);
+    }
+
     .moggador-feat {
       font-size: 0.88rem;
       color: var(--text-main);
@@ -282,6 +290,10 @@
       padding: 10px 12px;
       border-radius: 6px;
       border-left: 3px solid var(--gold);
+    }
+
+    .moggador-feat.negative {
+      border-left-color: var(--primary);
     }
 
     .match-link-btn {
@@ -412,6 +424,31 @@
           </div>
           <div class="moggador-feat">
             De <strong>Yuumi</strong> curava mais que qualquer coisa e quase não deixou Jotaeme morrer. Bateu o recorde de maior KDA de um suporte em partida única (<strong>29.00</strong>).
+          </div>
+        </div>
+
+      </div>
+
+      <!-- DESTAQUES NEGATIVOS -->
+      <h3 style="font-family: 'Oswald', sans-serif; font-size: 1.2rem; color: #fff; text-transform: uppercase; margin-top: 32px; margin-bottom: 12px;">Destaques Negativos (Anti-Moggadores)</h3>
+
+      <div class="moggadores-grid">
+        
+        <!-- Leuxz -->
+        <div class="moggador-card negative">
+          <div class="moggador-info">
+            <div class="moggador-avatar-wrap">
+              <div class="player-crown">💩</div>
+              <img src="leuxz.png" alt="Leuxz" class="moggador-avatar" onerror="this.src='logo.jpg'">
+              <img src="chogath.jpg" alt="Cho'gath" class="champion-badge-img" onerror="this.src='logo.jpg'" title="Cho'gath">
+            </div>
+            <div class="moggador-details">
+              <span class="moggador-role negative">Suporte</span>
+              <h3>Leuxz</h3>
+            </div>
+          </div>
+          <div class="moggador-feat negative">
+            Primeiro jogador a conseguir um <strong>KDA de 0.00</strong> em todo o campeonato de Cho'gath suporte! Uma verdadeira aula de como abençoar a call alheia.
           </div>
         </div>
 

@@ -180,7 +180,7 @@ const partidas = [
     data: "01/12/2026",
     formato: "MELHOR DE TRÊS (MD3)",
     duracao: "O Suficiente",
-    mvp: "Chico",
+    mvp: "",
     bans: [],
     timeAzul: {
       nome: "Chico",
@@ -207,7 +207,7 @@ const partidas = [
     data: "01/12/2026",
     formato: "MELHOR DE TRÊS (MD3)",
     duracao: "O Suficiente",
-    mvp: "Jotaeme",
+    mvp: "",
     bans: [],
     timeAzul: {
       nome: "Jotaeme",
@@ -234,7 +234,7 @@ const partidas = [
     data: "01/12/2026",
     formato: "MELHOR DE TRÊS (MD3)",
     duracao: "O Suficiente",
-    mvp: "Jotaeme",
+    mvp: "",
     bans: [],
     timeAzul: {
       nome: "Jotaeme",
@@ -336,7 +336,7 @@ const partidas = [
     timeAzul: {
       nome: "Time Azul",
       placarSerie: 1,
-      abatesTotais: 28,
+      abatesTotais: 38,
       venceu: true,
       jogadores: [
         { nick: "Chico",    rota: "TOP",    campeao: "Pantheon",   k: 3,  d: 2,  a: 5,  cs: 236, visao: 14 },
@@ -349,7 +349,7 @@ const partidas = [
     timeVermelho: {
       nome: "Time Vermelho",
       placarSerie: 0,
-      abatesTotais: 6,
+      abatesTotais: 5,
       venceu: false,
       jogadores: [
         { nick: "China",    rota: "TOP",    campeao: "Gangplank",  k: 1,  d: 5,  a: 1,  cs: 99,  visao: 12 },

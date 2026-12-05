@@ -258,7 +258,7 @@ const partidas = [
   {
     id: "9",
     titulo: "Partida 5x5 - Jogo 1",
-    data: "02/12/2026",
+    data: "04/12/2026",
     formato: "PARTIDA ÚNICA",
     duracao: "25:36",
     mvp: "Igor",
@@ -293,7 +293,7 @@ const partidas = [
   {
     id: "10",
     titulo: "Partida 5x5 - Jogo 2",
-    data: "02/12/2026",
+    data: "05/12/2026",
     formato: "PARTIDA ÚNICA",
     duracao: "36:13",
     mvp: "Jotaeme",
@@ -328,7 +328,7 @@ const partidas = [
   {
     id: "11",
     titulo: "Partida 5x5 - Jogo da Discórdia",
-    data: "02/12/2026",
+    data: "05/12/2026",
     formato: "PARTIDA ÚNICA",
     duracao: "21:10",
     mvp: "Jotaeme",

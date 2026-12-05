@@ -339,7 +339,7 @@ const partidas = [
       abatesTotais: 38,
       venceu: true,
       jogadores: [
-        { nick: "Chico",    rota: "TOP",    campeao: "Pantheon",   k: 3,  d: 2,  a: 5,  cs: 236, visao: 14 },
+        { nick: "Chico",    rota: "TOP",    campeao: "Pantheon",   k: 3,  d: 2,  a: 5,  cs: 136, visao: 14 },
         { nick: "Pancada",  rota: "JUNGLE", campeao: "Ivern",      k: 1,  d: 1,  a: 12, cs: 115, visao: 14 },
         { nick: "Deimos",   rota: "MID",    campeao: "LeBlanc",    k: 10, d: 2,  a: 6,  cs: 102, visao: 16 },
         { nick: "Jotaeme",  rota: "ADC",    campeao: "Yunara",     k: 21, d: 1,  a: 7,  cs: 236, visao: 12 },

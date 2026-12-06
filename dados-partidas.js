@@ -256,7 +256,7 @@ const partidas = [
     }
   },
   {
-    id: "9",
+    id: "10",
     titulo: "Jogo 6",
     data: "04/12/2026",
     formato: "PARTIDA ÚNICA",
@@ -291,7 +291,7 @@ const partidas = [
     }
   },
   {
-    id: "10",
+    id: "11",
     titulo: "Jogo 7",
     data: "05/12/2026",
     formato: "PARTIDA ÚNICA",
@@ -326,7 +326,7 @@ const partidas = [
     }
   },
   {
-    id: "11",
+    id: "12",
     titulo: "Jogo 8 - Partida da Discórdia",
     data: "05/12/2026",
     formato: "PARTIDA ÚNICA",
@@ -339,7 +339,7 @@ const partidas = [
       abatesTotais: 38,
       venceu: true,
       jogadores: [
-        { nick: "Chico",    rota: "TOP",    campeao: "Pantheon",   k: 3,  d: 2,  a: 5,  cs: 136, visao: 14 },
+        { nick: "Chico",    rota: "TOP",    campeao: "Pantheon",   k: 3,  d: 2,  a: 5,  cs: 236, visao: 14 },
         { nick: "Pancada",  rota: "JUNGLE", campeao: "Ivern",      k: 1,  d: 1,  a: 12, cs: 115, visao: 14 },
         { nick: "Deimos",   rota: "MID",    campeao: "LeBlanc",    k: 10, d: 2,  a: 6,  cs: 102, visao: 16 },
         { nick: "Jotaeme",  rota: "ADC",    campeao: "Yunara",     k: 21, d: 1,  a: 7,  cs: 236, visao: 12 },
@@ -357,6 +357,41 @@ const partidas = [
         { nick: "Igor",     rota: "MID",    campeao: "Galio",      k: 2,  d: 5,  a: 2,  cs: 93,  visao: 12 },
         { nick: "Ryan",     rota: "ADC",    campeao: "Aurelion Sol",k: 0, d: 11, a: 1,  cs: 99,  visao: 8  },
         { nick: "Leuxz",    rota: "SUP",    campeao: "Cho'Gath",   k: 0,  d: 7,  a: 0,  cs: 17,  visao: 10 }
+      ]
+    }
+  },
+  {
+    id: "13",
+    titulo: "Jogo 9",
+    data: "06/12/2026",
+    formato: "PARTIDA ÚNICA",
+    duracao: "39:12",
+    mvp: "Galado",
+    bans: ["Yuumi", "Sivir", "Malphite", "Lulu", "Yunara", "Seraphine", "Sylas", "Katarina", "Samira"],
+    timeAzul: {
+      nome: "Time Azul",
+      placarSerie: 1,
+      abatesTotais: 40,
+      venceu: true,
+      jogadores: [
+        { nick: "Galado",   rota: "TOP",    campeao: "Vayne",    k: 15, d: 8,  a: 1,  cs: 318, visao: 31 },
+        { nick: "Complete", rota: "JUNGLE", campeao: "Viego",    k: 10, d: 7,  a: 11, cs: 228, visao: 16 },
+        { nick: "China",    rota: "MID",    campeao: "Ryze",     k: 3,  d: 10, a: 5,  cs: 251, visao: 34 },
+        { nick: "Complete", rota: "ADC",    campeao: "Kai'sa",   k: 12, d: 6,  a: 13, cs: 343, visao: 59 },
+        { nick: "Kall",     rota: "SUP",    campeao: "Morgana",  k: 0,  d: 7,  a: 21, cs: 46,  visao: 77 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Time Vermelho",
+      placarSerie: 0,
+      abatesTotais: 38,
+      venceu: false,
+      jogadores: [
+        { nick: "Ryan",     rota: "TOP",    campeao: "Tahm Kench", k: 4,  d: 9,  a: 5,  cs: 149, visao: 54 },
+        { nick: "Complete", rota: "JUNGLE", campeao: "Zed",        k: 20, d: 6,  a: 5,  cs: 331, visao: 47 },
+        { nick: "Jotaeme",  rota: "MID",    campeao: "LeBlanc",    k: 12, d: 7,  a: 6,  cs: 266, visao: 38 },
+        { nick: "Complete", rota: "ADC",    campeao: "Caitlyn",    k: 2,  d: 7,  a: 6,  cs: 316, visao: 40 },
+        { nick: "Leuxz",    rota: "SUP",    campeao: "Karma",      k: 0,  d: 11, a: 11, cs: 32,  visao: 32 }
       ]
     }
   }

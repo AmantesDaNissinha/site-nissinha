@@ -283,7 +283,7 @@ const partidas = [
       venceu: false,
       jogadores: [
         { nick: "Complete", rota: "TOP",    campeao: "Heimerdinger", k: 2,  d: 11, a: 4,  cs: 116, visao: 15 },
-        { nick: "China",    rota: "JUNGLE", campeao: "Shivana",      k: 6,  d: 9,  a: 5,  cs: 117, visao: 24 },
+        { nick: "China",    rota: "JUNGLE", campeao: "Shyvana",      k: 6,  d: 9,  a: 5,  cs: 117, visao: 24 },
         { nick: "Galado",   rota: "MID",    campeao: "Ahri",         k: 5,  d: 8,  a: 2,  cs: 169, visao: 12 },
         { nick: "Chico",    rota: "ADC",    campeao: "Kai'sa",       k: 4,  d: 6,  a: 5,  cs: 200, visao: 17 },
         { nick: "Leuxz",    rota: "SUP",    campeao: "Tahm Kench",   k: 0,  d: 7,  a: 7,  cs: 42,  visao: 34 }

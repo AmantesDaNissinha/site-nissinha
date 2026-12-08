@@ -414,7 +414,7 @@
     <div class="page-banner-inner">
       <div>
         <h1>Painel de Draft & Meta</h1>
-        <p>Picks, bans e winrate por campeão separados entre 5x5 e X1</p>
+        <p id="subtitulo-banner">Picks, bans e winrate por campeão separados entre 5x5 e X1</p>
       </div>
 
       <div class="mode-switcher" id="seletor-modo">
@@ -437,14 +437,14 @@
       <div class="content-card-header">
         <div>
           <h2 id="titulo-tabela-draft">Estatísticas de Campeões · Modo 5x5</h2>
-          <p>Clique em qualquer coluna do cabeçalho para ordenar os dados (ex: Bans, Picks, Winrate).</p>
+          <p id="descricao-tabela-draft">Clique em qualquer coluna do cabeçalho para ordenar os dados (ex: Bans, Picks, Winrate).</p>
         </div>
         <input type="text" id="busca-campeao" class="search-champ" placeholder="Buscar campeão...">
       </div>
       
       <div class="table-container">
         <table>
-          <thead>
+          <thead id="tabela-draft-cabecalho">
             <tr>
               <th onclick="ordenarTabela('nome')">Campeão <span id="sort-nome"></span></th>
               <th onclick="ordenarTabela('picks')">Picks <span id="sort-picks"></span></th>
@@ -553,6 +553,12 @@
       if (typeof partidas === 'undefined' || !partidas.length) return;
 
       const mapa = {};
+      const ehX1 = modoSelecionado === 'X1';
+
+      if (ehX1 && colunaAtual === 'bans') {
+        colunaAtual = 'picks';
+        ordemAscendente = false;
+      }
 
       function garantir(nome) {
         if (!mapa[nome]) {
@@ -597,14 +603,46 @@
         return c;
       });
 
+      const subtituloBanner = document.getElementById('subtitulo-banner');
+      if (subtituloBanner) {
+        subtituloBanner.textContent = ehX1
+          ? 'Picks e winrate por campeão nos duelos de X1'
+          : 'Picks, bans e winrate por campeão separados entre 5x5 e X1';
+      }
+
       const tituloTabela = document.getElementById('titulo-tabela-draft');
       if (tituloTabela) {
         const labelModo = modoSelecionado === 'GERAL' ? 'Geral (5x5 + X1)' : `Modo ${modoSelecionado}`;
         tituloTabela.textContent = `Estatísticas de Campeões · ${labelModo}`;
       }
 
+      const descTabela = document.getElementById('descricao-tabela-draft');
+      if (descTabela) {
+        descTabela.textContent = ehX1
+          ? 'Clique em qualquer coluna do cabeçalho para ordenar os dados (ex: Picks, Vitórias, Winrate).'
+          : 'Clique em qualquer coluna do cabeçalho para ordenar os dados (ex: Bans, Picks, Winrate).';
+      }
+
+      renderizarCabecalhoTabela();
       renderizarDestaques();
       executarOrdenacao();
+    }
+
+    function renderizarCabecalhoTabela() {
+      const thead = document.getElementById('tabela-draft-cabecalho');
+      if (!thead) return;
+      const ehX1 = modoSelecionado === 'X1';
+
+      thead.innerHTML = `
+        <tr>
+          <th onclick="ordenarTabela('nome')">Campeão <span id="sort-nome"></span></th>
+          <th onclick="ordenarTabela('picks')">Picks <span id="sort-picks"></span></th>
+          ${ehX1 ? '' : `<th onclick="ordenarTabela('bans')">Bans <span id="sort-bans"></span></th>`}
+          <th onclick="ordenarTabela('vitorias')">Vitórias <span id="sort-vitorias"></span></th>
+          <th onclick="ordenarTabela('derrotas')">Derrotas <span id="sort-derrotas"></span></th>
+          <th onclick="ordenarTabela('winrate')">Winrate <span id="sort-winrate"></span></th>
+        </tr>
+      `;
     }
 
     function renderizarDestaques() {
@@ -614,6 +652,7 @@
         return;
       }
 
+      const ehX1 = modoSelecionado === 'X1';
       const labelModo = modoSelecionado === 'GERAL' ? 'no torneio' : `no ${modoSelecionado}`;
       const maisPickado = [...dadosCache].sort((a, b) => b.picks - a.picks || b.vitorias - a.vitorias)[0];
       const maisBanido = [...dadosCache].sort((a, b) => b.bans - a.bans || b.picks - a.picks)[0];
@@ -622,7 +661,7 @@
         ? [...comJogos].sort((a, b) => b.winrate - a.winrate || b.picks - a.picks)[0]
         : maisPickado;
 
-      container.innerHTML = `
+      const cardMaisEscolhido = `
         <div class="highlight-card">
           <span class="badge-tag red">Campeão Mais Escolhido</span>
           <div class="highlight-content">
@@ -633,7 +672,9 @@
             </div>
           </div>
         </div>
+      `;
 
+      const cardMaisBanido = ehX1 ? '' : `
         <div class="highlight-card">
           <span class="badge-tag gold">Campeão Mais Banido</span>
           <div class="highlight-content">
@@ -644,7 +685,9 @@
             </div>
           </div>
         </div>
+      `;
 
+      const cardMaiorWinrate = `
         <div class="highlight-card">
           <span class="badge-tag green">Maior Winrate</span>
           <div class="highlight-content">
@@ -656,6 +699,8 @@
           </div>
         </div>
       `;
+
+      container.innerHTML = cardMaisEscolhido + cardMaisBanido + cardMaiorWinrate;
     }
 
     function ordenarTabela(coluna) {
@@ -669,6 +714,9 @@
     }
 
     function executarOrdenacao() {
+      const ehX1 = modoSelecionado === 'X1';
+      const colspanTotal = ehX1 ? 5 : 6;
+
       ['nome', 'picks', 'bans', 'vitorias', 'derrotas', 'winrate'].forEach(col => {
         const span = document.getElementById(`sort-${col}`);
         if (span) span.textContent = '';
@@ -696,7 +744,7 @@
 
       const corpoTabela = document.getElementById('tabela-draft-corpo');
       if (!listaExibida.length) {
-        corpoTabela.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Nenhum campeão encontrado neste filtro.</td></tr>`;
+        corpoTabela.innerHTML = `<tr><td colspan="${colspanTotal}" style="text-align: center; color: var(--text-muted);">Nenhum campeão encontrado neste filtro.</td></tr>`;
         return;
       }
 
@@ -713,7 +761,7 @@
               </div>
             </td>
             <td class="text-gold">${c.picks}</td>
-            <td style="color: var(--text-muted); font-weight: 600;">${c.bans}</td>
+            ${ehX1 ? '' : `<td style="color: var(--text-muted); font-weight: 600;">${c.bans}</td>`}
             <td class="text-win">${c.vitorias}</td>
             <td class="text-loss">${c.derrotas}</td>
             <td><strong>${wrTexto}</strong></td>

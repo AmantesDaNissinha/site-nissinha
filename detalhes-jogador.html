@@ -86,6 +86,7 @@
       display: flex;
       list-style: none;
       gap: 20px;
+      flex-wrap: wrap;
     }
 
     nav a {
@@ -173,12 +174,12 @@
       font-size: 2.5rem;
       letter-spacing: 1px;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .profile-meta {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -193,6 +194,11 @@
       color: var(--primary);
     }
 
+    .badge.gold {
+      background-color: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+    }
+
     /* MAIN CONTAINER */
     main {
       max-width: 1200px;
@@ -200,13 +206,18 @@
       padding: 40px 20px;
       display: flex;
       flex-direction: column;
-      gap: 40px;
+      gap: 44px;
     }
 
     .section-header {
       border-left: 4px solid var(--primary);
       padding-left: 14px;
       margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .section-header h2 {
@@ -214,6 +225,37 @@
       font-size: 1.5rem;
       letter-spacing: 1px;
       text-transform: uppercase;
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-tab-btn {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--text-main);
+    }
+
+    .mode-tab-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
     }
 
     /* STATS GRID */
@@ -245,6 +287,84 @@
       color: var(--text-main);
     }
 
+    .stat-box-sub {
+      font-size: 0.78rem;
+      color: var(--gold);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* BLOCOS LADO A LADO 5x5 vs X1 */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .mode-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .mode-panel-header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mode-panel-header h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .mode-panel-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background-color: rgba(230, 36, 41, 0.15);
+      color: var(--primary);
+    }
+
+    .mode-panel-body {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .mini-stat {
+      background-color: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .mini-stat span {
+      display: block;
+    }
+
+    .mini-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .mini-val {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
     /* TABELA DE PARTIDAS DO JOGADOR */
     .matches-table-container {
       background-color: var(--bg-surface);
@@ -255,11 +375,12 @@
 
     .player-match-row {
       display: grid;
-      grid-template-columns: 120px 140px 1fr 120px 100px;
+      grid-template-columns: 125px 150px 1fr 150px 105px;
       align-items: center;
       padding: 16px 20px;
       border-bottom: 1px solid var(--border);
       transition: background-color 0.2s;
+      gap: 10px;
     }
 
     .player-match-row:last-child {
@@ -284,6 +405,18 @@
 
     .match-result-tag.loss {
       color: var(--red-side);
+    }
+
+    .mode-pill {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
     }
 
     .match-champion {
@@ -402,10 +535,25 @@
       </div>
     </section>
 
+    <!-- SEPARAÇÃO 5x5 vs X1 -->
+    <section>
+      <div class="section-header">
+        <h2>Comparativo 5x5 & X1</h2>
+      </div>
+      <div class="split-grid" id="split-5x5-x1">
+        <!-- Preenchido via JavaScript -->
+      </div>
+    </section>
+
     <!-- HISTÓRICO DE PARTIDAS DO JOGADOR -->
     <section>
       <div class="section-header">
         <h2>Partidas Jogadas</h2>
+        <div class="mode-tabs" id="abas-partidas">
+          <button class="mode-tab-btn active" data-modo="5X5">5x5</button>
+          <button class="mode-tab-btn" data-modo="X1">X1</button>
+          <button class="mode-tab-btn" data-modo="TODAS">Todas</button>
+        </div>
       </div>
       <div class="matches-table-container" id="historico-partidas">
         <!-- Preenchido via JavaScript -->
@@ -419,103 +567,118 @@
 
   <script src="dados-partidas.js"></script>
   <script>
-    function carregarPerfil() {
-      const params = new URLSearchParams(window.location.search);
-      const nickParam = params.get('nick');
+    let modoPartidasAtual = "5X5";
+    let partidasJogadorCache = [];
 
-      if (!nickParam || typeof partidas === 'undefined') {
-        document.getElementById('perfil-card').innerHTML = `<p>Jogador não encontrado.</p>`;
-        return;
+    function ehPartidaX1(partida) {
+      const f = (partida.formato || "").toUpperCase();
+      const t = (partida.titulo || "").toUpperCase();
+      const temRotaSolo =
+        partida.timeAzul?.jogadores?.some(j => (j.rota || "").toUpperCase() === "SOLO") ||
+        partida.timeVermelho?.jogadores?.some(j => (j.rota || "").toUpperCase() === "SOLO");
+
+      return (
+        temRotaSolo ||
+        t.startsWith("X1") ||
+        f.includes("X1") ||
+        f.includes("MD1") ||
+        f.includes("MD3") ||
+        f.includes("MD5") ||
+        f.includes("TRÊS") ||
+        f.includes("TRES") ||
+        f.includes("CINCO") ||
+        f.includes("UM")
+      );
+    }
+
+    function calcularCampeaoFavorito(campeoesMapa) {
+      const entradas = Object.entries(campeoesMapa || {});
+      if (!entradas.length) {
+        return { nome: "Nenhum", detalhe: "" };
       }
 
-      const nickLimpo = decodeURIComponent(nickParam);
-      
-      let totalJogos = 0;
-      let totalVitorias = 0;
-      let somaK = 0, somaD = 0, somaA = 0;
-      let partidasDoJogador = [];
+      const avaliados = entradas.map(([nome, stats]) => {
+        const picks = stats.picks || 0;
+        const vitorias = stats.vitorias || 0;
+        const k = stats.k || 0;
+        const d = stats.d || 0;
+        const a = stats.a || 0;
 
-      partidas.forEach(p => {
-        const lados = [
-          { time: p.timeAzul, nomeTime: p.timeAzul.nome, venceu: p.timeAzul.venceu },
-          { time: p.timeVermelho, nomeTime: p.timeVermelho.nome, venceu: p.timeVermelho.venceu }
-        ];
+        const kda = d > 0 ? (k + a) / d : (k + a);
+        const wr = picks > 0 ? vitorias / picks : 0;
 
-        lados.forEach(l => {
-          const reg = l.time.jogadores.find(j => j.nick.toLowerCase() === nickLimpo.toLowerCase());
-          if (reg) {
-            totalJogos++;
-            if (l.venceu) totalVitorias++;
-            somaK += reg.k || 0;
-            somaD += reg.d || 0;
-            somaA += reg.a || 0;
+        const fatorPicks = picks / (picks + 2);
+        const scoreKda = Math.min(kda / 5.0, 1.3) * 55;
+        const scoreWr = wr * 25;
+        const scoreFrequencia = fatorPicks * 45;
 
-            partidasDoJogador.push({
-              idPartida: p.id,
-              titulo: p.titulo,
-              data: p.data,
-              campeao: reg.campeao,
-              k: reg.k,
-              d: reg.d,
-              a: reg.a,
-              venceu: l.venceu,
-              time: l.nomeTime,
-              rota: reg.rota
-            });
-          }
-        });
+        return {
+          nome,
+          picks,
+          kda,
+          scoreTotal: scoreFrequencia + scoreKda + scoreWr
+        };
       });
 
-      const winrateNum = totalJogos > 0 ? Math.round((totalVitorias / totalJogos) * 100) : 0;
-      const kdaMedio = somaD > 0 ? ((somaK + somaA) / somaD).toFixed(2) : (somaK + somaA).toFixed(2);
-      const fotoArquivo = `${nickLimpo.toLowerCase()}.png`;
+      avaliados.sort((a, b) => b.scoreTotal - a.scoreTotal || b.picks - a.picks || b.kda - a.kda);
+      const melhor = avaliados[0];
 
-      document.getElementById('perfil-card').innerHTML = `
-        <div class="profile-avatar">
-          <img src="${fotoArquivo}" alt="${nickLimpo}" onerror="this.parentElement.textContent='${nickLimpo.slice(0,2).toUpperCase()}'">
-        </div>
-        <div class="profile-info">
-          <h1>${nickLimpo}</h1>
-          <div class="profile-meta">
-            <span class="badge">Partidas: ${totalJogos}</span>
-            <span class="badge">Winrate: ${winrateNum}%</span>
-          </div>
-        </div>
-      `;
+      return {
+        nome: melhor.nome,
+        detalhe: `${melhor.kda.toFixed(2)} KDA · ${melhor.picks}x`
+      };
+    }
 
-      document.getElementById('stats-overview').innerHTML = `
-        <div class="stat-box">
-          <div class="stat-box-label">Partidas Disputadas</div>
-          <div class="stat-box-val">${totalJogos}</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-box-label">Taxa de Vitórias (Winrate)</div>
-          <div class="stat-box-val" style="color: ${winrateNum >= 50 ? 'var(--green)' : 'var(--red-side)'};">${winrateNum}%</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-box-label">KDA Médio</div>
-          <div class="stat-box-val" style="color: var(--primary);">${kdaMedio}</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-box-label">Média K / D / A</div>
-          <div class="stat-box-val" style="font-size: 1.5rem; padding-top: 6px;">
-            ${totalJogos > 0 ? (somaK/totalJogos).toFixed(1) : 0} / ${totalJogos > 0 ? (somaD/totalJogos).toFixed(1) : 0} / ${totalJogos > 0 ? (somaA/totalJogos).toFixed(1) : 0}
-          </div>
-        </div>
-      `;
+    function resumirBloco(lista) {
+      const jogos = lista.length;
+      const vitorias = lista.filter(m => m.venceu).length;
+      const somaK = lista.reduce((acc, m) => acc + (m.k || 0), 0);
+      const somaD = lista.reduce((acc, m) => acc + (m.d || 0), 0);
+      const somaA = lista.reduce((acc, m) => acc + (m.a || 0), 0);
 
+      const wr = jogos > 0 ? Math.round((vitorias / jogos) * 100) : 0;
+      const kda = somaD > 0 ? ((somaK + somaA) / somaD).toFixed(2) : (somaK + somaA).toFixed(2);
+
+      const campeoes = {};
+      lista.forEach(m => {
+        if (!m.campeao) return;
+        if (!campeoes[m.campeao]) {
+          campeoes[m.campeao] = { picks: 0, vitorias: 0, k: 0, d: 0, a: 0 };
+        }
+        campeoes[m.campeao].picks += 1;
+        if (m.venceu) campeoes[m.campeao].vitorias += 1;
+        campeoes[m.campeao].k += m.k || 0;
+        campeoes[m.campeao].d += m.d || 0;
+        campeoes[m.campeao].a += m.a || 0;
+      });
+
+      const fav = calcularCampeaoFavorito(campeoes);
+
+      return { jogos, vitorias, wr, kda, somaK, somaD, somaA, fav };
+    }
+
+    function renderizarListaPartidas() {
       const histContainer = document.getElementById('historico-partidas');
-      if (partidasDoJogador.length === 0) {
-        histContainer.innerHTML = `<p style="padding: 20px; color: var(--text-muted); text-align: center;">Este jogador ainda não possui partidas registradas.</p>`;
+      if (!histContainer) return;
+
+      const filtradas = partidasJogadorCache.filter(m => {
+        if (modoPartidasAtual === "TODAS") return true;
+        return m.modo === modoPartidasAtual;
+      });
+
+      if (filtradas.length === 0) {
+        const labelModo = modoPartidasAtual === "TODAS" ? "partidas" : `partidas de ${modoPartidasAtual}`;
+        histContainer.innerHTML = `<p style="padding: 20px; color: var(--text-muted); text-align: center;">Nenhuma ${labelModo} registrada para este jogador.</p>`;
         return;
       }
 
-      histContainer.innerHTML = partidasDoJogador.map(m => {
+      histContainer.innerHTML = filtradas.map(m => {
         const kdaPartida = m.d > 0 ? ((m.k + m.a) / m.d).toFixed(2) : (m.k + m.a).toFixed(2);
         return `
           <div class="player-match-row">
             <div>
               <span class="match-result-tag ${m.venceu ? 'win' : 'loss'}">${m.venceu ? 'Vitória' : 'Derrota'}</span>
+              <span class="mode-pill">${m.modo}</span>
               <div style="font-size: 0.78rem; color: var(--text-muted);">${m.data}</div>
             </div>
             <div>
@@ -533,6 +696,158 @@
         `;
       }).join('');
     }
+
+    function carregarPerfil() {
+      const params = new URLSearchParams(window.location.search);
+      const nickParam = params.get('nick');
+
+      if (!nickParam || typeof partidas === 'undefined') {
+        document.getElementById('perfil-card').innerHTML = `<p>Jogador não encontrado.</p>`;
+        return;
+      }
+
+      const nickLimpo = decodeURIComponent(nickParam);
+      partidasJogadorCache = [];
+
+      partidas.forEach(p => {
+        const isX1 = ehPartidaX1(p);
+        const lados = [
+          { time: p.timeAzul, nomeTime: p.timeAzul.nome, venceu: p.timeAzul.venceu },
+          { time: p.timeVermelho, nomeTime: p.timeVermelho.nome, venceu: p.timeVermelho.venceu }
+        ];
+
+        lados.forEach(l => {
+          const reg = l.time.jogadores.find(j => j.nick.toLowerCase() === nickLimpo.toLowerCase());
+          if (reg) {
+            partidasJogadorCache.push({
+              idPartida: p.id,
+              titulo: p.titulo,
+              data: p.data,
+              campeao: reg.campeao,
+              k: reg.k,
+              d: reg.d,
+              a: reg.a,
+              venceu: l.venceu,
+              time: l.nomeTime,
+              rota: isX1 ? "SOLO" : reg.rota,
+              modo: isX1 ? "X1" : "5X5"
+            });
+          }
+        });
+      });
+
+      const geral = resumirBloco(partidasJogadorCache);
+      const stats5x5 = resumirBloco(partidasJogadorCache.filter(m => m.modo === "5X5"));
+      const statsX1 = resumirBloco(partidasJogadorCache.filter(m => m.modo === "X1"));
+
+      // Define aba inicial conforme disponibilidade de partidas
+      if (stats5x5.jogos === 0 && statsX1.jogos > 0) {
+        modoPartidasAtual = "X1";
+      } else {
+        modoPartidasAtual = "5X5";
+      }
+      document.querySelectorAll('.mode-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.modo === modoPartidasAtual);
+      });
+
+      const fotoArquivo = `${nickLimpo.toLowerCase()}.png`;
+      const favTextoTopo = geral.fav.nome !== "Nenhum"
+        ? `Campeão Favorito: ${geral.fav.nome} (${geral.fav.detalhe})`
+        : "Campeão Favorito: Nenhum";
+
+      document.getElementById('perfil-card').innerHTML = `
+        <div class="profile-avatar">
+          <img src="${fotoArquivo}" alt="${nickLimpo}" onerror="this.parentElement.textContent='${nickLimpo.slice(0,2).toUpperCase()}'">
+        </div>
+        <div class="profile-info">
+          <h1>${nickLimpo}</h1>
+          <div class="profile-meta">
+            <span class="badge">Partidas: ${geral.jogos}</span>
+            <span class="badge">Winrate: ${geral.wr}%</span>
+            <span class="badge gold">${favTextoTopo}</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('stats-overview').innerHTML = `
+        <div class="stat-box">
+          <div class="stat-box-label">Partidas Disputadas</div>
+          <div class="stat-box-val">${geral.jogos}</div>
+          <div class="stat-box-sub">${stats5x5.jogos} em 5x5 · ${statsX1.jogos} em X1</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Taxa de Vitórias (Winrate)</div>
+          <div class="stat-box-val" style="color: ${geral.wr >= 50 ? 'var(--green)' : 'var(--red-side)'};">${geral.wr}%</div>
+          <div class="stat-box-sub">${stats5x5.wr}% 5x5 · ${statsX1.wr}% X1</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">KDA Médio</div>
+          <div class="stat-box-val" style="color: var(--primary);">${geral.kda}</div>
+          <div class="stat-box-sub">${stats5x5.kda} 5x5 · ${statsX1.kda} X1</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Média K / D / A</div>
+          <div class="stat-box-val" style="font-size: 1.5rem; padding-top: 6px;">
+            ${geral.jogos > 0 ? (geral.somaK/geral.jogos).toFixed(1) : 0} / ${geral.jogos > 0 ? (geral.somaD/geral.jogos).toFixed(1) : 0} / ${geral.jogos > 0 ? (geral.somaA/geral.jogos).toFixed(1) : 0}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('split-5x5-x1').innerHTML = `
+        <article class="mode-panel">
+          <div class="mode-panel-header">
+            <h3>Modo 5x5</h3>
+            <span class="mode-panel-tag">${stats5x5.jogos} jogo(s)</span>
+          </div>
+          <div class="mode-panel-body">
+            <div class="mini-stat">
+              <span class="mini-label">Winrate 5x5</span>
+              <span class="mini-val" style="color: ${stats5x5.wr >= 50 ? 'var(--green)' : 'var(--text-main)'};">${stats5x5.wr}%</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">KDA 5x5</span>
+              <span class="mini-val" style="color: var(--primary);">${stats5x5.kda}</span>
+            </div>
+            <div class="mini-stat" style="grid-column: 1 / -1;">
+              <span class="mini-label">Campeão Favorito (5x5 · Picks + KDA)</span>
+              <span class="mini-val" style="color: var(--gold);">${stats5x5.fav.nome}${stats5x5.fav.detalhe ? ` · ${stats5x5.fav.detalhe}` : ""}</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="mode-panel">
+          <div class="mode-panel-header">
+            <h3>Modo X1</h3>
+            <span class="mode-panel-tag">${statsX1.jogos} duelo(s)</span>
+          </div>
+          <div class="mode-panel-body">
+            <div class="mini-stat">
+              <span class="mini-label">Winrate X1</span>
+              <span class="mini-val" style="color: ${statsX1.wr >= 50 ? 'var(--green)' : 'var(--text-main)'};">${statsX1.wr}%</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">KDA X1</span>
+              <span class="mini-val" style="color: var(--primary);">${statsX1.kda}</span>
+            </div>
+            <div class="mini-stat" style="grid-column: 1 / -1;">
+              <span class="mini-label">Campeão Favorito (X1 · Picks + KDA)</span>
+              <span class="mini-val" style="color: var(--gold);">${statsX1.fav.nome}${statsX1.fav.detalhe ? ` · ${statsX1.fav.detalhe}` : ""}</span>
+            </div>
+          </div>
+        </article>
+      `;
+
+      renderizarListaPartidas();
+    }
+
+    document.querySelectorAll('.mode-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        modoPartidasAtual = btn.dataset.modo;
+        renderizarListaPartidas();
+      });
+    });
 
     document.addEventListener('DOMContentLoaded', carregarPerfil);
   </script>

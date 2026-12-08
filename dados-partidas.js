@@ -486,20 +486,20 @@ const partidas = [
     bans: [],
     timeAzul: {
       nome: "Galado",
-      placarSerie: 2,
-      abatesTotais: 2,
+      placarSerie: 3,
+      abatesTotais: 3,
       venceu: true,
       jogadores: [
-        { nick: "Galado", rota: "SOLO", campeao: "Ryze, Ambessa, Gangplank", k: 2, d: 1, a: 0, cs: 0, visao: 0 }
+        { nick: "Galado", rota: "SOLO", campeao: "Ryze, Ambessa, Gangplank", k: 3, d: 0, a: 0, cs: 0, visao: 0 }
       ]
     },
     timeVermelho: {
       nome: "Chico",
-      placarSerie: 1,
-      abatesTotais: 1,
+      placarSerie: 0,
+      abatesTotais: 0,
       venceu: false,
       jogadores: [
-        { nick: "Chico", rota: "SOLO", campeao: "Akali, Pantheon, Zed", k: 1, d: 2, a: 0, cs: 0, visao: 0 }
+        { nick: "Chico", rota: "SOLO", campeao: "Akali, Pantheon, Zed", k: 0, d: 3, a: 0, cs: 0, visao: 0 }
       ]
     }
   },

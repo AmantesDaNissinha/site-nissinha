@@ -282,6 +282,44 @@
       background-color: var(--primary);
     }
 
+    /* PÓDIO GERAL 5x5 */
+    .geral-podium-wrapper {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .geral-podium-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .geral-podium-header h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .geral-podium-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .geral-podium-stage {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
     /* LAYOUT X1: TABELA ESQUERDA + PÓDIO DIREITA */
     .x1-layout {
       display: grid;
@@ -328,7 +366,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       align-items: flex-end;
-      gap: 10px;
+      gap: 12px;
       padding-top: 12px;
     }
 
@@ -356,14 +394,14 @@
       background-color: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 6px;
-      min-width: 66px;
+      padding: 8px 10px;
+      min-width: 74px;
       max-width: 100%;
     }
 
     .podium-avatar {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 8px;
       overflow: hidden;
       background-color: var(--primary);
@@ -378,8 +416,8 @@
     }
 
     .podium-slot.slot-1 .podium-avatar {
-      width: 50px;
-      height: 50px;
+      width: 54px;
+      height: 54px;
       border-color: var(--gold);
     }
 
@@ -400,10 +438,10 @@
     }
 
     .podium-nick {
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-main);
-      max-width: 82px;
+      max-width: 96px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -411,9 +449,19 @@
     }
 
     .podium-pts {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       white-space: nowrap;
+    }
+
+    .podium-role-tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gold);
+      background-color: rgba(245, 158, 11, 0.12);
+      padding: 1px 6px;
+      border-radius: 4px;
     }
 
     .podium-empty-card {
@@ -457,19 +505,19 @@
     }
 
     .slot-1 .podium-step {
-      height: 118px;
+      height: 122px;
       background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
       color: #181204;
     }
 
     .slot-2 .podium-step {
-      height: 88px;
+      height: 92px;
       background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 100%);
       color: #0f172a;
     }
 
     .slot-3 .podium-step {
-      height: 68px;
+      height: 70px;
       background: linear-gradient(180deg, #f59e0b 0%, #9a3412 100%);
       color: #fff7ed;
     }
@@ -611,17 +659,27 @@
       </div>
     </section>
 
-    <!-- RANKING INDIVIDUAL (APENAS 5x5) -->
+    <!-- RANKING INDIVIDUAL (APENAS 5x5) + PÓDIO GERAL -->
     <section>
       <div class="section-header">
         <h2>Ranking Individual (5x5)</h2>
       </div>
+
+      <div class="geral-podium-wrapper" aria-label="Pódio Geral 5x5">
+        <div class="geral-podium-header">
+          <h3>🏆 Pódio Geral da Temporada (5x5)</h3>
+          <span class="geral-podium-note">Nota ponderada por função (KDA, Abates, Assist., Farm e Visão ajustados pela lane)</span>
+        </div>
+        <div id="podio-geral" class="geral-podium-stage"></div>
+      </div>
+
       <div class="ranking-container">
         <table id="tabela-ranking">
           <thead>
             <tr>
               <th>#</th>
               <th onclick="ordenarTabela('nick')">Jogador ↕</th>
+              <th onclick="ordenarTabela('notaGeral')" class="num">Rating ↕</th>
               <th onclick="ordenarTabela('jogos')" class="num">Jogos ↕</th>
               <th onclick="ordenarTabela('vitorias')" class="num">Vitórias ↕</th>
               <th onclick="ordenarTabela('kda')" class="num">KDA ↕</th>
@@ -685,7 +743,7 @@
     const listaNicksEst = ["Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China", "Kall", "Ryan", "Pancada", "Deimos", "Nando"];
     let dadosGlobais = [];
     let dadosX1Globais = [];
-    let ordemAtual = { coluna: 'kda', direcao: 'desc' };
+    let ordemAtual = { coluna: 'notaGeral', direcao: 'desc' };
 
     function duracaoParaMinutos(duracaoStr) {
       if (!duracaoStr || !duracaoStr.includes(':')) return 0;
@@ -714,6 +772,71 @@
       );
     }
 
+    // Calcula nota justa (0 a 100+) de cada partida levando em conta a rota jogada
+    function calcularNotaPartidaPorRota(reg, minutos, venceu, isMvp) {
+      const min = Math.max(minutos || 20, 10);
+      const k = Number(reg.k) || 0;
+      const d = Number(reg.d) || 0;
+      const a = Number(reg.a) || 0;
+      const cs = Number(reg.cs) || 0;
+      const visao = Number(reg.visao) || 0;
+      const rota = (reg.rota || "TOP").toUpperCase();
+
+      const kdaPartida = d > 0 ? (k + a) / d : (k + a) * 1.15;
+      const kaMin = (k + a) / min;
+      const csMin = cs / min;
+      const visaoMin = visao / min;
+
+      // Normalização para escala 0..100 com referências realistas por estatística
+      const scoreKda = Math.min(kdaPartida / 6.0, 1.25) * 100;
+      const scoreKa = Math.min(kaMin / 0.85, 1.25) * 100;
+
+      // Referência e peso de CS/min e Visão/min variam conforme a função
+      let pesoKda = 0.35;
+      let pesoKa = 0.30;
+      let pesoFarm = 0.25;
+      let pesoVisao = 0.10;
+      let refCsMin = 6.5;
+      let refVisaoMin = 0.75;
+
+      if (rota === "SUP") {
+        pesoKda = 0.32;
+        pesoKa = 0.33;
+        pesoFarm = 0.00;
+        pesoVisao = 0.35;
+        refVisaoMin = 1.65;
+      } else if (rota === "JUNGLE") {
+        pesoKda = 0.33;
+        pesoKa = 0.32;
+        pesoFarm = 0.15;
+        pesoVisao = 0.20;
+        refCsMin = 5.2;
+        refVisaoMin = 1.00;
+      } else {
+        // TOP, MID, ADC
+        pesoKda = 0.35;
+        pesoKa = 0.30;
+        pesoFarm = 0.25;
+        pesoVisao = 0.10;
+        refCsMin = rota === "ADC" ? 7.0 : 6.4;
+        refVisaoMin = 0.70;
+      }
+
+      const scoreFarm = pesoFarm > 0 ? Math.min(csMin / refCsMin, 1.25) * 100 : 0;
+      const scoreVisao = Math.min(visaoMin / refVisaoMin, 1.25) * 100;
+
+      let nota =
+        scoreKda * pesoKda +
+        scoreKa * pesoKa +
+        scoreFarm * pesoFarm +
+        scoreVisao * pesoVisao;
+
+      if (venceu) nota += 3;
+      if (isMvp) nota += 2;
+
+      return nota;
+    }
+
     function calcularEstatisticas() {
       const mapa = {};
       const mapaX1 = {};
@@ -729,7 +852,9 @@
           visao: 0,
           csTotal: 0,
           minutosTotais: 0,
-          mvps: 0
+          mvps: 0,
+          somaNotasPartida: 0,
+          rotas: {}
         };
 
         mapaX1[nick] = {
@@ -799,6 +924,7 @@
               const nick = reg.nick;
               if (!mapa[nick]) return;
 
+              const rota = (reg.rota || "TOP").toUpperCase();
               mapa[nick].jogos += 1;
               if (l.venceu) mapa[nick].vitorias += 1;
               mapa[nick].k += reg.k || 0;
@@ -807,6 +933,15 @@
               mapa[nick].visao += reg.visao || 0;
               mapa[nick].csTotal += reg.cs || 0;
               mapa[nick].minutosTotais += minutosPartida;
+              mapa[nick].rotas[rota] = (mapa[nick].rotas[rota] || 0) + 1;
+
+              const notaJogo = calcularNotaPartidaPorRota(
+                reg,
+                minutosPartida,
+                Boolean(l.venceu),
+                p.mvp === nick
+              );
+              mapa[nick].somaNotasPartida += notaJogo;
             });
           });
         });
@@ -828,21 +963,32 @@
         const winrate = j.jogos > 0 ? Math.round((j.vitorias / j.jogos) * 100) : 0;
         const mediaCs = j.jogos > 0 ? (j.csTotal / j.jogos).toFixed(1) : "0.0";
         const csMin = j.minutosTotais > 0 ? (j.csTotal / j.minutosTotais).toFixed(1) : "0.0";
+
+        // Média por partida suavizada pela amostra de jogos (evita que 1 único jogo distorça o topo)
+        const mediaBruta = j.jogos > 0 ? j.somaNotasPartida / j.jogos : 0;
+        const fatorRegularidade = j.jogos > 0 ? j.jogos / (j.jogos + 2) : 0;
+        const notaGeral = parseFloat((mediaBruta * fatorRegularidade).toFixed(1));
+
+        const entradasRotas = Object.entries(j.rotas).sort((a, b) => b[1] - a[1]);
+        const rotaPrincipal = entradasRotas.length ? entradasRotas[0][0] : "-";
+
         return { 
           ...j, 
           kda: parseFloat(kda), 
           winrate, 
           mediaCs: parseFloat(mediaCs), 
-          csMin: parseFloat(csMin) 
+          csMin: parseFloat(csMin),
+          notaGeral,
+          rotaPrincipal
         };
       });
     }
 
-    function agruparPodioComEmpates(listaOrdenada) {
+    function agruparPodioComEmpates(listaOrdenada, chaveGetter) {
       const grupos = [];
 
       listaOrdenada.forEach(jogador => {
-        const chave = jogador.placarV;
+        const chave = chaveGetter(jogador);
         const grupoExistente = grupos.find(g => g.pontos === chave);
 
         if (grupoExistente) {
@@ -863,13 +1009,13 @@
       return grupos;
     }
 
-    function renderizarSlotDegrau(posicao, grupo) {
+    function renderizarSlotDegrau(posicao, grupo, options) {
       const tituloDegrau = grupo && grupo.jogadores.length > 1
         ? `${posicao}º (Empate)`
         : `${posicao}º`;
 
       const subDegrau = grupo
-        ? `${grupo.pontos}V`
+        ? options.formatarSubDegrau(grupo.pontos)
         : "—";
 
       const avataresHtml = grupo
@@ -877,7 +1023,7 @@
             const foto = `${jog.nick.toLowerCase()}.png`;
             const inicial = jog.nick.charAt(0).toUpperCase();
             return `
-              <div class="podium-player-card" title="${jog.nick} · ${jog.placarV}V - ${jog.placarD}D · ${jog.k}K / ${jog.d}D">
+              <div class="podium-player-card" title="${options.formatarTooltip(jog)}">
                 <div class="podium-avatar">
                   <img
                     src="${foto}"
@@ -888,7 +1034,8 @@
                   <span style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">${inicial}</span>
                 </div>
                 <span class="podium-nick">${jog.nick}</span>
-                <span class="podium-pts">${jog.placarV}V-${jog.placarD}D</span>
+                ${options.mostrarRota ? `<span class="podium-role-tag">${jog.rotaPrincipal}</span>` : ""}
+                <span class="podium-pts">${options.formatarCardMeta(jog)}</span>
               </div>
             `;
           }).join('')
@@ -907,6 +1054,40 @@
       `;
     }
 
+    function renderizarPodioGeral() {
+      const container = document.getElementById('podio-geral');
+      if (!container) return;
+
+      const ativos = [...dadosGlobais]
+        .filter(j => j.jogos > 0)
+        .sort((a, b) => b.notaGeral - a.notaGeral || b.kda - a.kda);
+
+      if (!ativos.length) {
+        container.innerHTML = `<div class="podium-empty">Nenhuma partida 5x5 registrada ainda.</div>`;
+        return;
+      }
+
+      const grupos = agruparPodioComEmpates(ativos, j => j.notaGeral);
+      const grupo1 = grupos.find(g => g.posicao === 1) || null;
+      const grupo2 = grupos.find(g => g.posicao === 2) || null;
+      const grupo3 = grupos.find(g => g.posicao === 3) || null;
+
+      const opts = {
+        mostrarRota: true,
+        formatarSubDegrau: pts => `${pts.toFixed(1)} pts`,
+        formatarCardMeta: j => `${j.kda} KDA · ${j.winrate}% WR`,
+        formatarTooltip: j => `${j.nick} (${j.rotaPrincipal}) · Rating ${j.notaGeral.toFixed(1)} · ${j.k}/${j.d}/${j.a} (${j.kda} KDA) · ${j.csMin.toFixed(1)} CS/m · ${j.visao} Visão`
+      };
+
+      container.innerHTML = `
+        <div class="podium-stage">
+          ${renderizarSlotDegrau(2, grupo2, opts)}
+          ${renderizarSlotDegrau(1, grupo1, opts)}
+          ${renderizarSlotDegrau(3, grupo3, opts)}
+        </div>
+      `;
+    }
+
     function renderizarPodioX1() {
       const container = document.getElementById('podio-x1');
       if (!container) return;
@@ -916,16 +1097,23 @@
         return;
       }
 
-      const grupos = agruparPodioComEmpates(dadosX1Globais);
+      const grupos = agruparPodioComEmpates(dadosX1Globais, x => x.placarV);
       const grupo1 = grupos.find(g => g.posicao === 1) || null;
       const grupo2 = grupos.find(g => g.posicao === 2) || null;
       const grupo3 = grupos.find(g => g.posicao === 3) || null;
 
+      const opts = {
+        mostrarRota: false,
+        formatarSubDegrau: pts => `${pts}V`,
+        formatarCardMeta: x => `${x.placarV}V-${x.placarD}D`,
+        formatarTooltip: x => `${x.nick} · ${x.placarV}V - ${x.placarD}D · ${x.k}K / ${x.d}D`
+      };
+
       container.innerHTML = `
         <div class="podium-stage">
-          ${renderizarSlotDegrau(2, grupo2)}
-          ${renderizarSlotDegrau(1, grupo1)}
-          ${renderizarSlotDegrau(3, grupo3)}
+          ${renderizarSlotDegrau(2, grupo2, opts)}
+          ${renderizarSlotDegrau(1, grupo1, opts)}
+          ${renderizarSlotDegrau(3, grupo3, opts)}
         </div>
       `;
     }
@@ -983,6 +1171,7 @@
                 <span>${j.nick}</span>
               </div>
             </td>
+            <td class="num" style="color: var(--gold); font-weight: 700;">${j.notaGeral.toFixed(1)}</td>
             <td class="num">${j.jogos}</td>
             <td class="num">${j.vitorias} (${j.winrate}%)</td>
             <td class="num" style="color: ${corKda}; font-weight: 700;">${j.kda}</td>
@@ -1022,6 +1211,7 @@
         }).join('');
       }
 
+      renderizarPodioGeral();
       renderizarPodioX1();
     }
 
@@ -1052,7 +1242,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       dadosGlobais = calcularEstatisticas();
       preencherLideres(dadosGlobais);
-      dadosGlobais.sort((a, b) => b.kda - a.kda);
+      dadosGlobais.sort((a, b) => b.notaGeral - a.notaGeral || b.kda - a.kda);
       renderizarTabelas();
     });
   </script>

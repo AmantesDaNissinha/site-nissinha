@@ -18,6 +18,8 @@
       --gold: #f59e0b;
       --silver: #cbd5e1;
       --bronze: #d97706;
+      --green: #10b981;
+      --red-side: #ef4444;
       --blue: #3b82f6;
       --yellow: #eab308;
       --purple: #a855f7;
@@ -223,7 +225,7 @@
     }
 
     #tabela-x1 {
-      min-width: 560px;
+      min-width: 680px;
     }
 
     th {
@@ -264,6 +266,14 @@
 
     tbody tr:hover {
       background-color: var(--bg-card);
+    }
+
+    #corpo-x1 tr {
+      cursor: pointer;
+    }
+
+    #corpo-x1 tr.selected-x1-row {
+      background-color: rgba(245, 158, 11, 0.08);
     }
 
     .player-row-cell {
@@ -320,34 +330,41 @@
       margin: 0 auto;
     }
 
-    /* LAYOUT X1: TABELA ESQUERDA + PÓDIO DIREITA */
+    /* LAYOUT X1: TABELA ESQUERDA + PÓDIO & H2H DIREITA */
     .x1-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(350px, 1fr);
+      grid-template-columns: minmax(0, 1.3fr) minmax(360px, 1fr);
       gap: 24px;
-      align-items: stretch;
+      align-items: start;
     }
 
-    .podium-panel {
+    .x1-side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .podium-panel, .h2h-panel {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 20px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
     }
 
-    .podium-header {
+    .podium-header, .h2h-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
+      flex-wrap: wrap;
     }
 
-    .podium-header h3 {
+    .podium-header h3, .h2h-header h3 {
       font-family: 'Oswald', sans-serif;
       font-size: 1.15rem;
       letter-spacing: 0.8px;
@@ -355,7 +372,7 @@
       color: var(--text-main);
     }
 
-    .podium-subtitle {
+    .podium-subtitle, .h2h-subtitle {
       font-size: 0.72rem;
       color: var(--text-muted);
       text-transform: uppercase;
@@ -529,6 +546,83 @@
       padding: 24px 12px;
     }
 
+    /* CONFRONTOS DIRETOS (H2H) */
+    .h2h-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .h2h-select {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .h2h-select:focus {
+      border-color: var(--gold);
+    }
+
+    .h2h-summary {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .h2h-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .h2h-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .h2h-rival {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .h2h-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .h2h-badge.win {
+      background-color: rgba(16, 185, 129, 0.16);
+      color: var(--green);
+    }
+
+    .h2h-badge.loss {
+      background-color: rgba(239, 68, 68, 0.16);
+      color: var(--red-side);
+    }
+
+    .h2h-badge.draw {
+      background-color: rgba(156, 163, 175, 0.16);
+      color: var(--text-muted);
+    }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 32px 20px;
@@ -698,7 +792,7 @@
       </div>
     </section>
 
-    <!-- RANKING DE X1 + PÓDIO -->
+    <!-- RANKING DE X1 + PÓDIO + CONFRONTOS DIRETOS -->
     <section>
       <div class="section-header">
         <h2>Ranking de X1 & MD3</h2>
@@ -710,6 +804,8 @@
               <tr>
                 <th>#</th>
                 <th>Jogador</th>
+                <th class="num">Rating</th>
+                <th class="num">H2H</th>
                 <th class="num">Séries</th>
                 <th class="num">Placar (V-D)</th>
                 <th class="num">WR%</th>
@@ -723,13 +819,26 @@
           </table>
         </div>
 
-        <aside class="podium-panel" aria-label="Pódio do X1">
-          <div class="podium-header">
-            <h3>🏆 Pódio X1</h3>
-            <span class="podium-subtitle">Empates dividem o degrau</span>
-          </div>
-          <div id="podio-x1"></div>
-        </aside>
+        <div class="x1-side-stack">
+          <aside class="podium-panel" aria-label="Pódio do X1">
+            <div class="podium-header">
+              <h3>🏆 Pódio X1</h3>
+              <span class="podium-subtitle">Rating · Peso de Amostra · H2H</span>
+            </div>
+            <div id="podio-x1"></div>
+          </aside>
+
+          <aside class="h2h-panel" aria-label="Confrontos Diretos X1">
+            <div class="h2h-header">
+              <h3>⚔️ Quem Ganhou de Quem (X1)</h3>
+              <div class="h2h-controls">
+                <select id="seletor-h2h" class="h2h-select" aria-label="Selecionar jogador para ver confrontos diretos"></select>
+              </div>
+            </div>
+            <div id="resumo-h2h" class="h2h-summary"></div>
+            <div id="lista-h2h" class="h2h-list"></div>
+          </aside>
+        </div>
       </div>
     </section>
   </main>
@@ -743,6 +852,7 @@
     const listaNicksEst = ["Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China", "Kall", "Ryan", "Pancada", "Deimos", "Nando"];
     let dadosGlobais = [];
     let dadosX1Globais = [];
+    let jogadorH2hSelecionado = "";
     let ordemAtual = { coluna: 'notaGeral', direcao: 'desc' };
 
     function duracaoParaMinutos(duracaoStr) {
@@ -772,7 +882,6 @@
       );
     }
 
-    // Calcula nota justa (0 a 100+) de cada partida levando em conta a rota jogada
     function calcularNotaPartidaPorRota(reg, minutos, venceu, isMvp) {
       const min = Math.max(minutos || 20, 10);
       const k = Number(reg.k) || 0;
@@ -787,11 +896,9 @@
       const csMin = cs / min;
       const visaoMin = visao / min;
 
-      // Normalização para escala 0..100 com referências realistas por estatística
       const scoreKda = Math.min(kdaPartida / 6.0, 1.25) * 100;
       const scoreKa = Math.min(kaMin / 0.85, 1.25) * 100;
 
-      // Referência e peso de CS/min e Visão/min variam conforme a função
       let pesoKda = 0.35;
       let pesoKa = 0.30;
       let pesoFarm = 0.25;
@@ -813,7 +920,6 @@
         refCsMin = 5.2;
         refVisaoMin = 1.00;
       } else {
-        // TOP, MID, ADC
         pesoKda = 0.35;
         pesoKa = 0.30;
         pesoFarm = 0.25;
@@ -837,9 +943,62 @@
       return nota;
     }
 
+    // Peso maior da amostra para reduzir impacto de 1 jogo isolado sem exigir duelo mínimo
+    function calcularRatingX1(x, mapaH2h, forcaBasePorNick) {
+      const totalJogos = Math.max(x.placarV + x.placarD, x.seriesJogadas, 1);
+      const wrDecimal = x.winrate / 100;
+      const scoreWr = wrDecimal * 100;
+
+      const kdRatio = x.d > 0 ? x.k / x.d : Math.min(x.k / 2, 2.5);
+      const saldoPorJogo = (x.k - x.d) / totalJogos;
+      const scoreKd = Math.min(kdRatio / 2.0, 1.25) * 100;
+      const scoreSaldo = Math.max(Math.min((saldoPorJogo + 2) / 5, 1.2), 0) * 100;
+      const scoreCombate = scoreKd * 0.65 + scoreSaldo * 0.35;
+
+      // Fator de confiança por amostra: cresce mais gradualmente com mais jogos
+      const fatorAmostra = totalJogos / (totalJogos + 3.0);
+      const multiplicadorAmostra = 0.35 + 0.65 * fatorAmostra;
+
+      const baseRating = (scoreWr * 0.55 + scoreCombate * 0.45) * multiplicadorAmostra;
+
+      const meuBase = forcaBasePorNick[x.nick] || 50;
+      const duelosContra = mapaH2h[x.nick] || {};
+      let ajusteH2h = 0;
+      let h2hV = 0;
+      let h2hD = 0;
+
+      Object.entries(duelosContra).forEach(([rival, rec]) => {
+        const forcaRival = forcaBasePorNick[rival] || 50;
+        const diffForca = forcaRival - meuBase;
+
+        if (rec.v > 0) {
+          h2hV += rec.v;
+          const pesoVitoria = 1.6 + Math.max(diffForca, -15) * 0.04;
+          ajusteH2h += rec.v * Math.max(pesoVitoria, 0.6);
+        }
+        if (rec.d > 0) {
+          h2hD += rec.d;
+          const pesoDerrota = 1.4 - Math.max(diffForca, -15) * 0.03;
+          ajusteH2h -= rec.d * Math.max(pesoDerrota, 0.5);
+        }
+      });
+
+      const ajustePonderado = ajusteH2h * (0.45 + 0.55 * fatorAmostra);
+      const ajusteLimitado = Math.max(Math.min(ajustePonderado, 15), -12);
+      const ratingFinal = Math.max(0, baseRating + ajusteLimitado);
+
+      return {
+        ratingX1: parseFloat(ratingFinal.toFixed(1)),
+        h2hScore: parseFloat(ajusteLimitado.toFixed(1)),
+        h2hV,
+        h2hD
+      };
+    }
+
     function calcularEstatisticas() {
       const mapa = {};
       const mapaX1 = {};
+      const mapaH2h = {};
 
       listaNicksEst.forEach(nick => {
         mapa[nick] = {
@@ -866,13 +1025,26 @@
           k: 0,
           d: 0
         };
+
+        mapaH2h[nick] = {};
       });
+
+      function registrarConfrontoH2h(vencedor, perdedor, peso = 1) {
+        if (!vencedor || !perdedor || vencedor === perdedor) return;
+        if (!mapaH2h[vencedor]) mapaH2h[vencedor] = {};
+        if (!mapaH2h[perdedor]) mapaH2h[perdedor] = {};
+
+        if (!mapaH2h[vencedor][perdedor]) mapaH2h[vencedor][perdedor] = { v: 0, d: 0 };
+        if (!mapaH2h[perdedor][vencedor]) mapaH2h[perdedor][vencedor] = { v: 0, d: 0 };
+
+        mapaH2h[vencedor][perdedor].v += peso;
+        mapaH2h[perdedor][vencedor].d += peso;
+      }
 
       if (typeof partidas !== "undefined") {
         partidas.forEach(p => {
           const isX1 = ehFormatoX1OuMd3(p);
 
-          // Se for X1 / MD1 / MD3 / MD5, contabiliza APENAS no módulo de X1
           if (isX1) {
             const nomeAzul = p.timeAzul?.nome;
             const nomeVermelho = p.timeVermelho?.nome;
@@ -895,6 +1067,18 @@
               mapaX1[nomeVermelho].placarD += pontosAzul;
             }
 
+            if (nomeAzul && nomeVermelho && listaNicksEst.includes(nomeAzul) && listaNicksEst.includes(nomeVermelho)) {
+              const temPlacarParcial = pontosAzul > 0 || pontosVermelho > 0;
+              if (temPlacarParcial) {
+                if (pontosAzul > 0) registrarConfrontoH2h(nomeAzul, nomeVermelho, pontosAzul);
+                if (pontosVermelho > 0) registrarConfrontoH2h(nomeVermelho, nomeAzul, pontosVermelho);
+              } else if (venceuAzul && !venceuVermelho) {
+                registrarConfrontoH2h(nomeAzul, nomeVermelho, 1);
+              } else if (venceuVermelho && !venceuAzul) {
+                registrarConfrontoH2h(nomeVermelho, nomeAzul, 1);
+              }
+            }
+
             [p.timeAzul, p.timeVermelho].forEach(time => {
               (time?.jogadores || []).forEach(reg => {
                 const nick = reg.nick;
@@ -907,7 +1091,6 @@
             return;
           }
 
-          // Estatísticas gerais contabilizam SOMENTE partidas 5x5
           const minutosPartida = duracaoParaMinutos(p.duracao);
 
           if (p.mvp && mapa[p.mvp]) {
@@ -947,16 +1130,46 @@
         });
       }
 
-      dadosX1Globais = Object.values(mapaX1)
+      const ativosX1 = Object.values(mapaX1)
         .filter(x => x.seriesJogadas > 0 || x.k > 0 || x.d > 0)
         .map(x => {
-          const wr = x.seriesJogadas > 0 ? Math.round((x.seriesVencidas / x.seriesJogadas) * 100) : 0;
+          const totalDuelos = x.placarV + x.placarD;
+          const wr = totalDuelos > 0
+            ? Math.round((x.placarV / totalDuelos) * 100)
+            : (x.seriesJogadas > 0 ? Math.round((x.seriesVencidas / x.seriesJogadas) * 100) : 0);
+
+          const kdRatio = x.d > 0 ? x.k / x.d : Math.min(x.k / 2, 2.5);
+          const forcaBase = (wr * 0.6) + Math.min(kdRatio * 20, 40);
+
           return {
             ...x,
-            winrate: wr
+            winrate: wr,
+            forcaBase,
+            confrontos: mapaH2h[x.nick] || {}
+          };
+        });
+
+      const forcaBasePorNick = {};
+      ativosX1.forEach(item => {
+        forcaBasePorNick[item.nick] = item.forcaBase;
+      });
+
+      dadosX1Globais = ativosX1
+        .map(item => {
+          const calc = calcularRatingX1(item, mapaH2h, forcaBasePorNick);
+          return {
+            ...item,
+            ratingX1: calc.ratingX1,
+            h2hScore: calc.h2hScore,
+            h2hV: calc.h2hV,
+            h2hD: calc.h2hD
           };
         })
-        .sort((a, b) => b.placarV - a.placarV || b.seriesVencidas - a.seriesVencidas || b.k - a.k);
+        .sort((a, b) => b.ratingX1 - a.ratingX1 || b.h2hScore - a.h2hScore || b.placarV - a.placarV);
+
+      if (!jogadorH2hSelecionado && dadosX1Globais.length > 0) {
+        jogadorH2hSelecionado = dadosX1Globais[0].nick;
+      }
 
       return Object.values(mapa).map(j => {
         const kda = j.d > 0 ? ((j.k + j.a) / j.d).toFixed(2) : (j.k + j.a).toFixed(2);
@@ -964,7 +1177,6 @@
         const mediaCs = j.jogos > 0 ? (j.csTotal / j.jogos).toFixed(1) : "0.0";
         const csMin = j.minutosTotais > 0 ? (j.csTotal / j.minutosTotais).toFixed(1) : "0.0";
 
-        // Média por partida suavizada pela amostra de jogos (evita que 1 único jogo distorça o topo)
         const mediaBruta = j.jogos > 0 ? j.somaNotasPartida / j.jogos : 0;
         const fatorRegularidade = j.jogos > 0 ? j.jogos / (j.jogos + 2) : 0;
         const notaGeral = parseFloat((mediaBruta * fatorRegularidade).toFixed(1));
@@ -1097,16 +1309,16 @@
         return;
       }
 
-      const grupos = agruparPodioComEmpates(dadosX1Globais, x => x.placarV);
+      const grupos = agruparPodioComEmpates(dadosX1Globais, x => x.ratingX1);
       const grupo1 = grupos.find(g => g.posicao === 1) || null;
       const grupo2 = grupos.find(g => g.posicao === 2) || null;
       const grupo3 = grupos.find(g => g.posicao === 3) || null;
 
       const opts = {
         mostrarRota: false,
-        formatarSubDegrau: pts => `${pts}V`,
-        formatarCardMeta: x => `${x.placarV}V-${x.placarD}D`,
-        formatarTooltip: x => `${x.nick} · ${x.placarV}V - ${x.placarD}D · ${x.k}K / ${x.d}D`
+        formatarSubDegrau: pts => `${pts.toFixed(1)} pts`,
+        formatarCardMeta: x => `${x.placarV}V-${x.placarD}D · ${x.winrate}%`,
+        formatarTooltip: x => `${x.nick} · Rating ${x.ratingX1.toFixed(1)} · H2H ${x.h2hScore >= 0 ? "+" : ""}${x.h2hScore.toFixed(1)} · ${x.placarV}V - ${x.placarD}D`
       };
 
       container.innerHTML = `
@@ -1116,6 +1328,60 @@
           ${renderizarSlotDegrau(3, grupo3, opts)}
         </div>
       `;
+    }
+
+    function renderizarConfrontosDiretos() {
+      const seletor = document.getElementById('seletor-h2h');
+      const resumo = document.getElementById('resumo-h2h');
+      const lista = document.getElementById('lista-h2h');
+      if (!seletor || !resumo || !lista) return;
+
+      if (!dadosX1Globais.length) {
+        seletor.innerHTML = `<option value="">Sem jogadores</option>`;
+        resumo.textContent = "Nenhum duelo registrado no X1.";
+        lista.innerHTML = "";
+        return;
+      }
+
+      if (!dadosX1Globais.some(x => x.nick === jogadorH2hSelecionado)) {
+        jogadorH2hSelecionado = dadosX1Globais[0].nick;
+      }
+
+      seletor.innerHTML = dadosX1Globais
+        .map(x => `<option value="${x.nick}" ${x.nick === jogadorH2hSelecionado ? "selected" : ""}>${x.nick}</option>`)
+        .join('');
+
+      const atual = dadosX1Globais.find(x => x.nick === jogadorH2hSelecionado);
+      const entradas = Object.entries(atual?.confrontos || {})
+        .sort((a, b) => (b[1].v - b[1].d) - (a[1].v - a[1].d) || b[1].v - a[1].v);
+
+      if (!entradas.length) {
+        resumo.textContent = `${atual.nick} ainda não possui confrontos diretos registrados.`;
+        lista.innerHTML = "";
+        return;
+      }
+
+      const sinalH2h = atual.h2hScore > 0 ? `+${atual.h2hScore.toFixed(1)}` : atual.h2hScore.toFixed(1);
+      resumo.textContent = `Saldo H2H de ${atual.nick}: ${atual.h2hV}V - ${atual.h2hD}D · Impacto no rating: ${sinalH2h} pts`;
+
+      lista.innerHTML = entradas.map(([rival, rec]) => {
+        let statusClasse = "draw";
+        let statusTexto = `Empate (${rec.v}-${rec.d})`;
+        if (rec.v > rec.d) {
+          statusClasse = "win";
+          statusTexto = `Ganhou (${rec.v}V - ${rec.d}D)`;
+        } else if (rec.d > rec.v) {
+          statusClasse = "loss";
+          statusTexto = `Perdeu (${rec.v}V - ${rec.d}D)`;
+        }
+
+        return `
+          <div class="h2h-item">
+            <span class="h2h-rival">${atual.nick} vs ${rival}</span>
+            <span class="h2h-badge ${statusClasse}">${statusTexto}</span>
+          </div>
+        `;
+      }).join('');
     }
 
     function preencherLideres(dados) {
@@ -1151,12 +1417,11 @@
 
       document.getElementById('lider-x1').textContent = x1Lider ? x1Lider.nick : "Nenhum";
       document.getElementById('lider-x1-sub').textContent = x1Lider
-        ? `${x1Lider.placarV} vitória(s) no X1 (${x1Lider.seriesVencidas} série(s))`
+        ? `Rating ${x1Lider.ratingX1.toFixed(1)} · ${x1Lider.placarV}V-${x1Lider.placarD}D`
         : "Sem registro";
     }
 
     function renderizarTabelas() {
-      // Tabela de Ranking Individual (5x5)
       const tbody = document.getElementById('corpo-ranking');
       tbody.innerHTML = dadosGlobais.map((j, index) => {
         const foto = `${j.nick.toLowerCase()}.png`;
@@ -1185,15 +1450,18 @@
         `;
       }).join('');
 
-      // Tabela de X1
       const tbodyX1 = document.getElementById('corpo-x1');
       if (dadosX1Globais.length === 0) {
-        tbodyX1.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted);">Nenhum X1 registrado ainda.</td></tr>`;
+        tbodyX1.innerHTML = `<tr><td colspan="9" style="text-align: center; color: var(--text-muted);">Nenhum X1 registrado ainda.</td></tr>`;
       } else {
         tbodyX1.innerHTML = dadosX1Globais.map((x, index) => {
           const foto = `${x.nick.toLowerCase()}.png`;
+          const sinal = x.h2hScore > 0 ? `+${x.h2hScore.toFixed(1)}` : x.h2hScore.toFixed(1);
+          const corH2h = x.h2hScore > 0 ? 'var(--green)' : (x.h2hScore < 0 ? 'var(--red-side)' : 'var(--text-muted)');
+          const selecionada = x.nick === jogadorH2hSelecionado ? 'selected-x1-row' : '';
+
           return `
-            <tr>
+            <tr class="${selecionada}" onclick="selecionarJogadorH2h('${x.nick}')" title="Clique para ver quem ${x.nick} venceu ou perdeu">
               <td><strong>${index + 1}º</strong></td>
               <td>
                 <div class="player-row-cell">
@@ -1201,6 +1469,8 @@
                   <span>${x.nick}</span>
                 </div>
               </td>
+              <td class="num" style="color: var(--gold); font-weight: 700;">${x.ratingX1.toFixed(1)}</td>
+              <td class="num" style="color: ${corH2h}; font-weight: 700;">${sinal} (${x.h2hV}V-${x.h2hD}D)</td>
               <td class="num">${x.seriesVencidas}/${x.seriesJogadas}</td>
               <td class="num"><strong>${x.placarV} - ${x.placarD}</strong></td>
               <td class="num">${x.winrate}%</td>
@@ -1213,6 +1483,12 @@
 
       renderizarPodioGeral();
       renderizarPodioX1();
+      renderizarConfrontosDiretos();
+    }
+
+    function selecionarJogadorH2h(nick) {
+      jogadorH2hSelecionado = nick;
+      renderizarTabelas();
     }
 
     function ordenarTabela(coluna) {
@@ -1240,6 +1516,13 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      const seletorH2h = document.getElementById('seletor-h2h');
+      if (seletorH2h) {
+        seletorH2h.addEventListener('change', (e) => {
+          selecionarJogadorH2h(e.target.value);
+        });
+      }
+
       dadosGlobais = calcularEstatisticas();
       preencherLideres(dadosGlobais);
       dadosGlobais.sort((a, b) => b.notaGeral - a.notaGeral || b.kda - a.kda);

@@ -120,6 +120,11 @@
     .page-banner-inner {
       max-width: 1200px;
       margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
     }
 
     .page-banner h1 {
@@ -133,6 +138,38 @@
       color: var(--text-muted);
       font-size: 0.95rem;
       margin-top: 4px;
+    }
+
+    /* SELETOR DE MODO (5x5 vs X1) */
+    .mode-switcher {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--primary);
+      color: var(--text-main);
+    }
+
+    .mode-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
     }
 
     /* CONTAINER PRINCIPAL */
@@ -211,10 +248,19 @@
       padding: 30px;
     }
 
+    .content-card-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
     .content-card h2 {
       font-family: 'Oswald', sans-serif;
       font-size: 1.5rem;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       letter-spacing: 0.5px;
       text-transform: uppercase;
       color: #fff;
@@ -223,7 +269,24 @@
     .content-card p {
       color: var(--text-muted);
       font-size: 0.95rem;
-      margin-bottom: 24px;
+      margin: 0;
+    }
+
+    .search-champ {
+      background-color: var(--bg-body);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      min-width: 210px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-champ:focus {
+      border-color: var(--primary);
     }
 
     .table-container {
@@ -349,8 +412,16 @@
   <!-- BANNER -->
   <section class="page-banner">
     <div class="page-banner-inner">
-      <h1>Painel de Draft & Meta</h1>
-      <p>Estatísticas unificadas, destaques do meta e ordenação interativa de campeões</p>
+      <div>
+        <h1>Painel de Draft & Meta</h1>
+        <p>Picks, bans e winrate por campeão separados entre 5x5 e X1</p>
+      </div>
+
+      <div class="mode-switcher" id="seletor-modo">
+        <button class="mode-btn active" data-modo="5X5">5x5</button>
+        <button class="mode-btn" data-modo="X1">X1</button>
+        <button class="mode-btn" data-modo="GERAL">Geral</button>
+      </div>
     </div>
   </section>
 
@@ -363,8 +434,13 @@
 
     <!-- TABELA PRINCIPAL -->
     <div class="content-card">
-      <h2>Estatísticas Gerais de Campeões</h2>
-      <p>Clique em qualquer coluna do cabeçalho para ordenar os dados (ex: Bans, Picks, Winrate).</p>
+      <div class="content-card-header">
+        <div>
+          <h2 id="titulo-tabela-draft">Estatísticas de Campeões · Modo 5x5</h2>
+          <p>Clique em qualquer coluna do cabeçalho para ordenar os dados (ex: Bans, Picks, Winrate).</p>
+        </div>
+        <input type="text" id="busca-campeao" class="search-champ" placeholder="Buscar campeão...">
+      </div>
       
       <div class="table-container">
         <table>
@@ -397,24 +473,78 @@
   <script>
     const correcaoNomes = {
       "Kai'sa": "Kaisa",
+      "Kai'Sa": "Kaisa",
       "Aurelion Sol": "AurelionSol",
       "Xin Zhao": "XinZhao",
-      "Lee Sin": "LeeSin"
+      "Lee Sin": "LeeSin",
+      "Miss Fortune": "MissFortune",
+      "Twisted Fate": "TwistedFate",
+      "Dr. Mundo": "DrMundo",
+      "Master Yi": "MasterYi",
+      "Jarvan IV": "JarvanIV",
+      "Tahm Kench": "TahmKench",
+      "Kha'Zix": "Khazix",
+      "Vel'Koz": "Velkoz",
+      "Cho'Gath": "Chogath",
+      "Kog'Maw": "KogMaw",
+      "Rek'Sai": "RekSai",
+      "Bel'Veth": "Belveth",
+      "K'Sante": "KSante"
     };
 
     function obterUrlImagem(nome) {
       const nomeLower = nome.toLowerCase().trim();
       
-      // Mapeia nomes locais customizados salvos na pasta
       if (nomeLower === "yunara") return "yunara.jpg";
       if (nomeLower === "mel") return "mel.jpg";
       if (nomeLower === "leblanc") return "leblanc.jpg";
+      if (nomeLower === "locke") return "locke.jpg";
 
       const versaoPatch = "14.24.1";
-      let imgNome = correcaoNomes[nome] || nome.replace(/['\s]/g, '');
+      let imgNome = correcaoNomes[nome] || nome.replace(/['\s.]/g, '');
       return `https://ddragon.leagueoflegends.com/cdn/${versaoPatch}/img/champion/${imgNome}.png`;
     }
 
+    function ehPartidaX1(partida) {
+      const f = (partida.formato || "").toUpperCase();
+      const t = (partida.titulo || "").toUpperCase();
+      const temRotaSolo =
+        partida.timeAzul?.jogadores?.some(j => (j.rota || "").toUpperCase() === "SOLO") ||
+        partida.timeVermelho?.jogadores?.some(j => (j.rota || "").toUpperCase() === "SOLO");
+
+      return (
+        temRotaSolo ||
+        t.startsWith("X1") ||
+        f.includes("X1") ||
+        f.includes("MD1") ||
+        f.includes("MD3") ||
+        f.includes("MD5") ||
+        f.includes("TRÊS") ||
+        f.includes("TRES") ||
+        f.includes("CINCO") ||
+        f.includes("UM")
+      );
+    }
+
+    function extrairCampeoes(valor) {
+      if (!valor) return [];
+      const listaBruta = Array.isArray(valor) ? valor : [valor];
+      const resultado = [];
+
+      listaBruta.forEach(item => {
+        if (typeof item !== 'string') return;
+        item
+          .split(/[,;/]+/)
+          .map(s => s.trim())
+          .filter(s => s && s !== "-" && s.toLowerCase() !== "nenhum")
+          .forEach(nome => resultado.push(nome));
+      });
+
+      return resultado;
+    }
+
+    let modoSelecionado = '5X5';
+    let filtroBuscaCampeao = '';
     let dadosCache = [];
     let colunaAtual = 'picks';
     let ordemAscendente = false;
@@ -430,10 +560,15 @@
         }
       }
 
-      partidas.forEach(p => {
-        if (p.bans && Array.isArray(p.bans)) {
-          p.bans.forEach(b => {
-            const nomeB = b.trim();
+      const partidasFiltradas = partidas.filter(p => {
+        if (modoSelecionado === 'GERAL') return true;
+        const isX1 = ehPartidaX1(p);
+        return modoSelecionado === 'X1' ? isX1 : !isX1;
+      });
+
+      partidasFiltradas.forEach(p => {
+        if (p.bans) {
+          extrairCampeoes(p.bans).forEach(nomeB => {
             garantir(nomeB);
             mapa[nomeB].bans += 1;
           });
@@ -442,13 +577,12 @@
         const procTime = (time, venceu) => {
           if (time && time.jogadores) {
             time.jogadores.forEach(j => {
-              if (j.campeao) {
-                const champ = j.campeao.trim();
+              extrairCampeoes(j.campeao).forEach(champ => {
                 garantir(champ);
                 mapa[champ].picks += 1;
                 if (venceu) mapa[champ].vitorias += 1;
                 else mapa[champ].derrotas += 1;
-              }
+              });
             });
           }
         };
@@ -463,18 +597,30 @@
         return c;
       });
 
+      const tituloTabela = document.getElementById('titulo-tabela-draft');
+      if (tituloTabela) {
+        const labelModo = modoSelecionado === 'GERAL' ? 'Geral (5x5 + X1)' : `Modo ${modoSelecionado}`;
+        tituloTabela.textContent = `Estatísticas de Campeões · ${labelModo}`;
+      }
+
       renderizarDestaques();
       executarOrdenacao();
     }
 
     function renderizarDestaques() {
       const container = document.getElementById('highlights-container');
-      if (!dadosCache.length) return;
+      if (!dadosCache.length) {
+        container.innerHTML = `<p style="color: var(--text-muted); grid-column: 1 / -1;">Nenhum dado de draft registrado neste modo.</p>`;
+        return;
+      }
 
-      const maisPickado = [...dadosCache].sort((a, b) => b.picks - a.picks)[0];
-      const maisBanido = [...dadosCache].sort((a, b) => b.bans - a.bans)[0];
+      const labelModo = modoSelecionado === 'GERAL' ? 'no torneio' : `no ${modoSelecionado}`;
+      const maisPickado = [...dadosCache].sort((a, b) => b.picks - a.picks || b.vitorias - a.vitorias)[0];
+      const maisBanido = [...dadosCache].sort((a, b) => b.bans - a.bans || b.picks - a.picks)[0];
       const comJogos = dadosCache.filter(c => c.picks > 0);
-      const maiorWinrate = comJogos.length ? [...comJogos].sort((a, b) => b.winrate - a.winrate)[0] : maisPickado;
+      const maiorWinrate = comJogos.length
+        ? [...comJogos].sort((a, b) => b.winrate - a.winrate || b.picks - a.picks)[0]
+        : maisPickado;
 
       container.innerHTML = `
         <div class="highlight-card">
@@ -483,7 +629,7 @@
             <img src="${obterUrlImagem(maisPickado.nome)}" alt="${maisPickado.nome}" class="highlight-icon" onerror="this.src='logo.jpg'">
             <div class="highlight-info">
               <h3>${maisPickado.nome}</h3>
-              <p>${maisPickado.picks} escolha(s) no torneio</p>
+              <p>${maisPickado.picks} escolha(s) ${labelModo}</p>
             </div>
           </div>
         </div>
@@ -494,7 +640,7 @@
             <img src="${obterUrlImagem(maisBanido.nome)}" alt="${maisBanido.nome}" class="highlight-icon" onerror="this.src='logo.jpg'">
             <div class="highlight-info">
               <h3>${maisBanido.nome}</h3>
-              <p>${maisBanido.bans} banimento(s)</p>
+              <p>${maisBanido.bans} banimento(s) ${labelModo}</p>
             </div>
           </div>
         </div>
@@ -544,8 +690,17 @@
         }
       });
 
+      const listaExibida = dadosCache.filter(c =>
+        c.nome.toLowerCase().includes(filtroBuscaCampeao.toLowerCase())
+      );
+
       const corpoTabela = document.getElementById('tabela-draft-corpo');
-      corpoTabela.innerHTML = dadosCache.map(c => {
+      if (!listaExibida.length) {
+        corpoTabela.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Nenhum campeão encontrado neste filtro.</td></tr>`;
+        return;
+      }
+
+      corpoTabela.innerHTML = listaExibida.map(c => {
         const imgUrl = obterUrlImagem(c.nome);
         const wrTexto = c.winrate !== -1 ? c.winrate + '%' : '-';
 
@@ -566,6 +721,20 @@
         `;
       }).join('');
     }
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        modoSelecionado = btn.dataset.modo;
+        processarDadosDraft();
+      });
+    });
+
+    document.getElementById('busca-campeao').addEventListener('input', (e) => {
+      filtroBuscaCampeao = e.target.value;
+      executarOrdenacao();
+    });
 
     document.addEventListener('DOMContentLoaded', processarDadosDraft);
   </script>

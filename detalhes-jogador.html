@@ -594,7 +594,7 @@
     function calcularCampeaoFavorito(campeoesMapa) {
       const entradas = Object.entries(campeoesMapa || {});
       if (!entradas.length) {
-        return { nome: "Nenhum", detalhe: "" };
+        return "Nenhum";
       }
 
       const avaliados = entradas.map(([nome, stats]) => {
@@ -621,12 +621,7 @@
       });
 
       avaliados.sort((a, b) => b.scoreTotal - a.scoreTotal || b.picks - a.picks || b.kda - a.kda);
-      const melhor = avaliados[0];
-
-      return {
-        nome: melhor.nome,
-        detalhe: `${melhor.kda.toFixed(2)} KDA · ${melhor.picks}x`
-      };
+      return avaliados[0].nome;
     }
 
     function resumirBloco(lista) {
@@ -740,7 +735,6 @@
       const stats5x5 = resumirBloco(partidasJogadorCache.filter(m => m.modo === "5X5"));
       const statsX1 = resumirBloco(partidasJogadorCache.filter(m => m.modo === "X1"));
 
-      // Define aba inicial conforme disponibilidade de partidas
       if (stats5x5.jogos === 0 && statsX1.jogos > 0) {
         modoPartidasAtual = "X1";
       } else {
@@ -751,9 +745,7 @@
       });
 
       const fotoArquivo = `${nickLimpo.toLowerCase()}.png`;
-      const favTextoTopo = geral.fav.nome !== "Nenhum"
-        ? `Campeão Favorito: ${geral.fav.nome} (${geral.fav.detalhe})`
-        : "Campeão Favorito: Nenhum";
+      const favTextoTopo = `Campeão Favorito: ${geral.fav}`;
 
       document.getElementById('perfil-card').innerHTML = `
         <div class="profile-avatar">
@@ -809,8 +801,8 @@
               <span class="mini-val" style="color: var(--primary);">${stats5x5.kda}</span>
             </div>
             <div class="mini-stat" style="grid-column: 1 / -1;">
-              <span class="mini-label">Campeão Favorito (5x5 · Picks + KDA)</span>
-              <span class="mini-val" style="color: var(--gold);">${stats5x5.fav.nome}${stats5x5.fav.detalhe ? ` · ${stats5x5.fav.detalhe}` : ""}</span>
+              <span class="mini-label">Campeão Favorito (5x5)</span>
+              <span class="mini-val" style="color: var(--gold);">${stats5x5.fav}</span>
             </div>
           </div>
         </article>
@@ -830,8 +822,8 @@
               <span class="mini-val" style="color: var(--primary);">${statsX1.kda}</span>
             </div>
             <div class="mini-stat" style="grid-column: 1 / -1;">
-              <span class="mini-label">Campeão Favorito (X1 · Picks + KDA)</span>
-              <span class="mini-val" style="color: var(--gold);">${statsX1.fav.nome}${statsX1.fav.detalhe ? ` · ${statsX1.fav.detalhe}` : ""}</span>
+              <span class="mini-label">Campeão Favorito (X1)</span>
+              <span class="mini-val" style="color: var(--gold);">${statsX1.fav}</span>
             </div>
           </div>
         </article>

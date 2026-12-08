@@ -149,6 +149,70 @@
       gap: 22px;
     }
 
+    /* ABAS 5X5 / X1 */
+    .partidas-tabs {
+      display: flex;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 22px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      border-color: #3a404c;
+      background-color: var(--bg-card);
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tab-count {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background-color: rgba(0, 0, 0, 0.28);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .lista-partidas-container {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .empty-state {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
     /* CARD NO ESTILO REDCANUDOS */
     .series-card {
       background-color: var(--bg-surface);
@@ -349,8 +413,19 @@
     </div>
   </section>
 
-  <!-- LISTA DE PARTIDAS -->
-  <main id="lista-partidas"></main>
+  <!-- ABAS E LISTA DE PARTIDAS -->
+  <main>
+    <div class="partidas-tabs" role="tablist" aria-label="Tipo de confronto">
+      <button type="button" class="tab-btn active" data-tab="5x5" role="tab" aria-selected="true">
+        5x5 <span class="tab-count" id="count-5x5">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="x1" role="tab" aria-selected="false">
+        X1 <span class="tab-count" id="count-x1">0</span>
+      </button>
+    </div>
+
+    <div id="lista-partidas" class="lista-partidas-container"></div>
+  </main>
 
   <!-- RODAPÉ -->
   <footer>
@@ -360,10 +435,36 @@
   <!-- IMPORTA OS DADOS E RENDERIZA -->
   <script src="dados-partidas.js"></script>
   <script>
-    function renderizarPartidas() {
-      const container = document.getElementById('lista-partidas');
+    let abaAtual = '5x5';
 
-      container.innerHTML = partidas.map(p => {
+    function ehX1(partida) {
+      const formato = (partida.formato || '').toUpperCase();
+      if (formato.includes('X1') || formato.includes('MD3')) return true;
+
+      const qtdAzul = partida.timeAzul?.jogadores?.length || 0;
+      const qtdVermelho = partida.timeVermelho?.jogadores?.length || 0;
+      return qtdAzul === 1 && qtdVermelho === 1;
+    }
+
+    function renderizarPartidas(tipo = abaAtual) {
+      abaAtual = tipo;
+      const container = document.getElementById('lista-partidas');
+      const listaDados = Array.isArray(partidas) ? partidas : [];
+
+      const partidasX1 = listaDados.filter(ehX1);
+      const partidas5x5 = listaDados.filter(p => !ehX1(p));
+
+      document.getElementById('count-5x5').textContent = partidas5x5.length;
+      document.getElementById('count-x1').textContent = partidasX1.length;
+
+      const filtradas = tipo === 'x1' ? partidasX1 : partidas5x5;
+
+      if (!filtradas.length) {
+        container.innerHTML = `<div class="empty-state">Nenhuma partida registrada nesta aba.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtradas.map(p => {
         const abatesAzul = p.timeAzul.abatesTotais || p.timeAzul.jogadores.reduce((acc, j) => acc + j.k, 0);
         const abatesVermelho = p.timeVermelho.abatesTotais || p.timeVermelho.jogadores.reduce((acc, j) => acc + j.k, 0);
 
@@ -404,7 +505,21 @@
       }).join('');
     }
 
-    document.addEventListener('DOMContentLoaded', renderizarPartidas);
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          renderizarPartidas(btn.dataset.tab);
+        });
+      });
+
+      renderizarPartidas('5x5');
+    });
   </script>
 </body>
 </html>

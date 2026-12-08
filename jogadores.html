@@ -408,6 +408,10 @@
       background-color: rgba(0, 0, 0, 0.15);
     }
 
+    .lane-highlights.solo-highlights {
+      grid-template-columns: 1fr;
+    }
+
     .lane-highlight-box {
       background-color: var(--bg-body);
       border: 1px solid var(--border);
@@ -613,6 +617,27 @@
       return nick.slice(0, 2).toUpperCase();
     }
 
+    function ehPartidaSolo(partida) {
+      const f = (partida.formato || "").toUpperCase();
+      const t = (partida.titulo || "").toUpperCase();
+      const temRotaSolo =
+        partida.timeAzul?.jogadores?.some(j => (j.rota || "").toUpperCase() === "SOLO") ||
+        partida.timeVermelho?.jogadores?.some(j => (j.rota || "").toUpperCase() === "SOLO");
+
+      return (
+        temRotaSolo ||
+        t.startsWith("X1") ||
+        f.includes("X1") ||
+        f.includes("MD1") ||
+        f.includes("MD3") ||
+        f.includes("MD5") ||
+        f.includes("TRÊS") ||
+        f.includes("TRES") ||
+        f.includes("CINCO") ||
+        f.includes("UM")
+      );
+    }
+
     function analisarDadosTorneio() {
       const estatisticasJogadores = {};
       const mapaLanes = { TOP: {}, JUNGLE: {}, MID: {}, ADC: {}, SUP: {}, SOLO: {} };
@@ -633,6 +658,7 @@
 
       if (typeof partidas !== "undefined") {
         partidas.forEach(p => {
+          const isSolo = ehPartidaSolo(p);
           const lados = [
             { time: p.timeAzul, venceu: p.timeAzul.venceu },
             { time: p.timeVermelho, venceu: p.timeVermelho.venceu }
@@ -651,7 +677,7 @@
               est.somaA += reg.a || 0;
 
               let rota = reg.rota ? reg.rota.toUpperCase() : "TOP";
-              if (p.formato === "X1" || p.formato === "MELHOR DE TRÊS (MD3)") {
+              if (isSolo) {
                 rota = "SOLO";
               }
 
@@ -667,14 +693,12 @@
                 mapaLanes[rota][nick].d += reg.d || 0;
                 mapaLanes[rota][nick].a += reg.a || 0;
 
-                // Calcula KDA na partida única para o recorde da lane
                 const k = reg.k || 0;
                 const d = reg.d || 0;
                 const a = reg.a || 0;
                 if ((k + d + a) > 0) {
                   const kdaPartida = (k + a) / (d || 1);
                   const atual = recordesUnicosLane[rota];
-                  // Critério de desempate: maior KDA; se empatar, prefere quem teve 0 mortes (Perfeito)
                   if (
                     !atual ||
                     kdaPartida > atual.kda ||
@@ -821,35 +845,19 @@
           .sort((a, b) => ((b.k + b.a) / (b.d || 1)) - ((a.k + a.a) / (a.d || 1)))[0];
 
         const recordeUnico = recordesUnicosLane[lane];
+        const ehSolo = lane === "SOLO";
 
-        const linhasTabela = listaJogadores.map(j => {
-          const wr = j.jogos > 0 ? Math.round((j.vitorias / j.jogos) * 100) + "%" : "0%";
-          const temStats = (j.k + j.d + j.a) > 0;
-          const kdaStr = temStats ? ((j.k + j.a) / (j.d || 1)).toFixed(2) : "-";
-          const foto = `${j.nick.toLowerCase()}.png`;
-
-          return `
-            <tr>
-              <td>
-                <div class="lane-player-cell">
-                  <img src="${foto}" alt="${j.nick}" onerror="this.style.display='none'">
-                  <span>${j.nick}</span>
-                </div>
-              </td>
-              <td class="num">${j.jogos}</td>
-              <td class="num">${wr}</td>
-              <td class="num" style="color: var(--primary); font-weight: 700;">${kdaStr}</td>
-            </tr>
-          `;
-        }).join('');
-
-        return `
-          <article class="lane-card">
-            <div class="lane-card-header">
-              <span class="lane-title">${LANES_NOMES[lane]}</span>
-              <span class="lane-badge">${totalPartidasLane} aparições</span>
+        const destaquesHtml = ehSolo
+          ? `
+            <div class="lane-highlights solo-highlights">
+              <div class="lane-highlight-box">
+                <span class="lane-highlight-label">Mais Jogou</span>
+                <span class="lane-highlight-val">${maisJogou ? maisJogou.nick : "-"}</span>
+                <span class="lane-highlight-sub">${maisJogou ? maisJogou.jogos + " jogo(s)" : "Sem dados"}</span>
+              </div>
             </div>
-
+          `
+          : `
             <div class="lane-highlights">
               <div class="lane-highlight-box">
                 <span class="lane-highlight-label">Mais Jogou</span>
@@ -877,6 +885,37 @@
                 }</span>
               </div>
             </div>
+          `;
+
+        const linhasTabela = listaJogadores.map(j => {
+          const wr = j.jogos > 0 ? Math.round((j.vitorias / j.jogos) * 100) + "%" : "0%";
+          const temStats = (j.k + j.d + j.a) > 0;
+          const kdaStr = temStats ? ((j.k + j.a) / (j.d || 1)).toFixed(2) : "-";
+          const foto = `${j.nick.toLowerCase()}.png`;
+
+          return `
+            <tr>
+              <td>
+                <div class="lane-player-cell">
+                  <img src="${foto}" alt="${j.nick}" onerror="this.style.display='none'">
+                  <span>${j.nick}</span>
+                </div>
+              </td>
+              <td class="num">${j.jogos}</td>
+              <td class="num">${wr}</td>
+              ${ehSolo ? "" : `<td class="num" style="color: var(--primary); font-weight: 700;">${kdaStr}</td>`}
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <article class="lane-card">
+            <div class="lane-card-header">
+              <span class="lane-title">${LANES_NOMES[lane]}</span>
+              <span class="lane-badge">${totalPartidasLane} aparições</span>
+            </div>
+
+            ${destaquesHtml}
 
             <table class="lane-table">
               <thead>
@@ -884,11 +923,11 @@
                   <th>Jogador</th>
                   <th class="num">Jogos</th>
                   <th class="num">Winrate</th>
-                  <th class="num">KDA</th>
+                  ${ehSolo ? "" : `<th class="num">KDA</th>`}
                 </tr>
               </thead>
               <tbody>
-                ${linhasTabela || `<tr><td colspan="4" style="color: var(--text-muted); text-align: center;">Nenhum registro nesta categoria.</td></tr>`}
+                ${linhasTabela || `<tr><td colspan="${ehSolo ? 3 : 4}" style="color: var(--text-muted); text-align: center;">Nenhum registro nesta categoria.</td></tr>`}
               </tbody>
             </table>
           </article>

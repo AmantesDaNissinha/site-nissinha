@@ -394,5 +394,221 @@ const partidas = [
         { nick: "Leuxz",    rota: "SUP",    campeao: "Karma",      k: 0,  d: 11, a: 11, cs: 32,  visao: 32 }
       ]
     }
+  },
+  {
+    id: "14",
+    titulo: "X1: Jotaeme vs Leuxz",
+    data: "08/12/2026",
+    formato: "MELHOR DE UM (MD1)",
+    duracao: "O Suficiente",
+    mvp: "Jotaeme",
+    bans: [],
+    timeAzul: {
+      nome: "Jotaeme",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: true,
+      jogadores: [
+        { nick: "Jotaeme", rota: "SOLO", campeao: "LeBlanc", k: 1, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Leuxz",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Leuxz", rota: "SOLO", campeao: "Yasuo", k: 0, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "15",
+    titulo: "X1: Kall vs Leuxz",
+    data: "08/12/2026",
+    formato: "MELHOR DE FDS (JOGARAM MAIS DE 4)",
+    duracao: "O Suficiente",
+    mvp: "Leuxz",
+    bans: [],
+    timeAzul: {
+      nome: "Kall",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: false,
+      jogadores: [
+        { nick: "Kall", rota: "SOLO", campeao: "Warwick, Caitlyn, Naafiri, Malphite", k: 1, d: 3, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Leuxz",
+      placarSerie: 3,
+      abatesTotais: 3,
+      venceu: true,
+      jogadores: [
+        { nick: "Leuxz", rota: "SOLO", campeao: "Annie, Vex, Aurora, Veigar", k: 3, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "19",
+    titulo: "X1: Jotaeme vs Galado",
+    data: "08/12/2026",
+    formato: "MELHOR DE CINCO (MD5)",
+    duracao: "O Suficiente",
+    mvp: "Jotaeme",
+    bans: [],
+    timeAzul: {
+      nome: "Jotaeme",
+      placarSerie: 3,
+      abatesTotais: 3,
+      venceu: true,
+      jogadores: [
+        { nick: "Jotaeme", rota: "SOLO", campeao: "LeBlanc, Sett, Akali", k: 3, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Galado",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Galado", rota: "SOLO", campeao: "Zed, Gangplank, Yasuo", k: 0, d: 3, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "22",
+    titulo: "X1: Galado vs Chico",
+    data: "08/12/2026",
+    formato: "MELHOR DE CINCO (MD5)",
+    duracao: "O Suficiente",
+    mvp: "Galado",
+    bans: [],
+    timeAzul: {
+      nome: "Galado",
+      placarSerie: 2,
+      abatesTotais: 2,
+      venceu: true,
+      jogadores: [
+        { nick: "Galado", rota: "SOLO", campeao: "Ryze, Ambessa, Gangplank", k: 2, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Chico",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: false,
+      jogadores: [
+        { nick: "Chico", rota: "SOLO", campeao: "Akali, Pantheon, Zed", k: 1, d: 2, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "25",
+    titulo: "X1 Histórico (30:53 · 4 Torres): Pancada vs Kall",
+    data: "08/12/2026",
+    formato: "X1",
+    duracao: "30:53",
+    mvp: "Pancada",
+    bans: [],
+    timeAzul: {
+      nome: "Pancada",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: true,
+      jogadores: [
+        { nick: "Pancada", rota: "SOLO", campeao: "Galio", k: 1, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Kall",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Kall", rota: "SOLO", campeao: "Naafiri", k: 0, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "26",
+    titulo: "X1: Jotaeme vs Chico",
+    data: "08/12/2026",
+    formato: "MELHOR DE CINCO (MD5)",
+    duracao: "O Suficiente",
+    mvp: "Chico",
+    bans: [],
+    timeAzul: {
+      nome: "Jotaeme",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Jotaeme", rota: "SOLO", campeao: "Yone, Sylas, Kalista", k: 0, d: 3, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Chico",
+      placarSerie: 3,
+      abatesTotais: 3,
+      venceu: true,
+      jogadores: [
+        { nick: "Chico", rota: "SOLO", campeao: "Renekton, Akali, Lucian", k: 3, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "28",
+    titulo: "X1: Jotaeme vs Deimos",
+    data: "08/12/2026",
+    formato: "MELHOR DE CINCO (MD5)",
+    duracao: "O Suficiente",
+    mvp: "Deimos",
+    bans: [],
+    timeAzul: {
+      nome: "Jotaeme",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Jotaeme", rota: "SOLO", campeao: "LeBlanc, Yone, Volibear", k: 0, d: 3, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Deimos",
+      placarSerie: 3,
+      abatesTotais: 3,
+      venceu: true,
+      jogadores: [
+        { nick: "Deimos", rota: "SOLO", campeao: "Irelia, Akali, Zed", k: 3, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "32",
+    titulo: "X1: Galado vs Deimos",
+    data: "08/12/2026",
+    formato: "MELHOR DE TRÊS (MD3)",
+    duracao: "O Suficiente",
+    mvp: "Galado",
+    bans: [],
+    timeAzul: {
+      nome: "Galado",
+      placarSerie: 2,
+      abatesTotais: 2,
+      venceu: true,
+      jogadores: [
+        { nick: "Galado", rota: "SOLO", campeao: "Ezreal, Ahri, Diana", k: 2, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Deimos",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: false,
+      jogadores: [
+        { nick: "Deimos", rota: "SOLO", campeao: "LeBlanc, Twisted Fate, Qiyana", k: 1, d: 2, a: 0, cs: 0, visao: 0 }
+      ]
+    }
   }
 ];

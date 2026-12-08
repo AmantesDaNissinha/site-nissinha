@@ -610,5 +610,59 @@ const partidas = [
         { nick: "Deimos", rota: "SOLO", campeao: "LeBlanc, Twisted Fate, Qiyana", k: 1, d: 2, a: 0, cs: 0, visao: 0 }
       ]
     }
+  },
+  {
+    id: "33",
+    titulo: "X1: Jotaeme vs China",
+    data: "08/12/2026",
+    formato: "MELHOR DE CINCO (MD5)",
+    duracao: "O Suficiente",
+    mvp: "Jotaeme",
+    bans: [],
+    timeAzul: {
+      nome: "Jotaeme",
+      placarSerie: 3,
+      abatesTotais: 3,
+      venceu: true,
+      jogadores: [
+        { nick: "Jotaeme", rota: "SOLO", campeao: "LeBlanc, Akali, Yone", k: 3, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "China",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "China", rota: "SOLO", campeao: "Qiyana, Azir, Zed", k: 0, d: 3, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "34",
+    titulo: "X1: Jotaeme vs Ryan",
+    data: "08/12/2026",
+    formato: "MELHOR DE CINCO (MD5)",
+    duracao: "O Suficiente",
+    mvp: "Jotaeme",
+    bans: [],
+    timeAzul: {
+      nome: "Jotaeme",
+      placarSerie: 3,
+      abatesTotais: 3,
+      venceu: true,
+      jogadores: [
+        { nick: "Jotaeme", rota: "SOLO", campeao: "Lux, Mel, LeBlanc, Sylas", k: 3, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Ryan",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: false,
+      jogadores: [
+        { nick: "Ryan", rota: "SOLO", campeao: "Akali, Ekko, Zed, Lux", k: 1, d: 3, a: 0, cs: 0, visao: 0 }
+      ]
+    }
   }
 ];

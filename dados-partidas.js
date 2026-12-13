@@ -664,5 +664,140 @@ const partidas = [
         { nick: "Ryan", rota: "SOLO", campeao: "Akali, Ekko, Zed, Lux", k: 1, d: 3, a: 0, cs: 0, visao: 0 }
       ]
     }
+  },
+  {
+    id: "35",
+    titulo: "X1: Leuxz vs Chico",
+    data: "12/12/2026",
+    formato: "MELHOR DE TRÊS (MD3)",
+    duracao: "O Suficiente",
+    mvp: "Leuxz",
+    bans: [],
+    timeAzul: {
+      nome: "Leuxz",
+      placarSerie: 2,
+      abatesTotais: 2,
+      venceu: true,
+      jogadores: [
+        { nick: "Leuxz", rota: "SOLO", campeao: "Volibear, Vex, Annie", k: 2, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Chico",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: false,
+      jogadores: [
+        { nick: "Chico", rota: "SOLO", campeao: "Akali, Zed, Yasuo", k: 1, d: 2, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "36",
+    titulo: "X1: Jotaeme vs Leuxz",
+    data: "12/12/2026",
+    formato: "MELHOR DE TRÊS (MD3)",
+    duracao: "O Suficiente",
+    mvp: "Jotaeme",
+    bans: [],
+    timeAzul: {
+      nome: "Jotaeme",
+      placarSerie: 2,
+      abatesTotais: 2,
+      venceu: true,
+      jogadores: [
+        { nick: "Jotaeme", rota: "SOLO", campeao: "Malzahar, LeBlanc", k: 2, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Leuxz",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Leuxz", rota: "SOLO", campeao: "Vex, Annie", k: 0, d: 2, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "37",
+    titulo: "X1: Leuxz vs Igor",
+    data: "12/12/2026",
+    formato: "MELHOR DE UM (MD1)",
+    duracao: "O Suficiente",
+    mvp: "Igor",
+    bans: [],
+    timeAzul: {
+      nome: "Leuxz",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Leuxz", rota: "SOLO", campeao: "Aurora", k: 0, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Igor",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: true,
+      jogadores: [
+        { nick: "Igor", rota: "SOLO", campeao: "Yasuo", k: 1, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "38",
+    titulo: "X1: Chico vs Jotaeme",
+    data: "12/12/2026",
+    formato: "MELHOR DE CINCO (MD5)",
+    duracao: "O Suficiente",
+    mvp: "Jotaeme",
+    bans: [],
+    timeAzul: {
+      nome: "Chico",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Chico", rota: "SOLO", campeao: "Renekton, Pantheon, Rumble", k: 0, d: 3, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Jotaeme",
+      placarSerie: 3,
+      abatesTotais: 3,
+      venceu: true,
+      jogadores: [
+        { nick: "Jotaeme", rota: "SOLO", campeao: "Jax, Volibear, Zaahen", k: 3, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "39",
+    titulo: "X1: Val vs Leuxz",
+    data: "12/12/2026",
+    formato: "MELHOR DE UM (MD1)",
+    duracao: "O Suficiente",
+    mvp: "Val",
+    bans: [],
+    timeAzul: {
+      nome: "Val",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: true,
+      jogadores: [
+        { nick: "Val", rota: "SOLO", campeao: "Seraphine", k: 1, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Leuxz",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Leuxz", rota: "SOLO", campeao: "Locke", k: 0, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    }
   }
 ];

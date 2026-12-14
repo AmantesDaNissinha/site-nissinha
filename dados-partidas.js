@@ -885,7 +885,7 @@ const partidas = [
       venceu: true,
       jogadores: [
         { nick: "Chico",    rota: "TOP",    campeao: "Akali", k: 8,  d: 5, a: 7,  cs: 135, visao: 41 },
-        { nick: "Complete", rota: "JUNGLE", campeao: "Quinn", k: 19, d: 2, a: 11, cs: 251, visao: 35 },
+        { nick: "Carolzinha", rota: "JUNGLE", campeao: "Quinn", k: 19, d: 2, a: 11, cs: 251, visao: 35 },
         { nick: "Jotaeme",  rota: "MID",    campeao: "Ahri",  k: 14, d: 1, a: 9,  cs: 285, visao: 51 },
         { nick: "Igor",     rota: "ADC",    campeao: "Nilah", k: 4,  d: 3, a: 14, cs: 189, visao: 25 },
         { nick: "Leuxz",    rota: "SUP",    campeao: "Lux",   k: 7,  d: 5, a: 8,  cs: 33,  visao: 14 }
@@ -902,6 +902,103 @@ const partidas = [
         { nick: "Complete", rota: "MID",    campeao: "Jayce",        k: 5, d: 9,  a: 2, cs: 252, visao: 19 },
         { nick: "Deimos",   rota: "ADC",    campeao: "Tristana",     k: 5, d: 12, a: 0, cs: 202, visao: 23 },
         { nick: "Val",      rota: "SUP",    campeao: "Soraka",       k: 0, d: 10, a: 6, cs: 20,  visao: 82 }
+      ]
+    }
+  },
+  {
+    id: "43",
+    titulo: "X1: Ryan vs Jotaeme",
+    data: "13/12/2026",
+    formato: "MELHOR DE TRÊS (MD3)",
+    duracao: "O Suficiente",
+    mvp: "Jotaeme",
+    bans: [],
+    timeAzul: {
+      nome: "Ryan",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Ryan", rota: "SOLO", campeao: "Ekko, Annie", k: 0, d: 2, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Jotaeme",
+      placarSerie: 2,
+      abatesTotais: 2,
+      venceu: true,
+      jogadores: [
+        { nick: "Jotaeme", rota: "SOLO", campeao: "Aurora, LeBlanc", k: 2, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "44",
+    titulo: "Jogo 13",
+    data: "13/12/2026",
+    formato: "PARTIDA ÚNICA",
+    duracao: "26:10",
+    mvp: "Jotaeme",
+    bans: ["Yasuo", "Irelia", "Warwick", "Mordekaiser", "Lux", "Pantheon", "Yunara", "Samira", "Renekton", "Sett"],
+    timeAzul: {
+      nome: "Time Azul",
+      placarSerie: 1,
+      abatesTotais: 51,
+      venceu: true,
+      jogadores: [
+        { nick: "Chico",    rota: "TOP",    campeao: "Rumble",  k: 11, d: 3, a: 0,  cs: 193, visao: 23 },
+        { nick: "Complete", rota: "JUNGLE", campeao: "Ivern",   k: 1,  d: 4, a: 0,  cs: 117, visao: 13 },
+        { nick: "Complete", rota: "MID",    campeao: "Galio",   k: 7,  d: 0, a: 8,  cs: 153, visao: 15 },
+        { nick: "Jotaeme",  rota: "ADC",    campeao: "Jhin",    k: 16, d: 6, a: 7,  cs: 175, visao: 24 },
+        { nick: "Ryan",     rota: "SUP",    campeao: "Morgana", k: 3,  d: 6, a: 14, cs: 33,  visao: 61 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Time Vermelho",
+      placarSerie: 0,
+      abatesTotais: 18,
+      venceu: false,
+      jogadores: [
+        { nick: "Matheus",  rota: "TOP",    campeao: "Malphite", k: 0, d: 9, a: 3, cs: 131, visao: 23 },
+        { nick: "Kall",     rota: "JUNGLE", campeao: "Naafiri",  k: 8, d: 7, a: 4, cs: 142, visao: 27 },
+        { nick: "Deimos",   rota: "MID",    campeao: "Ezreal",   k: 7, d: 5, a: 2, cs: 124, visao: 24 },
+        { nick: "Igor",     rota: "ADC",    campeao: "Yone",     k: 1, d: 8, a: 6, cs: 141, visao: 20 },
+        { nick: "Complete", rota: "SUP",    campeao: "Milio",    k: 2, d: 9, a: 7, cs: 25,  visao: 56 }
+      ]
+    }
+  },
+  {
+    id: "45",
+    titulo: "Jogo 14",
+    data: "13/12/2026",
+    formato: "PARTIDA ÚNICA",
+    duracao: "23:49",
+    mvp: "Jotaeme",
+    bans: ["Lucian", "Warwick", "Cho'gath", "Kai'sa", "Jinx", "Samira", "Volibear", "Yuumi", "Malzahar", "Zed"],
+    timeAzul: {
+      nome: "Time Azul",
+      placarSerie: 1,
+      abatesTotais: 34,
+      venceu: true,
+      jogadores: [
+        { nick: "Complete", rota: "TOP",    campeao: "Fiora",   k: 5,  d: 4, a: 8,  cs: 163, visao: 18 },
+        { nick: "Complete", rota: "JUNGLE", campeao: "Skarner", k: 5,  d: 3, a: 11, cs: 153, visao: 10 },
+        { nick: "Complete", rota: "MID",    campeao: "Lux",     k: 6,  d: 4, a: 7,  cs: 150, visao: 21 },
+        { nick: "Jotaeme",  rota: "ADC",    campeao: "Yunara",  k: 14, d: 4, a: 7,  cs: 245, visao: 22 },
+        { nick: "Yuna",     rota: "SUP",    campeao: "Lulu",    k: 2,  d: 0, a: 6,  cs: 13,  visao: 24 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Time Vermelho",
+      placarSerie: 0,
+      abatesTotais: 14,
+      venceu: false,
+      jogadores: [
+        { nick: "Leuxz",   rota: "TOP",    campeao: "Malphite", k: 0, d: 6, a: 6, cs: 132, visao: 14 },
+        { nick: "Kall",    rota: "JUNGLE", campeao: "Naafiri",  k: 2, d: 6, a: 4, cs: 103, visao: 10 },
+        { nick: "Ryan",    rota: "MID",    campeao: "Ekko",     k: 8, d: 9, a: 2, cs: 116, visao: 12 },
+        { nick: "Chico",   rota: "ADC",    campeao: "Ezreal",   k: 4, d: 4, a: 2, cs: 143, visao: 17 },
+        { nick: "Matheus", rota: "SUP",    campeao: "Nautilus", k: 0, d: 7, a: 6, cs: 22,  visao: 31 }
       ]
     }
   }

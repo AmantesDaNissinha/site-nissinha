@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartinhas · AMANTES DA NISSINHA</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-body: #0b0c0e;
+      --bg-surface: #14161a;
+      --bg-card: #1c1f26;
+      --primary: #e62429;
+      --gold: #f59e0b;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --purple: #a855f7;
+      --slate: #64748b;
+      --sumido: #94a3b8;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2a2e37;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* NAVBAR */
+    header {
+      background-color: rgba(11, 12, 14, 0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+    }
+
+    nav {
+      min-width: 0;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav ul::-webkit-scrollbar {
+      display: none;
+    }
+
+    nav a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--primary);
+    }
+
+    nav a.hall-link {
+      color: var(--gold);
+    }
+
+    /* BANNER */
+    .page-banner {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.16), transparent 55%),
+        linear-gradient(180deg, rgba(230, 36, 41, 0.14) 0%, rgba(11, 12, 14, 1) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 20px;
+    }
+
+    .page-banner-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .page-banner h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.3rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .page-banner p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 8px;
+      background-color: var(--bg-surface);
+      padding: 5px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background-color: var(--gold);
+      color: #111317;
+      font-weight: 700;
+    }
+
+    .mode-btn[data-mode="ARAM"].active {
+      background-color: var(--cyan);
+      color: #061318;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--gold);
+      color: var(--text-main);
+    }
+
+    .chip-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .search-input {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+
+    /* MAIN */
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 20px 24px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      gap: 26px;
+      justify-items: center;
+    }
+
+    /* CARTINHA ESTILO ILHA DAS LENDAS (MOLDURAS DIFERENTES POR TIER) */
+    .tcg-card {
+      width: 100%;
+      max-width: 268px;
+      aspect-ratio: 3 / 4.45;
+      position: relative;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, filter 0.25s ease;
+      --tier-color: #64748b;
+      --tier-glow: rgba(100, 116, 139, 0.35);
+      --tier-bg: linear-gradient(160deg, #1e242d 0%, #0d1015 65%, #181c24 100%);
+      --shield-clip: polygon(50% 0%, 92% 7%, 100% 18%, 97% 74%, 80% 89%, 50% 100%, 20% 89%, 3% 74%, 0% 18%, 8% 7%);
+      --inner-pad-bottom: 24px;
+      clip-path: var(--shield-clip);
+      background: linear-gradient(145deg, #cbd5e1, var(--tier-color), #1f2430, var(--tier-color));
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.65));
+    }
+
+    .tcg-card:hover {
+      filter: drop-shadow(0 20px 32px var(--tier-glow));
+    }
+
+    /* TIERS — CADA UM COM SEU FORMATO DE ESCUDO */
+    .tcg-card.tier-god {
+      --tier-color: #f59e0b;
+      --tier-glow: rgba(245, 158, 11, 0.55);
+      --tier-bg: radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.36), rgba(120, 53, 15, 0.38) 50%, #0e0b06 95%);
+      --shield-clip: polygon(
+        50% 0%,
+        63% 7%,
+        82% 2%,
+        92% 13%,
+        100% 18%,
+        95% 32%,
+        99% 72%,
+        82% 88%,
+        50% 100%,
+        18% 88%,
+        1% 72%,
+        5% 32%,
+        0% 18%,
+        8% 13%,
+        18% 2%,
+        37% 7%
+      );
+      --inner-pad-bottom: 26px;
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 28%, #78350f 55%, #fde047 80%, #b45309 100%);
+    }
+
+    .tcg-card.tier-craque {
+      --tier-color: #a855f7;
+      --tier-glow: rgba(168, 85, 247, 0.48);
+      --tier-bg: radial-gradient(circle at 50% 35%, rgba(192, 132, 252, 0.28), rgba(88, 28, 135, 0.35) 55%, #0d0814 95%);
+      --shield-clip: polygon(50% 0%, 100% 12%, 94% 25%, 98% 75%, 76% 91%, 50% 100%, 24% 91%, 2% 75%, 6% 25%, 0% 12%);
+      --inner-pad-bottom: 28px;
+      background: linear-gradient(135deg, #e9d5ff 0%, #a855f7 32%, #3b0764 60%, #d8b4fe 85%, #7e22ce 100%);
+    }
+
+    .tcg-card.tier-bom {
+      --tier-color: #10b981;
+      --tier-glow: rgba(16, 185, 129, 0.42);
+      --tier-bg: radial-gradient(circle at 50% 35%, rgba(52, 211, 153, 0.25), rgba(6, 78, 59, 0.38) 55%, #07120e 95%);
+      --shield-clip: polygon(
+        14% 3%,
+        86% 3%,
+        100% 14%,
+        100% 74%,
+        86% 88%,
+        64% 95%,
+        50% 100%,
+        36% 95%,
+        14% 88%,
+        0% 74%,
+        0% 14%
+      );
+      --inner-pad-bottom: 26px;
+      background: linear-gradient(135deg, #a7f3d0 0%, #10b981 32%, #064e3b 60%, #6ee7b7 85%, #047857 100%);
+    }
+
+    .tcg-card.tier-mediano {
+      --tier-color: #3b82f6;
+      --tier-glow: rgba(59, 130, 246, 0.38);
+      --tier-bg: radial-gradient(circle at 50% 35%, rgba(96, 165, 250, 0.22), rgba(30, 58, 138, 0.35) 55%, #080d16 95%);
+      --shield-clip: polygon(10% 3%, 90% 3%, 100% 14%, 96% 78%, 74% 92%, 50% 100%, 26% 92%, 4% 78%, 0% 14%);
+      --inner-pad-bottom: 26px;
+      background: linear-gradient(135deg, #bfdbfe 0%, #3b82f6 35%, #1e3a8a 65%, #93c5fd 90%, #1d4ed8 100%);
+    }
+
+    .tcg-card.tier-bagre {
+      --tier-color: #64748b;
+      --tier-glow: rgba(100, 116, 139, 0.3);
+      --tier-bg: radial-gradient(circle at 50% 35%, rgba(148, 163, 184, 0.16), rgba(30, 41, 59, 0.35) 60%, #0b0d10 95%);
+      --shield-clip: polygon(8% 6%, 52% 2%, 93% 9%, 100% 21%, 94% 75%, 84% 86%, 50% 100%, 19% 88%, 4% 73%, 0% 20%);
+      --inner-pad-bottom: 28px;
+      background: linear-gradient(135deg, #94a3b8 0%, #475569 40%, #1e293b 70%, #64748b 100%);
+    }
+
+    .tcg-card.tier-sumido {
+      --tier-color: #94a3b8;
+      --tier-glow: rgba(148, 163, 184, 0.24);
+      --tier-bg: radial-gradient(circle at 50% 35%, rgba(148, 163, 184, 0.18), rgba(15, 23, 42, 0.55) 65%, #090b0e 100%);
+      --shield-clip: polygon(18% 4%, 82% 4%, 100% 20%, 95% 80%, 50% 100%, 5% 80%, 0% 20%);
+      --inner-pad-bottom: 26px;
+      background: linear-gradient(135deg, #334155 0%, #94a3b8 48%, #1e293b 78%, #475569 100%);
+    }
+
+    .tcg-card.tier-sumido .card-portrait img {
+      filter: grayscale(85%) contrast(0.92);
+      opacity: 0.78;
+    }
+
+    /* COROA DECORATIVA NO TOPO */
+    .card-crown {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 1px 12px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid var(--tier-color);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #fff;
+      z-index: 4;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+    }
+
+    .tcg-inner {
+      flex: 1;
+      clip-path: var(--shield-clip);
+      background: var(--tier-bg), #0d0f14;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 14px var(--inner-pad-bottom);
+    }
+
+    .card-header-name {
+      text-align: center;
+      z-index: 3;
+      margin-top: 2px;
+    }
+
+    .card-nick {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .card-body-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    /* OVERALL GRANDE ESQUERDO */
+    .card-ovr-col {
+      position: absolute;
+      left: 0;
+      top: 6px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-ovr {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.55rem;
+      font-weight: 700;
+      line-height: 0.95;
+      color: #fff;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.95);
+    }
+
+    .card-ovr.is-sumido {
+      font-size: 1.45rem;
+      padding-top: 8px;
+      color: var(--sumido);
+    }
+
+    .card-tier-pill {
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid var(--tier-color);
+      color: #fff;
+    }
+
+    /* SELOS LATERAIS DIREITOS */
+    .card-side-badges {
+      position: absolute;
+      right: 0;
+      top: 8px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .side-badge {
+      min-width: 36px;
+      height: 26px;
+      padding: 0 5px;
+      border-radius: 5px;
+      background: rgba(11, 12, 14, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: grid;
+      place-items: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .side-badge.trend-up {
+      color: var(--green);
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
+    .side-badge.trend-down {
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    /* FOTO DO JOGADOR */
+    .card-portrait {
+      width: 176px;
+      height: 196px;
+      border-radius: 14px 14px 6px 6px;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 3.2rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .card-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* RODAPÉ DA CARTA */
+    .card-footer-stats {
+      position: relative;
+      z-index: 3;
+      background: rgba(11, 12, 14, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .c-stat span {
+      display: block;
+    }
+
+    .c-stat-l {
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .c-stat-v {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .card-lane-emblem {
+      margin: 6px auto 0;
+      padding: 2px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid var(--tier-color);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fff;
+      z-index: 3;
+    }
+
+    /* LEGENDA DE TIERS */
+    .tier-legend {
+      max-width: 1240px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .tier-legend-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      text-align: center;
+    }
+
+    .legend-item strong {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.6px;
+    }
+
+    .legend-item span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 980px) {
+      .tier-legend-box {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .tier-legend-box {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-container {
+        flex-direction: column;
+        height: auto;
+        padding: 12px 16px;
+      }
+      nav ul {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Logo Amantes da Nissinha" class="brand-logo">
+        <span>AMANTES DA NISSINHA</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="jogadores.html">Jogadores</a></li>
+          <li><a href="cartinhas.html" class="active">Cartinhas</a></li>
+          <li><a href="partidas.html">Partidas</a></li>
+          <li><a href="draft.html">Draft</a></li>
+          <li><a href="estatisticas.html">Estatísticas</a></li>
+          <li><a href="roleta.html">Roleta</a></li>
+          <li><a href="clipes.html">Clipes</a></li>
+          <li><a href="youtube.html">YouTube</a></li>
+          <li><a href="hall-of-nissinha.html" class="hall-link">Hall of Nissinha</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <div class="banner-top">
+        <div>
+          <h1>Cartinhas da Nissinha</h1>
+          <p id="subtitulo-cartinhas">Ranking geral por jogador · 1J até 82 · 2J até 88 · 3+J liberado para GOD</p>
+        </div>
+
+        <div class="mode-switch" id="modo-switch">
+          <button class="mode-btn active" data-mode="5X5">5x5</button>
+          <button class="mode-btn" data-mode="X1">X1</button>
+          <button class="mode-btn" data-mode="ARAM">ARAM</button>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-group" id="filtros-tier">
+          <button class="chip-btn active" data-tier="TODOS">Todos Tiers</button>
+          <button class="chip-btn" data-tier="GOD">GOD (90+)</button>
+          <button class="chip-btn" data-tier="CRAQUE">Craque (80-89)</button>
+          <button class="chip-btn" data-tier="BOM">Bom (70-79)</button>
+          <button class="chip-btn" data-tier="MEDIANO">Mediano (60-69)</button>
+          <button class="chip-btn" data-tier="BAGRE">Bagre (0-59)</button>
+          <button class="chip-btn" data-tier="SUMIDO">Sumido</button>
+        </div>
+
+        <div class="filter-group" id="filtros-rota">
+          <button class="chip-btn active" data-rota="TODAS">Geral (Todas)</button>
+          <button class="chip-btn" data-rota="TOP">TOP</button>
+          <button class="chip-btn" data-rota="JUNGLE">JG</button>
+          <button class="chip-btn" data-rota="MID">MID</button>
+          <button class="chip-btn" data-rota="ADC">ADC</button>
+          <button class="chip-btn" data-rota="SUP">SUP</button>
+          <button class="chip-btn" data-rota="SOLO">X1</button>
+          <button class="chip-btn" data-rota="ARAM">ARAM</button>
+        </div>
+
+        <input type="text" id="busca-nick" class="search-input" placeholder="Buscar jogador...">
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div id="grid-cartinhas" class="cards-grid"></div>
+  </main>
+
+  <section class="tier-legend">
+    <div class="tier-legend-box">
+      <div class="legend-item"><strong style="color:#94a3b8;">0J</strong><span>Sumido</span></div>
+      <div class="legend-item"><strong style="color:#64748b;">0–59</strong><span>Bagre</span></div>
+      <div class="legend-item"><strong style="color:#3b82f6;">60–69</strong><span>Mediano</span></div>
+      <div class="legend-item"><strong style="color:#10b981;">70–79</strong><span>Bom</span></div>
+      <div class="legend-item"><strong style="color:#a855f7;">80–89</strong><span>Craque</span></div>
+      <div class="legend-item"><strong style="color:#f59e0b;">90+</strong><span>GOD</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>AMANTES DA NISSINHA © 2026 · TODOS OS DIREITOS RESERVADOS</p>
+  </footer>
+
+  <script src="dados-partidas.js"></script>
+  <script src="dados-aram.js"></script>
+  <script>
+    const NICKS = [
+      "Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China", "Kall",
+      "Ryan", "Pancada", "Deimos", "Nando", "Val", "Yuna", "Carolzinha", "Matheus", "Jão"
+    ];
+
+    const ROTAS_5X5 = ["TOP", "JUNGLE", "MID", "ADC", "SUP"];
+    const ROTA_LABEL = { TOP: "TOP", JUNGLE: "JG", MID: "MID", ADC: "ADC", SUP: "SUP", SOLO: "X1", ARAM: "ARAM" };
+
+    let modoAtual = "5X5";
+    let tierAtual = "TODOS";
+    let rotaAtual = "TODAS";
+    let buscaAtual = "";
+
+    function duracaoParaMinutos(duracaoStr) {
+      if (!duracaoStr || !duracaoStr.includes(":")) return 0;
+      const [m, s] = duracaoStr.split(":").map(Number);
+      return Number.isNaN(m) || Number.isNaN(s) ? 0 : m + s / 60;
+    }
+
+    function ehX1(partida) {
+      const f = (partida.formato || "").toUpperCase();
+      const t = (partida.titulo || "").toUpperCase();
+      const temSolo =
+        partida.timeAzul?.jogadores?.some(j => (j.rota || "").toUpperCase() === "SOLO") ||
+        partida.timeVermelho?.jogadores?.some(j => (j.rota || "").toUpperCase() === "SOLO");
+      return temSolo || t.startsWith("X1") || f.includes("X1") || f.includes("MD1") || f.includes("MD3") || f.includes("MD5");
+    }
+
+    function classificarTier(ovr, isSumido) {
+      if (isSumido) return { key: "SUMIDO", cls: "tier-sumido", label: "SUMIDO" };
+      if (ovr >= 90) return { key: "GOD", cls: "tier-god", label: "GOD" };
+      if (ovr >= 80) return { key: "CRAQUE", cls: "tier-craque", label: "CRAQUE" };
+      if (ovr >= 70) return { key: "BOM", cls: "tier-bom", label: "BOM" };
+      if (ovr >= 60) return { key: "MEDIANO", cls: "tier-mediano", label: "MEDIANO" };
+      return { key: "BAGRE", cls: "tier-bagre", label: "BAGRE" };
+    }
+
+    function aplicarTetoVolume(nota, jogos) {
+      if (jogos <= 1) return Math.min(nota, 82);
+      if (jogos === 2) return Math.min(nota, 88);
+      return Math.min(nota, 99);
+    }
+
+    function criarBlocoStats() {
+      return { jogos: 0, vitorias: 0, k: 0, d: 0, a: 0, dano: 0, min: 0, kpSoma: 0, rotas: {} };
+    }
+
+    function calcularOvrBloco(st, modo, rota) {
+      if (!st || st.jogos === 0) {
+        return {
+          ovr: -1,
+          ovrDisplay: "SUMIDO",
+          isSumido: true,
+          jogos: 0,
+          kdaTxt: "-",
+          wrTxt: "-",
+          extraLabel: modo === "X1" ? "V-D" : (modo === "ARAM" ? "KP%" : "DPM"),
+          extraVal: "-",
+          trend: "FLAT"
+        };
+      }
+
+      const wr = (st.vitorias / st.jogos) * 100;
+      const wrNum = Math.round(wr);
+      const trend = wrNum >= 50 ? "UP" : "DOWN";
+
+      const baseNeutra = 66;
+      const confianca = st.jogos / (st.jogos + 1.6);
+
+      if (modo === "X1") {
+        const kd = st.d > 0 ? st.k / st.d : st.k;
+        const bruto = wr * 0.56 + Math.min(kd / 1.5, 1) * 44;
+        const final = baseNeutra * (1 - confianca) + bruto * confianca;
+        const ovr = aplicarTetoVolume(Math.max(1, Math.round(final)), st.jogos);
+        return {
+          ovr,
+          ovrDisplay: String(ovr),
+          isSumido: false,
+          jogos: st.jogos,
+          kdaTxt: kd.toFixed(2),
+          wrTxt: `${wrNum}%`,
+          extraLabel: "V-D",
+          extraVal: `${st.vitorias}-${st.jogos - st.vitorias}`,
+          trend
+        };
+      }
+
+      if (modo === "ARAM") {
+        const kda = st.d > 0 ? (st.k + st.a) / st.d : (st.k + st.a);
+        const kp = Math.round((st.kpSoma / st.jogos) * 100);
+        const bruto = wr * 0.28 + Math.min(kda / 3.3, 1) * 38 + Math.min(kp / 78, 1) * 34;
+        const final = baseNeutra * (1 - confianca) + bruto * confianca;
+        const ovr = aplicarTetoVolume(Math.max(1, Math.round(final)), st.jogos);
+        return {
+          ovr,
+          ovrDisplay: String(ovr),
+          isSumido: false,
+          jogos: st.jogos,
+          kdaTxt: kda.toFixed(2),
+          wrTxt: `${wrNum}%`,
+          extraLabel: "KP%",
+          extraVal: `${kp}%`,
+          trend
+        };
+      }
+
+      const kda = st.d > 0 ? (st.k + st.a) / st.d : (st.k + st.a);
+      const dpm = st.min > 0 ? Math.round(st.dano / st.min) : 0;
+      const refDpm = rota === "SUP" ? 240 : (rota === "JUNGLE" ? 460 : 580);
+      const refKda = rota === "SUP" ? 3.5 : 3.1;
+      const bruto = wr * 0.38 + Math.min(kda / refKda, 1) * 40 + Math.min(dpm / refDpm, 1) * 22;
+      const final = baseNeutra * (1 - confianca) + bruto * confianca;
+      const ovr = aplicarTetoVolume(Math.max(1, Math.round(final)), st.jogos);
+      return {
+        ovr,
+        ovrDisplay: String(ovr),
+        isSumido: false,
+        jogos: st.jogos,
+        kdaTxt: kda.toFixed(2),
+        wrTxt: `${wrNum}%`,
+        extraLabel: "DPM",
+        extraVal: dpm > 0 ? `${dpm}` : "-",
+        trend
+      };
+    }
+
+    function calcularCartinhas() {
+      const geral5x5 = {};
+      const porRota5x5 = {};
+      const porX1 = {};
+      const porAram = {};
+
+      NICKS.forEach(nick => {
+        geral5x5[nick] = criarBlocoStats();
+        ROTAS_5X5.forEach(r => { porRota5x5[`${nick}__${r}`] = criarBlocoStats(); });
+        porX1[nick] = criarBlocoStats();
+        porAram[nick] = criarBlocoStats();
+      });
+
+      if (Array.isArray(partidas)) {
+        partidas.forEach(p => {
+          const isX1 = ehX1(p);
+          const min = duracaoParaMinutos(p.duracao);
+          [
+            { time: p.timeAzul, venceu: Boolean(p.timeAzul?.venceu) },
+            { time: p.timeVermelho, venceu: Boolean(p.timeVermelho?.venceu) }
+          ].forEach(({ time, venceu }) => {
+            (time?.jogadores || []).forEach(reg => {
+              const nick = reg.nick;
+              if (!NICKS.includes(nick)) return;
+              const k = Number(reg.k) || 0;
+              const d = Number(reg.d) || 0;
+              const a = Number(reg.a) || 0;
+              const dano = Number(reg.dano) || 0;
+
+              if (isX1) {
+                const st = porX1[nick];
+                st.jogos += 1;
+                if (venceu) st.vitorias += 1;
+                st.k += k;
+                st.d += d;
+              } else {
+                const rota = ROTAS_5X5.includes((reg.rota || "").toUpperCase())
+                  ? reg.rota.toUpperCase()
+                  : "TOP";
+                const stGeral = geral5x5[nick];
+                stGeral.jogos += 1;
+                if (venceu) stGeral.vitorias += 1;
+                stGeral.k += k;
+                stGeral.d += d;
+                stGeral.a += a;
+                stGeral.rotas[rota] = (stGeral.rotas[rota] || 0) + 1;
+                if (dano > 0 && min > 0) {
+                  stGeral.dano += dano;
+                  stGeral.min += min;
+                }
+
+                const stRota = porRota5x5[`${nick}__${rota}`];
+                stRota.jogos += 1;
+                if (venceu) stRota.vitorias += 1;
+                stRota.k += k;
+                stRota.d += d;
+                stRota.a += a;
+                if (dano > 0 && min > 0) {
+                  stRota.dano += dano;
+                  stRota.min += min;
+                }
+              }
+            });
+          });
+        });
+      }
+
+      if (Array.isArray(partidasAram)) {
+        partidasAram.forEach(p => {
+          const min = Math.max(duracaoParaMinutos(p.duracao), 1);
+          [
+            { time: p.timeAzul, venceu: Boolean(p.timeAzul?.venceu) },
+            { time: p.timeVermelho, venceu: Boolean(p.timeVermelho?.venceu) }
+          ].forEach(({ time, venceu }) => {
+            const jogadores = time?.jogadores || [];
+            const killsTime = jogadores.reduce((acc, j) => acc + (Number(j.k) || 0), 0);
+            jogadores.forEach(reg => {
+              const nick = reg.nick;
+              if (!NICKS.includes(nick)) return;
+              const st = porAram[nick];
+              const k = Number(reg.k) || 0;
+              const d = Number(reg.d) || 0;
+              const a = Number(reg.a) || 0;
+              st.jogos += 1;
+              if (venceu) st.vitorias += 1;
+              st.k += k;
+              st.d += d;
+              st.a += a;
+              st.kpSoma += killsTime > 0 ? Math.min((k + a) / killsTime, 1) : 0;
+            });
+          });
+        });
+      }
+
+      if (modoAtual === "X1") {
+        return NICKS.map(nick => {
+          const calc = calcularOvrBloco(porX1[nick], "X1", "SOLO");
+          return { nick, rota: "SOLO", rotaDisplay: "X1", ...calc, tier: classificarTier(calc.ovr, calc.isSumido) };
+        });
+      }
+
+      if (modoAtual === "ARAM") {
+        return NICKS.map(nick => {
+          const calc = calcularOvrBloco(porAram[nick], "ARAM", "ARAM");
+          return { nick, rota: "ARAM", rotaDisplay: "ARAM", ...calc, tier: classificarTier(calc.ovr, calc.isSumido) };
+        });
+      }
+
+      if (ROTAS_5X5.includes(rotaAtual)) {
+        return NICKS.map(nick => {
+          const st = porRota5x5[`${nick}__${rotaAtual}`];
+          const calc = calcularOvrBloco(st, "5X5", rotaAtual);
+          return {
+            nick,
+            rota: rotaAtual,
+            rotaDisplay: ROTA_LABEL[rotaAtual] || rotaAtual,
+            ...calc,
+            tier: classificarTier(calc.ovr, calc.isSumido)
+          };
+        });
+      }
+
+      return NICKS.map(nick => {
+        const st = geral5x5[nick];
+        const rotasOrdenadas = Object.entries(st.rotas).sort((a, b) => b[1] - a[1]);
+        const rotaPrincipal = rotasOrdenadas.length ? rotasOrdenadas[0][0] : "TOP";
+        const calc = calcularOvrBloco(st, "5X5", rotaPrincipal);
+        return {
+          nick,
+          rota: "TODAS",
+          rotaDisplay: st.jogos > 0 ? (ROTA_LABEL[rotaPrincipal] || rotaPrincipal) : "SEM JOGOS",
+          ...calc,
+          tier: classificarTier(calc.ovr, calc.isSumido)
+        };
+      });
+    }
+
+    function renderizarCartinhas() {
+      const grid = document.getElementById("grid-cartinhas");
+      const sub = document.getElementById("subtitulo-cartinhas");
+
+      if (modoAtual === "5X5" && ROTAS_5X5.includes(rotaAtual)) {
+        sub.textContent = `Ranking na rota ${ROTA_LABEL[rotaAtual]} · 1J até 82 · 2J até 88 · 3+J liberado para GOD`;
+      } else if (modoAtual === "5X5") {
+        sub.textContent = "Ranking geral por jogador · 1J até 82 · 2J até 88 · 3+J liberado para GOD";
+      } else {
+        sub.textContent = `Ranking ${modoAtual} por jogador · 1J até 82 · 2J até 88 · 3+J liberado para GOD`;
+      }
+
+      const lista = calcularCartinhas()
+        .filter(j => {
+          const bateBusca = j.nick.toLowerCase().includes(buscaAtual.toLowerCase());
+          const bateTier = tierAtual === "TODOS" || j.tier.key === tierAtual;
+          return bateBusca && bateTier;
+        })
+        .sort((a, b) => b.ovr - a.ovr || b.jogos - a.jogos || a.nick.localeCompare(b.nick));
+
+      if (!lista.length) {
+        grid.innerHTML = `<p style="color:var(--text-muted);grid-column:1/-1;text-align:center;">Nenhuma cartinha encontrada com esses filtros.</p>`;
+        return;
+      }
+
+      grid.innerHTML = lista.map(j => {
+        const foto = `${j.nick.toLowerCase()}.png`;
+        const initials = j.nick.slice(0, 2).toUpperCase();
+        const trendClass = j.trend === "UP" ? "trend-up" : (j.trend === "DOWN" ? "trend-down" : "");
+        const trendIcon = j.trend === "UP" ? "▲" : (j.trend === "DOWN" ? "▼" : "•");
+        const ovrClass = j.isSumido ? "card-ovr is-sumido" : "card-ovr";
+
+        return `
+          <a href="detalhes-jogador.html?nick=${encodeURIComponent(j.nick)}" class="tcg-card ${j.tier.cls}" data-tilt>
+            <div class="card-crown">${j.tier.label}</div>
+            <div class="tcg-inner">
+              <div class="card-header-name">
+                <div class="card-nick">${j.nick}</div>
+              </div>
+
+              <div class="card-body-stage">
+                <div class="card-ovr-col">
+                  <div class="${ovrClass}">${j.ovrDisplay}</div>
+                  <div class="card-tier-pill">${j.tier.label}</div>
+                </div>
+
+                <div class="card-side-badges">
+                  <div class="side-badge" title="Jogos">${j.jogos}J</div>
+                  <div class="side-badge ${trendClass}" title="Tendência por Winrate">${trendIcon}</div>
+                </div>
+
+                <div class="card-portrait">
+                  <img src="${foto}" alt="${j.nick}" onerror="this.parentElement.textContent='${initials}'">
+                </div>
+              </div>
+
+              <div>
+                <div class="card-footer-stats">
+                  <div class="c-stat"><span class="c-stat-l">KDA</span><span class="c-stat-v">${j.kdaTxt}</span></div>
+                  <div class="c-stat"><span class="c-stat-l">WR</span><span class="c-stat-v">${j.wrTxt}</span></div>
+                  <div class="c-stat"><span class="c-stat-l">${j.extraLabel}</span><span class="c-stat-v">${j.extraVal}</span></div>
+                </div>
+                <div style="display:flex;justify-content:center;">
+                  <div class="card-lane-emblem">${j.rotaDisplay}</div>
+                </div>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join("");
+
+      ativarTilt3D();
+    }
+
+    function ativarTilt3D() {
+      document.querySelectorAll("[data-tilt]").forEach(card => {
+        card.addEventListener("mousemove", e => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 14).toFixed(1)}deg) rotateY(${(x * 14).toFixed(1)}deg) translateY(-6px)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
+        });
+      });
+    }
+
+    document.querySelectorAll("#modo-switch .mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#modo-switch .mode-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        modoAtual = btn.dataset.mode;
+        if (modoAtual === "X1") rotaAtual = "SOLO";
+        else if (modoAtual === "ARAM") rotaAtual = "ARAM";
+        else if (rotaAtual === "SOLO" || rotaAtual === "ARAM") rotaAtual = "TODAS";
+        document.querySelectorAll("#filtros-rota .chip-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.rota === rotaAtual);
+        });
+        renderizarCartinhas();
+      });
+    });
+
+    document.querySelectorAll("#filtros-tier .chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filtros-tier .chip-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        tierAtual = btn.dataset.tier;
+        renderizarCartinhas();
+      });
+    });
+
+    document.querySelectorAll("#filtros-rota .chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filtros-rota .chip-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        rotaAtual = btn.dataset.rota;
+        if (rotaAtual === "SOLO") modoAtual = "X1";
+        else if (rotaAtual === "ARAM") modoAtual = "ARAM";
+        else modoAtual = "5X5";
+        document.querySelectorAll("#modo-switch .mode-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.mode === modoAtual);
+        });
+        renderizarCartinhas();
+      });
+    });
+
+    document.getElementById("busca-nick").addEventListener("input", e => {
+      buscaAtual = e.target.value;
+      renderizarCartinhas();
+    });
+
+    document.addEventListener("DOMContentLoaded", renderizarCartinhas);
+  </script>
+</body>
+</html>

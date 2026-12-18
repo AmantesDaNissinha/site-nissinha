@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roleta · AMANTES DA NISSINHA</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-body: #0b0c0e;
+      --bg-surface: #14161a;
+      --bg-card: #1c1f26;
+      --primary: #e62429;
+      --primary-hover: #ff3338;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --blue: #3b82f6;
+      --purple: #a855f7;
+      --cyan: #06b6d4;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2a2e37;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* NAVBAR */
+    header {
+      background-color: rgba(11, 12, 14, 0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--primary);
+    }
+
+    nav a.hall-link {
+      color: var(--gold);
+    }
+
+    nav a.hall-link:hover {
+      opacity: 0.85;
+    }
+
+    /* PAGE BANNER */
+    .page-banner {
+      background: linear-gradient(180deg, rgba(230, 36, 41, 0.14) 0%, rgba(11, 12, 14, 1) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 20px;
+    }
+
+    .page-banner-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .page-banner h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.3rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .page-banner p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    /* TABS DE PRESET */
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--primary);
+      color: var(--text-main);
+    }
+
+    .preset-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(230, 36, 41, 0.3);
+    }
+
+    /* LAYOUT PRINCIPAL */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* PAINEL DA ROLETA */
+    .wheel-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      position: relative;
+    }
+
+    .wheel-top-info {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: rgba(230, 36, 41, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(230, 36, 41, 0.35);
+    }
+
+    .sound-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .sound-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+    }
+
+    #roleta-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.65));
+    }
+
+    /* PONTEIRO NO TOPO */
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 30px solid var(--gold);
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7));
+      z-index: 10;
+    }
+
+    /* BOTÃO CENTRAL GIRAR */
+    .center-spin-btn {
+      position: absolute;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff3b40, #b31217);
+      border: 4px solid #fff;
+      color: #fff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75);
+      transition: transform 0.15s, filter 0.2s;
+      z-index: 5;
+    }
+
+    .center-spin-btn:hover:not(:disabled) {
+      transform: scale(1.06);
+      filter: brightness(1.08);
+    }
+
+    .center-spin-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .center-spin-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .wheel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border: none;
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 8px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* BANNER RESULTADO ATUAL */
+    .result-banner {
+      width: 100%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      text-align: center;
+      min-height: 68px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .result-banner.winner-highlight {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(28, 31, 38, 0.95));
+    }
+
+    .result-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .result-value {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.8px;
+    }
+
+    /* PAINEL LATERAL DE OPÇÕES */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .control-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .panel-header h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .count-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      background-color: rgba(245, 158, 11, 0.12);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* TOGGLE MODO ELIMINAÇÃO */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+
+    .toggle-row span small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* FORM ADICIONAR ITEM */
+    .add-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .text-input {
+      flex: 1;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+    }
+
+    .bulk-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bulk-box.open {
+      display: flex;
+    }
+
+    .bulk-textarea {
+      width: 100%;
+      min-height: 96px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      resize: vertical;
+      outline: none;
+    }
+
+    .bulk-textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .quick-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--gold);
+      color: var(--text-main);
+    }
+
+    /* LISTA DE OPÇÕES */
+    .items-list {
+      max-height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+
+    .item-row.inactive {
+      opacity: 0.45;
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-left input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .item-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: color 0.2s, background-color 0.2s;
+    }
+
+    .remove-btn:hover {
+      color: var(--primary);
+      background-color: rgba(230, 36, 41, 0.14);
+    }
+
+    /* HISTÓRICO */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+    }
+
+    .history-mode {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* MODAL DE VENCEDOR */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.78);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 200;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .winner-modal {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 32px 26px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      animation: popIn 0.22s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .winner-modal-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-muted);
+    }
+
+    .winner-modal-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
+      word-break: break-word;
+    }
+
+    .winner-modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 920px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        height: auto;
+        padding: 14px 20px;
+        gap: 12px;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGAÇÃO -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Logo Amantes da Nissinha" class="brand-logo">
+        <span>AMANTES DA NISSINHA</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="jogadores.html">Jogadores</a></li>
+          <li><a href="partidas.html">Partidas</a></li>
+          <li><a href="draft.html">Draft</a></li>
+          <li><a href="estatisticas.html">Estatísticas</a></li>
+          <li><a href="roleta.html" class="active">Roleta</a></li>
+          <li><a href="clipes.html">Clipes</a></li>
+          <li><a href="youtube.html">YouTube</a></li>
+          <li><a href="hall-of-nissinha.html" class="hall-link">Hall of Nissinha</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BANNER -->
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <div>
+        <h1>Roleta da Nissinha</h1>
+        <p>Sorteie lados, jogadores do lobby, lanes ou qualquer decisão na hora</p>
+      </div>
+
+      <div class="preset-bar" role="tablist" aria-label="Modos da Roleta">
+        <button class="preset-btn active" data-preset="lados">🔵🔴 Sortear Lado</button>
+        <button class="preset-btn" data-preset="jogadores">👥 Sortear Jogador</button>
+        <button class="preset-btn" data-preset="lanes">🧭 Sortear Lane</button>
+        <button class="preset-btn" data-preset="custom">🎲 Personalizada</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main>
+    <!-- COLUNA DA ROLETA -->
+    <section class="wheel-panel">
+      <div class="wheel-top-info">
+        <span class="mode-badge" id="badge-modo">Modo: Sortear Lado</span>
+        <button type="button" class="sound-btn" id="btn-som">🔊 Som: Ligado</button>
+      </div>
+
+      <div class="wheel-stage">
+        <div class="wheel-pointer" aria-hidden="true"></div>
+        <canvas id="roleta-canvas" width="520" height="520"></canvas>
+        <button type="button" class="center-spin-btn" id="btn-girar-centro">Girar</button>
+      </div>
+
+      <div class="wheel-actions">
+        <button type="button" class="btn-primary" id="btn-girar">Girar Roleta (Espaço)</button>
+        <button type="button" class="btn-secondary" id="btn-embaralhar">🔀 Embaralhar</button>
+        <button type="button" class="btn-secondary" id="btn-resetar">↺ Resetar Lista</button>
+      </div>
+
+      <div class="result-banner" id="banner-resultado">
+        <span class="result-label">Último Sorteio</span>
+        <span class="result-value" id="texto-resultado">Clique em GIRAR</span>
+      </div>
+    </section>
+
+    <!-- COLUNA DE CONFIGURAÇÃO E LISTA -->
+    <div class="side-stack">
+      <section class="control-panel">
+        <div class="panel-header">
+          <h2 id="titulo-lista">Opções da Roleta</h2>
+          <span class="count-pill" id="contador-ativos">0 ativos</span>
+        </div>
+
+        <label class="toggle-row" for="chk-eliminar">
+          <span>
+            <strong>Modo Eliminação</strong>
+            <small>Desmarca automaticamente quem já foi sorteado</small>
+          </span>
+          <input type="checkbox" id="chk-eliminar">
+        </label>
+
+        <div class="add-row">
+          <input type="text" id="input-novo-item" class="text-input" placeholder="Adicionar opção..." maxlength="36">
+          <button type="button" class="btn-primary" style="padding: 10px 16px; font-size: 0.9rem;" id="btn-adicionar">+ Add</button>
+        </div>
+
+        <div class="quick-toolbar">
+          <button type="button" class="mini-btn" id="btn-marcar-todos">✓ Marcar todos</button>
+          <button type="button" class="mini-btn" id="btn-desmarcar-todos">✕ Desmarcar todos</button>
+          <button type="button" class="mini-btn" id="btn-toggle-bulk">📋 Colar lista</button>
+        </div>
+
+        <div class="bulk-box" id="box-bulk">
+          <textarea id="textarea-bulk" class="bulk-textarea" placeholder="Cole uma opção por linha..."></textarea>
+          <button type="button" class="btn-secondary" id="btn-aplicar-bulk">Substituir lista pelo texto acima</button>
+        </div>
+
+        <div class="items-list" id="lista-itens"></div>
+      </section>
+
+      <section class="control-panel">
+        <div class="panel-header">
+          <h2>Histórico da Sessão</h2>
+          <button type="button" class="mini-btn" id="btn-limpar-historico">Limpar</button>
+        </div>
+        <div class="history-list" id="lista-historico">
+          <span style="font-size: 0.82rem; color: var(--text-muted);">Nenhum giro realizado ainda.</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MODAL DE VENCEDOR -->
+  <div class="modal-backdrop" id="modal-vencedor" role="dialog" aria-modal="true" aria-labelledby="modal-titulo-vencedor">
+    <div class="winner-modal">
+      <span class="winner-modal-tag" id="modal-subtitulo">Resultado Sorteado</span>
+      <div class="winner-modal-name" id="modal-titulo-vencedor">-</div>
+      <div class="winner-modal-actions">
+        <button type="button" class="btn-secondary" id="btn-modal-remover">Remover da roleta</button>
+        <button type="button" class="btn-primary" id="btn-modal-fechar">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>AMANTES DA NISSINHA © 2026 · TODOS OS DIREITOS RESERVADOS</p>
+  </footer>
+
+  <script>
+    const ELENCO_NISSINHA = [
+      "Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado",
+      "China", "Kall", "Ryan", "Pancada", "Deimos", "Nando",
+      "Val", "Yuna", "Carolzinha", "Matheus", "Jão"
+    ];
+
+    const PALETA_CORES = [
+      "#e62429", "#2563eb", "#10b981", "#d97706",
+      "#7c3aed", "#0891b2", "#db2777", "#4f46e5",
+      "#059669", "#ea580c", "#9333ea", "#0284c7"
+    ];
+
+    const PRESETS = {
+      lados: {
+        nome: "Sortear Lado",
+        eliminarPadrao: false,
+        itens: [
+          { nome: "Time Azul", ativo: true, cor: "#2563eb" },
+          { nome: "Time Vermelho", ativo: true, cor: "#e62429" }
+        ]
+      },
+      jogadores: {
+        nome: "Sortear Jogador",
+        eliminarPadrao: true,
+        itens: ELENCO_NISSINHA.map((nick, i) => ({
+          nome: nick,
+          ativo: true,
+          cor: PALETA_CORES[i % PALETA_CORES.length]
+        }))
+      },
+      lanes: {
+        nome: "Sortear Lane",
+        eliminarPadrao: true,
+        itens: [
+          { nome: "TOP", ativo: true, cor: "#e62429" },
+          { nome: "JUNGLE", ativo: true, cor: "#10b981" },
+          { nome: "MID", ativo: true, cor: "#3b82f6" },
+          { nome: "ADC", ativo: true, cor: "#f59e0b" },
+          { nome: "SUP", ativo: true, cor: "#a855f7" }
+        ]
+      },
+      custom: {
+        nome: "Personalizada",
+        eliminarPadrao: false,
+        itens: [
+          { nome: "ARAM Personalizado", ativo: true, cor: "#06b6d4" },
+          { nome: "5x5 Fearless", ativo: true, cor: "#e62429" },
+          { nome: "Torneio de X1", ativo: true, cor: "#f59e0b" },
+          { nome: "Modo Aleatório", ativo: true, cor: "#10b981" }
+        ]
+      }
+    };
+
+    const STORAGE_CUSTOM_KEY = "nissinha_roleta_custom_v1";
+
+    let presetAtual = "lados";
+    let itensAtuais = [];
+    let anguloAtual = 0; // radianos
+    let girando = false;
+    let somAtivo = true;
+    let audioCtx = null;
+    let ultimoIndiceTick = -1;
+    let historico = [];
+    let ultimoVencedorObj = null;
+
+    const canvas = document.getElementById("roleta-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function clonarItens(lista) {
+      return lista.map((item, idx) => ({
+        nome: item.nome,
+        ativo: Boolean(item.ativo),
+        cor: item.cor || PALETA_CORES[idx % PALETA_CORES.length]
+      }));
+    }
+
+    function carregarPreset(chave) {
+      if (girando) return;
+      presetAtual = chave;
+
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.preset === chave);
+      });
+
+      const cfg = PRESETS[chave];
+      document.getElementById("badge-modo").textContent = `Modo: ${cfg.nome}`;
+      document.getElementById("chk-eliminar").checked = cfg.eliminarPadrao;
+
+      if (chave === "custom") {
+        try {
+          const salvo = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_KEY) || "null");
+          itensAtuais = Array.isArray(salvo) && salvo.length ? clonarItens(salvo) : clonarItens(cfg.itens);
+        } catch {
+          itensAtuais = clonarItens(cfg.itens);
+        }
+      } else {
+        itensAtuais = clonarItens(cfg.itens);
+      }
+
+      anguloAtual = 0;
+      ultimoIndiceTick = -1;
+      renderizarLista();
+      desenharRoleta();
+    }
+
+    function salvarCustomSeNecessario() {
+      if (presetAtual === "custom") {
+        try {
+          localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(itensAtuais));
+        } catch {}
+      }
+    }
+
+    function obterAtivos() {
+      return itensAtuais.filter(i => i.ativo);
+    }
+
+    function tocarTick() {
+      if (!somAtivo) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(680, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.035);
+
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.04);
+      } catch {}
+    }
+
+    function tocarSomVitoria() {
+      if (!somAtivo) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const notas = [523.25, 659.25, 783.99];
+        notas.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const inicio = audioCtx.currentTime + idx * 0.08;
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, inicio);
+          gain.gain.setValueAtTime(0.09, inicio);
+          gain.gain.exponentialRampToValueAtTime(0.001, inicio + 0.25);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(inicio);
+          osc.stop(inicio + 0.26);
+        });
+      } catch {}
+    }
+
+    function desenharRoleta() {
+      const ativos = obterAtivos();
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const raio = w / 2 - 14;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Aro externo
+      ctx.beginPath();
+      ctx.arc(cx, cy, raio + 8, 0, Math.PI * 2);
+      ctx.fillStyle = "#1c1f26";
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#f59e0b";
+      ctx.stroke();
+
+      if (ativos.length === 0) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, raio, 0, Math.PI * 2);
+        ctx.fillStyle = "#14161a";
+        ctx.fill();
+
+        ctx.fillStyle = "#9ca3af";
+        ctx.font = "700 20px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("Marque pelo menos 1 opção", cx, cy - 55);
+        return;
+      }
+
+      const fatia = (Math.PI * 2) / ativos.length;
+
+      ativos.forEach((item, i) => {
+        const inicio = anguloAtual + i * fatia;
+        const fim = inicio + fatia;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, raio, inicio, fim);
+        ctx.closePath();
+        ctx.fillStyle = item.cor;
+        ctx.fill();
+
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(11, 12, 14, 0.7)";
+        ctx.stroke();
+
+        // Texto da fatia
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(inicio + fatia / 2);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.shadowColor = "rgba(0, 0, 0, 0.75)";
+        ctx.shadowBlur = 4;
+
+        const fontSize = ativos.length > 14 ? 14 : (ativos.length > 8 ? 17 : 21);
+        ctx.font = `700 ${fontSize}px Oswald, sans-serif`;
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+
+        const label = item.nome.length > 18 ? item.nome.slice(0, 17) + "…" : item.nome;
+        ctx.fillText(label.toUpperCase(), raio - 22, 0);
+        ctx.restore();
+      });
+    }
+
+    function indiceSobPonteiro(ativos) {
+      if (!ativos.length) return -1;
+      const fatia = (Math.PI * 2) / ativos.length;
+      // Ponteiro está no topo (-PI/2)
+      const ponteiroAng = -Math.PI / 2;
+      let rel = (ponteiroAng - anguloAtual) % (Math.PI * 2);
+      if (rel < 0) rel += Math.PI * 2;
+      return Math.floor(rel / fatia) % ativos.length;
+    }
+
+    function girarRoleta() {
+      const ativos = obterAtivos();
+      if (girando || ativos.length === 0) return;
+
+      girando = true;
+      atualizarEstadoBotoes();
+
+      const banner = document.getElementById("banner-resultado");
+      banner.classList.remove("winner-highlight");
+      document.getElementById("texto-resultado").textContent = "Girando...";
+
+      const voltasExtras = 6 + Math.random() * 4; // 6 a 10 voltas
+      const deslocamento = voltasExtras * Math.PI * 2 + Math.random() * Math.PI * 2;
+      const anguloInicial = anguloAtual;
+      const anguloFinal = anguloInicial + deslocamento;
+      const duracao = 4200 + Math.random() * 800;
+      const inicioTempo = performance.now();
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function animar(agora) {
+        const progresso = Math.min((agora - inicioTempo) / duracao, 1);
+        const eased = easeOutCubic(progresso);
+        anguloAtual = anguloInicial + (anguloFinal - anguloInicial) * eased;
+
+        const idxAtual = indiceSobPonteiro(ativos);
+        if (idxAtual !== ultimoIndiceTick) {
+          ultimoIndiceTick = idxAtual;
+          tocarTick();
+        }
+
+        desenharRoleta();
+
+        if (progresso < 1) {
+          requestAnimationFrame(animar);
+        } else {
+          girando = false;
+          finalizarGiro(ativos);
+        }
+      }
+
+      requestAnimationFrame(animar);
+    }
+
+    function finalizarGiro(ativos) {
+      const idx = indiceSobPonteiro(ativos);
+      const vencedor = ativos[idx];
+      ultimoVencedorObj = vencedor;
+
+      tocarSomVitoria();
+
+      const banner = document.getElementById("banner-resultado");
+      banner.classList.add("winner-highlight");
+      document.getElementById("texto-resultado").textContent = vencedor.nome;
+
+      historico.unshift({
+        modo: PRESETS[presetAtual].nome,
+        valor: vencedor.nome,
+        hora: new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+      });
+      renderizarHistorico();
+
+      if (document.getElementById("chk-eliminar").checked) {
+        const alvo = itensAtuais.find(i => i === vencedor);
+        if (alvo) alvo.ativo = false;
+        salvarCustomSeNecessario();
+        renderizarLista();
+        desenharRoleta();
+      }
+
+      atualizarEstadoBotoes();
+      abrirModalVencedor(vencedor);
+    }
+
+    function abrirModalVencedor(vencedor) {
+      document.getElementById("modal-subtitulo").textContent = PRESETS[presetAtual].nome;
+      document.getElementById("modal-titulo-vencedor").textContent = vencedor.nome;
+      const btnRemover = document.getElementById("btn-modal-remover");
+      btnRemover.style.display = document.getElementById("chk-eliminar").checked ? "none" : "inline-block";
+      document.getElementById("modal-vencedor").classList.add("open");
+    }
+
+    function fecharModalVencedor() {
+      document.getElementById("modal-vencedor").classList.remove("open");
+    }
+
+    function atualizarEstadoBotoes() {
+      const temAtivos = obterAtivos().length > 0;
+      document.getElementById("btn-girar").disabled = girando || !temAtivos;
+      document.getElementById("btn-girar-centro").disabled = girando || !temAtivos;
+    }
+
+    function renderizarLista() {
+      const container = document.getElementById("lista-itens");
+      const ativosCount = obterAtivos().length;
+      document.getElementById("contador-ativos").textContent = `${ativosCount}/${itensAtuais.length} ativos`;
+
+      container.innerHTML = itensAtuais.map((item, idx) => `
+        <div class="item-row ${item.ativo ? "" : "inactive"}">
+          <div class="item-left">
+            <input type="checkbox" ${item.ativo ? "checked" : ""} onchange="alternarItem(${idx})" aria-label="Ativar ${item.nome}">
+            <span class="color-dot" style="background-color: ${item.cor};"></span>
+            <span class="item-name" title="${item.nome}">${item.nome}</span>
+          </div>
+          <button type="button" class="remove-btn" onclick="removerItem(${idx})" title="Remover">✕</button>
+        </div>
+      `).join("");
+
+      atualizarEstadoBotoes();
+    }
+
+    function renderizarHistorico() {
+      const container = document.getElementById("lista-historico");
+      if (!historico.length) {
+        container.innerHTML = `<span style="font-size: 0.82rem; color: var(--text-muted);">Nenhum giro realizado ainda.</span>`;
+        return;
+      }
+
+      container.innerHTML = historico.map(h => `
+        <div class="history-item">
+          <div>
+            <strong>${h.valor}</strong>
+            <span class="history-mode"> · ${h.modo}</span>
+          </div>
+          <span style="color: var(--text-muted); font-size: 0.74rem;">${h.hora}</span>
+        </div>
+      `).join("");
+    }
+
+    function alternarItem(idx) {
+      if (girando) return;
+      itensAtuais[idx].ativo = !itensAtuais[idx].ativo;
+      salvarCustomSeNecessario();
+      renderizarLista();
+      desenharRoleta();
+    }
+
+    function removerItem(idx) {
+      if (girando) return;
+      itensAtuais.splice(idx, 1);
+      salvarCustomSeNecessario();
+      renderizarLista();
+      desenharRoleta();
+    }
+
+    function adicionarItem() {
+      if (girando) return;
+      const input = document.getElementById("input-novo-item");
+      const nome = input.value.trim();
+      if (!nome) return;
+
+      itensAtuais.push({
+        nome,
+        ativo: true,
+        cor: PALETA_CORES[itensAtuais.length % PALETA_CORES.length]
+      });
+
+      input.value = "";
+      salvarCustomSeNecessario();
+      renderizarLista();
+      desenharRoleta();
+    }
+
+    // Eventos
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => carregarPreset(btn.dataset.preset));
+    });
+
+    document.getElementById("btn-girar").addEventListener("click", girarRoleta);
+    document.getElementById("btn-girar-centro").addEventListener("click", girarRoleta);
+
+    document.getElementById("btn-embaralhar").addEventListener("click", () => {
+      if (girando) return;
+      for (let i = itensAtuais.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [itensAtuais[i], itensAtuais[j]] = [itensAtuais[j], itensAtuais[i]];
+      }
+      salvarCustomSeNecessario();
+      renderizarLista();
+      desenharRoleta();
+    });
+
+    document.getElementById("btn-resetar").addEventListener("click", () => {
+      if (girando) return;
+      if (presetAtual === "custom") {
+        localStorage.removeItem(STORAGE_CUSTOM_KEY);
+      }
+      carregarPreset(presetAtual);
+    });
+
+    document.getElementById("btn-adicionar").addEventListener("click", adicionarItem);
+    document.getElementById("input-novo-item").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") adicionarItem();
+    });
+
+    document.getElementById("btn-marcar-todos").addEventListener("click", () => {
+      if (girando) return;
+      itensAtuais.forEach(i => i.ativo = true);
+      salvarCustomSeNecessario();
+      renderizarLista();
+      desenharRoleta();
+    });
+
+    document.getElementById("btn-desmarcar-todos").addEventListener("click", () => {
+      if (girando) return;
+      itensAtuais.forEach(i => i.ativo = false);
+      salvarCustomSeNecessario();
+      renderizarLista();
+      desenharRoleta();
+    });
+
+    document.getElementById("btn-toggle-bulk").addEventListener("click", () => {
+      const box = document.getElementById("box-bulk");
+      box.classList.toggle("open");
+      if (box.classList.contains("open")) {
+        document.getElementById("textarea-bulk").value = itensAtuais.map(i => i.nome).join("\n");
+      }
+    });
+
+    document.getElementById("btn-aplicar-bulk").addEventListener("click", () => {
+      if (girando) return;
+      const linhas = document.getElementById("textarea-bulk").value
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      if (!linhas.length) return;
+
+      itensAtuais = linhas.map((nome, idx) => ({
+        nome,
+        ativo: true,
+        cor: PALETA_CORES[idx % PALETA_CORES.length]
+      }));
+
+      document.getElementById("box-bulk").classList.remove("open");
+      salvarCustomSeNecessario();
+      renderizarLista();
+      desenharRoleta();
+    });
+
+    document.getElementById("btn-som").addEventListener("click", (e) => {
+      somAtivo = !somAtivo;
+      e.target.textContent = somAtivo ? "🔊 Som: Ligado" : "🔇 Som: Mudo";
+    });
+
+    document.getElementById("btn-limpar-historico").addEventListener("click", () => {
+      historico = [];
+      renderizarHistorico();
+    });
+
+    document.getElementById("btn-modal-fechar").addEventListener("click", fecharModalVencedor);
+    document.getElementById("btn-modal-remover").addEventListener("click", () => {
+      if (ultimoVencedorObj) {
+        ultimoVencedorObj.ativo = false;
+        salvarCustomSeNecessario();
+        renderizarLista();
+        desenharRoleta();
+      }
+      fecharModalVencedor();
+    });
+
+    document.getElementById("modal-vencedor").addEventListener("click", (e) => {
+      if (e.target.id === "modal-vencedor") fecharModalVencedor();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+        e.preventDefault();
+        if (document.getElementById("modal-vencedor").classList.contains("open")) {
+          fecharModalVencedor();
+        } else {
+          girarRoleta();
+        }
+      } else if (e.key === "Escape") {
+        fecharModalVencedor();
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      carregarPreset("lados");
+    });
+  </script>
+</body>
+</html>

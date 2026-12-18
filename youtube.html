@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
-  
+
   <style>
     :root {
       --bg-body: #0b0c0e;
@@ -33,6 +33,7 @@
       color: var(--text-main);
       font-family: 'Inter', sans-serif;
       line-height: 1.5;
+      overflow-x: hidden;
     }
 
     a {
@@ -40,7 +41,7 @@
       text-decoration: none;
     }
 
-    /* NAVBAR */
+    /* NAVBAR PADRONIZADA */
     header {
       background-color: rgba(11, 12, 14, 0.95);
       border-bottom: 1px solid var(--border);
@@ -51,24 +52,27 @@
     }
 
     .nav-container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 0 20px;
-      height: 70px;
+      min-height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      flex-shrink: 0;
       font-family: 'Oswald', sans-serif;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: 1px;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .brand-logo {
@@ -79,20 +83,31 @@
       display: block;
     }
 
+    nav {
+      min-width: 0;
+    }
+
     nav ul {
       display: flex;
       list-style: none;
-      gap: 20px;
+      gap: 16px;
       align-items: center;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav ul::-webkit-scrollbar {
+      display: none;
     }
 
     nav a {
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
       transition: color 0.2s;
     }
 
@@ -116,8 +131,13 @@
     }
 
     .page-banner-inner {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
     }
 
     .page-banner h1 {
@@ -133,9 +153,22 @@
       margin-top: 4px;
     }
 
+    .hud-pill {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
     /* CONTEÚDO PRINCIPAL */
     main {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 40px 20px;
       display: flex;
@@ -156,8 +189,8 @@
     }
 
     .youtube-channel-card img {
-      width: 90px;
-      height: 90px;
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--primary);
@@ -167,12 +200,23 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      align-items: center;
     }
 
     .youtube-channel-info h3 {
       font-family: 'Oswald', sans-serif;
-      font-size: 1.8rem;
+      font-size: 1.85rem;
       letter-spacing: 1px;
+    }
+
+    .channel-handle {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold);
+      background-color: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
     }
 
     .youtube-channel-info p {
@@ -220,9 +264,7 @@
         gap: 12px;
       }
       nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
+        max-width: 100%;
       }
     }
   </style>
@@ -240,6 +282,7 @@
         <ul>
           <li><a href="index.html">Início</a></li>
           <li><a href="jogadores.html">Jogadores</a></li>
+          <li><a href="cartinhas.html">Cartinhas</a></li>
           <li><a href="partidas.html">Partidas</a></li>
           <li><a href="draft.html">Draft</a></li>
           <li><a href="estatisticas.html">Estatísticas</a></li>
@@ -255,8 +298,11 @@
   <!-- BANNER -->
   <section class="page-banner">
     <div class="page-banner-inner">
-      <h1>Canal Oficial no YouTube</h1>
-      <p>Acompanhe transmissões, melhores momentos e conteúdos exclusivos</p>
+      <div>
+        <h1>Canal Oficial no YouTube</h1>
+        <p>Acompanhe transmissões, melhores momentos e conteúdos exclusivos</p>
+      </div>
+      <span class="hud-pill">Canal Oficial</span>
     </div>
   </section>
 
@@ -264,12 +310,13 @@
   <main>
     <section>
       <div class="youtube-channel-card">
-        <img src="theabigobais.png" alt="Amantes da Nissinha">
+        <img src="theabigobais.png" alt="The Abigobais">
         <div class="youtube-channel-info">
           <h3>The Abigobais</h3>
-          <p>O ponto de encontro oficial da nossa comunidade. Inscreve-te no canal para não perderes nenhum jogo, resumos das jornadas e os melhores clipes da galera!</p>
+          <span class="channel-handle">@theabigobais</span>
+          <p>O ponto de encontro oficial da nossa comunidade. Inscreva-se no canal para não perder nenhum jogo, resumos das jornadas e os melhores clipes da galera!</p>
         </div>
-        <a href="https://www.youtube.com/@theabigobais" target="_blank" class="btn-youtube">
+        <a href="https://www.youtube.com/@theabigobais" target="_blank" rel="noopener noreferrer" class="btn-youtube">
           ▶ Inscrever-se no Canal
         </a>
       </div>

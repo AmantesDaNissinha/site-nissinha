@@ -21,12 +21,13 @@
       --blue-side: #3b82f6;
       --red-side: #ef4444;
       --green: #10b981;
+      --cyan: #06b6d4;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
       --border: #2a2e37;
     }
 
-    * {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -166,6 +167,8 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .section-header {
@@ -217,6 +220,14 @@
       border-color: var(--primary);
     }
 
+    .match-home-card.aram-card {
+      border-left: 4px solid var(--cyan);
+    }
+
+    .match-home-card.aram-card:hover {
+      border-color: var(--cyan);
+    }
+
     .match-home-header {
       display: flex;
       justify-content: space-between;
@@ -224,6 +235,7 @@
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
+      gap: 8px;
     }
 
     .match-home-teams {
@@ -251,6 +263,12 @@
       border-radius: 6px;
       color: var(--primary);
       letter-spacing: 1px;
+    }
+
+    .match-home-score.aram {
+      color: var(--cyan);
+      font-size: 1rem;
+      letter-spacing: 0.5px;
     }
 
     /* CARDS DE DESTAQUES & HALL */
@@ -348,6 +366,7 @@
           <li><a href="partidas.html">Partidas</a></li>
           <li><a href="draft.html">Draft</a></li>
           <li><a href="estatisticas.html">Estatísticas</a></li>
+          <li><a href="roleta.html">Roleta</a></li>
           <li><a href="clipes.html">Clipes</a></li>
           <li><a href="youtube.html">YouTube</a></li>
           <li><a href="hall-of-nissinha.html" class="hall-link">Hall of Nissinha</a></li>
@@ -416,23 +435,89 @@
     <p>AMANTES DA NISSINHA © 2026 · TODOS OS DIREITOS RESERVADOS</p>
   </footer>
 
-  <!-- DADOS E SCRIPT PARA CARREGAR OS ÚLTIMOS JOGOS -->
+  <!-- DADOS E SCRIPT PARA CARREGAR OS ÚLTIMOS JOGOS (INCLUINDO ARAM) -->
   <script src="dados-partidas.js"></script>
+  <script src="dados-aram.js"></script>
   <script>
+    function parseDataBr(dataStr) {
+      if (!dataStr || typeof dataStr !== 'string') return 0;
+      const partes = dataStr.trim().split('/');
+      if (partes.length !== 3) return 0;
+      const [dia, mes, ano] = partes.map(Number);
+      return new Date(ano, (mes || 1) - 1, dia || 1).getTime();
+    }
+
     function carregarUltimosResultados() {
       const container = document.getElementById('ultimos-resultados-grid');
-      if (typeof partidas === 'undefined' || partidas.length === 0) return;
+      if (!container) return;
 
-      const ultimas = partidas.slice(-3).reverse();
+      const listaNormais = Array.isArray(partidas)
+        ? partidas.map((p, ordem) => ({
+            tipo: 'normal',
+            ordem,
+            dataTs: parseDataBr(p.data),
+            dados: p
+          }))
+        : [];
 
-      container.innerHTML = ultimas.map((p, idx) => {
+      const listaAram = Array.isArray(partidasAram)
+        ? partidasAram.map((p, ordem) => ({
+            tipo: 'aram',
+            ordem: listaNormais.length + ordem,
+            dataTs: parseDataBr(p.data),
+            dados: p
+          }))
+        : [];
+
+      const combinadas = [...listaNormais, ...listaAram];
+      if (!combinadas.length) return;
+
+      combinadas.sort((a, b) => {
+        if (b.dataTs !== a.dataTs) return b.dataTs - a.dataTs;
+        return b.ordem - a.ordem;
+      });
+
+      const ultimas = combinadas.slice(0, 3);
+
+      container.innerHTML = ultimas.map((item, idx) => {
         const isUltimo = idx === 0;
-        const tagJogo = isUltimo ? "Último Jogo" : `Jogo ${partidas.length - idx}`;
-        const vencedorAzul = p.timeAzul.venceu;
-        
-        // Pega o placar real definido no dados-partidas.js (ex: 2 x 1)
-        const placarAzul = p.timeAzul.placarSerie !== undefined ? p.timeAzul.placarSerie : (vencedorAzul ? 1 : 0);
-        const placarVermelho = p.timeVermelho.placarSerie !== undefined ? p.timeVermelho.placarSerie : (!vencedorAzul ? 1 : 0);
+        const tagJogo = isUltimo ? 'Último Jogo' : item.dados.data || '-';
+
+        if (item.tipo === 'aram') {
+          const p = item.dados;
+          const azul = p.timeAzul || { nome: 'Time Azul', venceu: false };
+          const vermelho = p.timeVermelho || { nome: 'Time Vermelho', venceu: false };
+          const placarTexto = azul.venceu ? 'AZUL VENCEU' : (vermelho.venceu ? 'VERMELHO VENCEU' : 'ARAM');
+
+          return `
+            <a href="partidas.html" class="match-home-card aram-card" title="Abrir aba ARAM em Partidas">
+              <div class="match-home-header">
+                <span style="color: var(--cyan); font-weight: 700;">${p.titulo} · ARAM</span>
+                <span>${tagJogo}</span>
+              </div>
+              <div class="match-home-teams">
+                <div>
+                  <div class="match-home-teamname">${azul.nome}</div>
+                  <span style="font-size: 0.72rem; color: ${azul.venceu ? 'var(--green)' : 'var(--red-side)'}; font-weight: 700; text-transform: uppercase;">
+                    ${azul.venceu ? 'Vitória' : 'Derrota'}
+                  </span>
+                </div>
+                <div class="match-home-score aram">${placarTexto}</div>
+                <div>
+                  <div class="match-home-teamname">${vermelho.nome}</div>
+                  <span style="font-size: 0.72rem; color: ${vermelho.venceu ? 'var(--green)' : 'var(--red-side)'}; font-weight: 700; text-transform: uppercase;">
+                    ${vermelho.venceu ? 'Vitória' : 'Derrota'}
+                  </span>
+                </div>
+              </div>
+            </a>
+          `;
+        }
+
+        const p = item.dados;
+        const vencedorAzul = Boolean(p.timeAzul?.venceu);
+        const placarAzul = p.timeAzul?.placarSerie !== undefined ? p.timeAzul.placarSerie : (vencedorAzul ? 1 : 0);
+        const placarVermelho = p.timeVermelho?.placarSerie !== undefined ? p.timeVermelho.placarSerie : (!vencedorAzul ? 1 : 0);
         const placarTexto = `${placarAzul} x ${placarVermelho}`;
 
         return `

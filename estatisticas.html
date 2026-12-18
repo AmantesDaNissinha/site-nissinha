@@ -40,6 +40,7 @@
       color: var(--text-main);
       font-family: 'Inter', sans-serif;
       line-height: 1.5;
+      overflow-x: hidden;
     }
 
     a {
@@ -58,24 +59,27 @@
     }
 
     .nav-container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 0 20px;
-      height: 70px;
+      min-height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      flex-shrink: 0;
       font-family: 'Oswald', sans-serif;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: 1px;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .brand-logo {
@@ -86,20 +90,31 @@
       display: block;
     }
 
+    nav {
+      min-width: 0;
+    }
+
     nav ul {
       display: flex;
       list-style: none;
-      gap: 20px;
+      gap: 14px;
       align-items: center;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav ul::-webkit-scrollbar {
+      display: none;
     }
 
     nav a {
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
       transition: color 0.2s;
     }
 
@@ -123,7 +138,7 @@
     }
 
     .page-banner-inner {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
     }
 
@@ -142,7 +157,7 @@
 
     /* CONTAINER PRINCIPAL */
     main {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 40px 20px;
       display: flex;
@@ -702,16 +717,16 @@
       }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 820px) {
       .nav-container {
         flex-direction: column;
         height: auto;
-        padding: 14px 20px;
-        gap: 12px;
+        padding: 12px 16px;
+        gap: 10px;
       }
       nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
+        max-width: 100%;
+        justify-content: flex-start;
         gap: 12px;
       }
     }
@@ -730,6 +745,7 @@
         <ul>
           <li><a href="index.html">Início</a></li>
           <li><a href="jogadores.html">Jogadores</a></li>
+          <li><a href="cartinhas.html">Cartinhas</a></li>
           <li><a href="partidas.html">Partidas</a></li>
           <li><a href="draft.html">Draft</a></li>
           <li><a href="estatisticas.html" class="active">Estatísticas</a></li>
@@ -959,14 +975,20 @@
           <div class="leader-sub" id="aram-lider-assist-sub">-</div>
         </div>
 
+        <div class="leader-card" style="border-left: 4px solid #f97316;">
+          <div class="leader-title" style="color: #f97316;">🗡️ Rei dos Abates</div>
+          <div class="leader-name" id="aram-lider-abates">-</div>
+          <div class="leader-sub" id="aram-lider-abates-sub">-</div>
+        </div>
+
         <div class="leader-card" style="border-left: 4px solid var(--purple);">
           <div class="leader-title" style="color: var(--purple);">🌉 Suicida da Ponte</div>
           <div class="leader-name" id="aram-lider-ponte">-</div>
           <div class="leader-sub" id="aram-lider-ponte-sub">-</div>
         </div>
 
-        <div class="leader-card" style="border-left: 4px solid #f97316;">
-          <div class="leader-title" style="color: #f97316;">🩸 Rei do First Blood</div>
+        <div class="leader-card" style="border-left: 4px solid var(--red-side);">
+          <div class="leader-title" style="color: var(--red-side);">🩸 Rei do First Blood</div>
           <div class="leader-name" id="aram-lider-fb">-</div>
           <div class="leader-sub" id="aram-lider-fb-sub">-</div>
         </div>
@@ -1026,6 +1048,7 @@
     function duracaoParaMinutos(duracaoStr) {
       if (!duracaoStr || !duracaoStr.includes(':')) return 0;
       const [min, seg] = duracaoStr.split(':').map(Number);
+      if (Number.isNaN(min) || Number.isNaN(seg)) return 0;
       return min + (seg / 60);
     }
 
@@ -1179,6 +1202,7 @@
           visao: 0,
           csTotal: 0,
           minutosTotais: 0,
+          minutosDano: 0,
           mvps: 0,
           somaNotasPartida: 0,
           rotas: {}
@@ -1276,12 +1300,16 @@
               if (!mapa[nick]) return;
 
               const rota = (reg.rota || "TOP").toUpperCase();
+              const dano = Number(reg.dano) || 0;
               mapa[nick].jogos += 1;
               if (l.venceu) mapa[nick].vitorias += 1;
               mapa[nick].k += reg.k || 0;
               mapa[nick].d += reg.d || 0;
               mapa[nick].a += reg.a || 0;
-              mapa[nick].danoTotal += Number(reg.dano) || 0;
+              if (dano > 0 && minutosPartida > 0) {
+                mapa[nick].danoTotal += dano;
+                mapa[nick].minutosDano += minutosPartida;
+              }
               if (reg.firstBlood || p.firstBlood === nick) mapa[nick].firstBloods += 1;
               mapa[nick].visao += reg.visao || 0;
               mapa[nick].csTotal += reg.cs || 0;
@@ -1346,7 +1374,7 @@
         const winrate = j.jogos > 0 ? Math.round((j.vitorias / j.jogos) * 100) : 0;
         const mediaCs = j.jogos > 0 ? (j.csTotal / j.jogos).toFixed(1) : "0.0";
         const csMin = j.minutosTotais > 0 ? (j.csTotal / j.minutosTotais).toFixed(1) : "0.0";
-        const danoMin = j.minutosTotais > 0 ? Math.round(j.danoTotal / j.minutosTotais) : 0;
+        const danoMin = j.minutosDano > 0 ? Math.round(j.danoTotal / j.minutosDano) : 0;
 
         const mediaBruta = j.jogos > 0 ? j.somaNotasPartida / j.jogos : 0;
         const fatorRegularidade = j.jogos > 0 ? j.jogos / (j.jogos + 2) : 0;
@@ -1554,7 +1582,7 @@
         mostrarRota: true,
         formatarSubDegrau: pts => `${pts.toFixed(1)} pts`,
         formatarCardMeta: j => `${j.kda} KDA · ${j.winrate}% WR`,
-        formatarTooltip: j => `${j.nick} (${j.rotaPrincipal}) · Rating ${j.notaGeral.toFixed(1)} · ${j.k}/${j.d}/${j.a} (${j.kda} KDA) · ${j.danoMin} Dano/m · ${j.firstBloods} FB · ${j.csMin.toFixed(1)} CS/m · ${j.visao} Visão`
+        formatarTooltip: j => `${j.nick} (${j.rotaPrincipal}) · Rating ${j.notaGeral.toFixed(1)} · ${j.k}/${j.d}/${j.a} (${j.kda} KDA) · ${j.danoMin > 0 ? j.danoMin + " Dano/m" : "- Dano/m"} · ${j.firstBloods} FB · ${j.csMin.toFixed(1)} CS/m · ${j.visao} Visão`
       };
 
       container.innerHTML = `
@@ -1689,7 +1717,7 @@
       const kdaLider = [...dados].filter(j => j.jogos > 0).sort((a, b) => b.kda - a.kda)[0];
       const abateLider = [...dados].sort((a, b) => b.k - a.k)[0];
       const assistLider = [...dados].sort((a, b) => b.a - a.a)[0];
-      const danoLider = [...dados].filter(j => j.jogos > 0).sort((a, b) => b.danoMin - a.danoMin)[0];
+      const danoLider = [...dados].filter(j => j.danoMin > 0).sort((a, b) => b.danoMin - a.danoMin)[0];
       const fbLider = [...dados].sort((a, b) => b.firstBloods - a.firstBloods || b.jogos - a.jogos)[0];
       const visaoLider = [...dados].sort((a, b) => b.visao - a.visao)[0];
       const farmLider = [...dados].filter(j => j.jogos > 0).sort((a, b) => b.csMin - a.csMin)[0];
@@ -1708,8 +1736,8 @@
       document.getElementById('lider-assist').textContent = assistLider && assistLider.a > 0 ? assistLider.nick : "-";
       document.getElementById('lider-assist-sub').textContent = assistLider ? `${assistLider.a} assistências` : "-";
 
-      document.getElementById('lider-dano').textContent = danoLider && danoLider.danoMin > 0 ? danoLider.nick : "Nenhum";
-      document.getElementById('lider-dano-sub').textContent = danoLider && danoLider.danoMin > 0 ? `${danoLider.danoMin} dano/min` : "Sem registro";
+      document.getElementById('lider-dano').textContent = danoLider ? danoLider.nick : "Nenhum";
+      document.getElementById('lider-dano-sub').textContent = danoLider ? `${danoLider.danoMin} dano/min` : "Sem registro";
 
       document.getElementById('lider-fb').textContent = fbLider && fbLider.firstBloods > 0 ? fbLider.nick : "Nenhum";
       document.getElementById('lider-fb-sub').textContent = fbLider && fbLider.firstBloods > 0 ? `${fbLider.firstBloods} First Blood(s)` : "Sem registro";
@@ -1734,6 +1762,7 @@
       const mvp = [...dadosAramGlobais].sort((a, b) => b.mvps - a.mvps)[0];
       const dano = [...dadosAramGlobais].sort((a, b) => b.danoMin - a.danoMin)[0];
       const assist = [...dadosAramGlobais].sort((a, b) => b.a - a.a)[0];
+      const abates = [...dadosAramGlobais].sort((a, b) => b.k - a.k || b.a - a.a || b.jogos - a.jogos)[0];
       const ponte = [...dadosAramGlobais].sort((a, b) => b.mortesPorJogo - a.mortesPorJogo)[0];
       const fb = [...dadosAramGlobais].sort((a, b) => b.firstBloods - a.firstBloods || b.jogos - a.jogos)[0];
 
@@ -1748,6 +1777,9 @@
 
       document.getElementById('aram-lider-assist').textContent = assist && assist.a > 0 ? assist.nick : "-";
       document.getElementById('aram-lider-assist-sub').textContent = assist ? `${assist.a} assistências` : "Sem registro";
+
+      document.getElementById('aram-lider-abates').textContent = abates && abates.k > 0 ? abates.nick : "Nenhum";
+      document.getElementById('aram-lider-abates-sub').textContent = abates && abates.k > 0 ? `${abates.k} abates totais` : "Sem registro";
 
       document.getElementById('aram-lider-ponte').textContent = ponte && ponte.d > 0 ? ponte.nick : "-";
       document.getElementById('aram-lider-ponte-sub').textContent = ponte ? `${ponte.mortesPorJogo.toFixed(2)} mortes/jogo (${ponte.d} total)` : "Sem registro";
@@ -1767,6 +1799,7 @@
       tbody.innerHTML = dadosGlobais.map((j, index) => {
         const foto = `${j.nick.toLowerCase()}.png`;
         const corKda = j.kda >= 3 ? 'var(--primary)' : 'var(--text-main)';
+        const danoStr = j.danoMin > 0 ? j.danoMin : '-';
 
         return `
           <tr>
@@ -1784,7 +1817,7 @@
             <td class="num">${j.k}</td>
             <td class="num">${j.d}</td>
             <td class="num">${j.a}</td>
-            <td class="num">${j.danoMin}</td>
+            <td class="num">${danoStr}</td>
             <td class="num">${j.firstBloods}</td>
             <td class="num">${j.visao}</td>
             <td class="num">${j.mediaCs.toFixed(1)}</td>

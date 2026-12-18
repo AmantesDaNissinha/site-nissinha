@@ -123,9 +123,7 @@
       max-width: 1200px;
       margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 16px;
     }
 
@@ -153,10 +151,10 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 8px;
       font-family: 'Oswald', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       letter-spacing: 0.8px;
       text-transform: uppercase;
       cursor: pointer;
@@ -176,6 +174,13 @@
       border-color: var(--primary);
       color: #fff;
       box-shadow: 0 4px 16px rgba(230, 36, 41, 0.3);
+    }
+
+    .preset-btn[data-preset="nissinha"].active {
+      background-color: var(--gold);
+      border-color: var(--gold);
+      color: #141105;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
     }
 
     /* LAYOUT PRINCIPAL */
@@ -753,13 +758,16 @@
     <div class="page-banner-inner">
       <div>
         <h1>Roleta da Nissinha</h1>
-        <p>Sorteie lados, jogadores do lobby, lanes ou qualquer decisão na hora</p>
+        <p>Sorteie lados, jogadores do lobby, lanes, regiões, classes ou modos especiais</p>
       </div>
 
       <div class="preset-bar" role="tablist" aria-label="Modos da Roleta">
         <button class="preset-btn active" data-preset="lados">🔵🔴 Sortear Lado</button>
         <button class="preset-btn" data-preset="jogadores">👥 Sortear Jogador</button>
         <button class="preset-btn" data-preset="lanes">🧭 Sortear Lane</button>
+        <button class="preset-btn" data-preset="regioes">🗺️ Regiões do LoL</button>
+        <button class="preset-btn" data-preset="classes">⚔️ Classes de Campeões</button>
+        <button class="preset-btn" data-preset="nissinha">🍜 Amantes da Nissinha</button>
         <button class="preset-btn" data-preset="custom">🎲 Personalizada</button>
       </div>
     </div>
@@ -862,6 +870,41 @@
       "Val", "Yuna", "Carolzinha", "Matheus", "Jão"
     ];
 
+    const REGIOES_LOL = [
+      "Águas de Sentina",
+      "Bandópolis",
+      "Ilha das Sombras",
+      "Demacia",
+      "Freljord",
+      "Ionia",
+      "Ixtal",
+      "Noxus",
+      "Piltover",
+      "Shurima",
+      "Targon",
+      "Vazio",
+      "Zaun"
+    ];
+
+    const CLASSES_LOL = [
+      "Assassino",
+      "Lutador",
+      "Mago",
+      "Atirador",
+      "Suporte",
+      "Tanque"
+    ];
+
+    const MODOS_NISSINHA = [
+      "DRAFT POR REGIAO",
+      "ESCOLHA AS CEGAS",
+      "DRAFT COM 2 LETRAS",
+      "ROLE SWAP",
+      "CLASSE UNICA",
+      "JOGADOR NO MUTE",
+      "TROCA DE JOGADORES"
+    ];
+
     const PALETA_CORES = [
       "#e62429", "#2563eb", "#10b981", "#d97706",
       "#7c3aed", "#0891b2", "#db2777", "#4f46e5",
@@ -897,6 +940,33 @@
           { nome: "SUP", ativo: true, cor: "#a855f7" }
         ]
       },
+      regioes: {
+        nome: "Regiões do LoL",
+        eliminarPadrao: true,
+        itens: REGIOES_LOL.map((regiao, i) => ({
+          nome: regiao,
+          ativo: true,
+          cor: PALETA_CORES[i % PALETA_CORES.length]
+        }))
+      },
+      classes: {
+        nome: "Classes de Campeões",
+        eliminarPadrao: true,
+        itens: CLASSES_LOL.map((classe, i) => ({
+          nome: classe,
+          ativo: true,
+          cor: PALETA_CORES[i % PALETA_CORES.length]
+        }))
+      },
+      nissinha: {
+        nome: "AMANTES DA NISSINHA",
+        eliminarPadrao: false,
+        itens: MODOS_NISSINHA.map((modo, i) => ({
+          nome: modo,
+          ativo: true,
+          cor: PALETA_CORES[i % PALETA_CORES.length]
+        }))
+      },
       custom: {
         nome: "Personalizada",
         eliminarPadrao: false,
@@ -913,7 +983,7 @@
 
     let presetAtual = "lados";
     let itensAtuais = [];
-    let anguloAtual = 0; // radianos
+    let anguloAtual = 0;
     let girando = false;
     let somAtivo = true;
     let audioCtx = null;
@@ -1031,7 +1101,6 @@
 
       ctx.clearRect(0, 0, w, h);
 
-      // Aro externo
       ctx.beginPath();
       ctx.arc(cx, cy, raio + 8, 0, Math.PI * 2);
       ctx.fillStyle = "#1c1f26";
@@ -1071,7 +1140,6 @@
         ctx.strokeStyle = "rgba(11, 12, 14, 0.7)";
         ctx.stroke();
 
-        // Texto da fatia
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(inicio + fatia / 2);
@@ -1080,12 +1148,12 @@
         ctx.shadowColor = "rgba(0, 0, 0, 0.75)";
         ctx.shadowBlur = 4;
 
-        const fontSize = ativos.length > 14 ? 14 : (ativos.length > 8 ? 17 : 21);
+        const fontSize = ativos.length > 14 ? 13 : (ativos.length > 8 ? 15 : 19);
         ctx.font = `700 ${fontSize}px Oswald, sans-serif`;
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
 
-        const label = item.nome.length > 18 ? item.nome.slice(0, 17) + "…" : item.nome;
+        const label = item.nome.length > 22 ? item.nome.slice(0, 21) + "…" : item.nome;
         ctx.fillText(label.toUpperCase(), raio - 22, 0);
         ctx.restore();
       });
@@ -1094,7 +1162,6 @@
     function indiceSobPonteiro(ativos) {
       if (!ativos.length) return -1;
       const fatia = (Math.PI * 2) / ativos.length;
-      // Ponteiro está no topo (-PI/2)
       const ponteiroAng = -Math.PI / 2;
       let rel = (ponteiroAng - anguloAtual) % (Math.PI * 2);
       if (rel < 0) rel += Math.PI * 2;
@@ -1112,7 +1179,7 @@
       banner.classList.remove("winner-highlight");
       document.getElementById("texto-resultado").textContent = "Girando...";
 
-      const voltasExtras = 6 + Math.random() * 4; // 6 a 10 voltas
+      const voltasExtras = 6 + Math.random() * 4;
       const deslocamento = voltasExtras * Math.PI * 2 + Math.random() * Math.PI * 2;
       const anguloInicial = anguloAtual;
       const anguloFinal = anguloInicial + deslocamento;
@@ -1266,7 +1333,6 @@
       desenharRoleta();
     }
 
-    // Eventos
     document.querySelectorAll(".preset-btn").forEach(btn => {
       btn.addEventListener("click", () => carregarPreset(btn.dataset.preset));
     });

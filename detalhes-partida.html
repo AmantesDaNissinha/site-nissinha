@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
-  
+
   <style>
     :root {
       --bg-body: #0b0c0e;
@@ -16,6 +16,7 @@
       --bg-card: #1c1f26;
       --primary: #e62429;
       --gold: #f59e0b;
+      --purple: #a855f7;
       --blue-side: #3b82f6;
       --red-side: #ef4444;
       --green: #10b981;
@@ -36,6 +37,7 @@
       color: var(--text-main);
       font-family: 'Inter', sans-serif;
       line-height: 1.5;
+      overflow-x: hidden;
     }
 
     a {
@@ -43,7 +45,6 @@
       text-decoration: none;
     }
 
-    /* NAVBAR */
     header {
       background-color: rgba(11, 12, 14, 0.95);
       border-bottom: 1px solid var(--border);
@@ -54,24 +55,27 @@
     }
 
     .nav-container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 0 20px;
-      height: 70px;
+      min-height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      flex-shrink: 0;
       font-family: 'Oswald', sans-serif;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: 1px;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .brand-logo {
@@ -82,19 +86,31 @@
       display: block;
     }
 
+    nav {
+      min-width: 0;
+    }
+
     nav ul {
       display: flex;
       list-style: none;
-      gap: 20px;
-      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav ul::-webkit-scrollbar {
+      display: none;
     }
 
     nav a {
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
       transition: color 0.2s;
     }
 
@@ -111,12 +127,20 @@
     }
 
     main {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 32px 20px 60px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 24px;
+    }
+
+    .top-bar-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .back-link {
@@ -135,7 +159,19 @@
       color: var(--primary);
     }
 
-    /* CABEÇALHO DO SCOREBOARD */
+    .hud-pill {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
     .scoreboard-hero {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
@@ -214,7 +250,164 @@
       letter-spacing: 3px;
     }
 
-    /* TABELAS DOS TIMES */
+    .cards-hud-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cards-hud-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .cards-hud-header h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .match-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .match-player-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-player-card.tier-mvp {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }
+
+    .match-player-card.tier-god {
+      border-color: #eab308;
+      box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.25);
+    }
+
+    .match-player-card.tier-craque { border-color: var(--purple); }
+    .match-player-card.tier-bom { border-color: var(--green); }
+    .match-player-card.tier-mediano { border-color: var(--blue-side); }
+    .match-player-card.tier-bagre { border-color: var(--red-side); }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-ovr {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .card-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+
+    .card-tag.tier-mvp { background-color: rgba(245, 158, 11, 0.2); color: var(--gold); }
+    .card-tag.tier-god { background-color: rgba(234, 179, 8, 0.2); color: #fef08a; }
+    .card-tag.tier-craque { background-color: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+    .card-tag.tier-bom { background-color: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .card-tag.tier-mediano { background-color: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    .card-tag.tier-bagre { background-color: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+    .card-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-identity img {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .card-nick {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+
+    .card-champ {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .card-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+      background-color: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 6px;
+    }
+
+    .card-metrics span { display: block; }
+    .card-metrics .lbl { font-size: 0.62rem; text-transform: uppercase; color: var(--text-muted); }
+    .card-metrics .val { font-family: 'Oswald', sans-serif; font-size: 0.95rem; font-weight: 700; }
+
     .team-table-box {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
@@ -237,9 +430,15 @@
     .team-table-header.blue { border-left: 4px solid var(--blue-side); }
     .team-table-header.red  { border-left: 4px solid var(--red-side); }
 
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
+      min-width: 560px;
     }
 
     th {
@@ -251,9 +450,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    th.num, td.num {
-      text-align: center;
-    }
+    th.num, td.num { text-align: center; }
 
     td {
       padding: 12px 16px;
@@ -261,9 +458,7 @@
       font-size: 0.92rem;
     }
 
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
+    tbody tr:last-child td { border-bottom: none; }
 
     .player-cell {
       display: flex;
@@ -297,11 +492,7 @@
         padding: 14px 20px;
         gap: 12px;
       }
-      nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-      }
+      nav ul { max-width: 100%; }
       .hero-teams {
         grid-template-columns: 1fr;
         gap: 12px;
@@ -311,7 +502,6 @@
 </head>
 <body>
 
-  <!-- NAVEGAÇÃO -->
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">
@@ -322,6 +512,7 @@
         <ul>
           <li><a href="index.html">Início</a></li>
           <li><a href="jogadores.html">Jogadores</a></li>
+          <li><a href="cartinhas.html">Cartinhas</a></li>
           <li><a href="partidas.html" class="active">Partidas</a></li>
           <li><a href="draft.html">Draft</a></li>
           <li><a href="estatisticas.html">Estatísticas</a></li>
@@ -335,7 +526,10 @@
   </header>
 
   <main>
-    <a href="partidas.html" class="back-link">← Voltar para Partidas</a>
+    <div class="top-bar-hud">
+      <a href="partidas.html" class="back-link">← Voltar para Partidas</a>
+      <span class="hud-pill" id="hud-partida-id">Partida</span>
+    </div>
     <div id="conteudo-detalhes"></div>
   </main>
 
@@ -346,8 +540,129 @@
   <script src="dados-partidas.js"></script>
   <script src="dados-aram.js"></script>
   <script>
+    const listaNicksOficiais = new Set([
+      "Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China",
+      "Kall", "Ryan", "Pancada", "Deimos", "Nando", "Val", "Yuna",
+      "Carolzinha", "Matheus", "Jão"
+    ].map(n => n.toLowerCase()));
+
+    let partidaAtualCache = null;
+    let isAramCache = false;
+    let filtroCartinhas = 'TODOS';
+
+    function ehJogadorValido(j) {
+      const nick = String(j?.nick || '').trim().toLowerCase();
+      if (!nick) return false;
+      if (['complete', 'tbd', 'vazio', 'bot', 'sem jogador'].includes(nick)) return false;
+      return listaNicksOficiais.has(nick) || !nick.startsWith('complete');
+    }
+
+    function calcularNotaPartida(reg, venceu, isMvp) {
+      if (Number.isFinite(Number(reg?.nota))) return Math.max(35, Math.min(99, Math.round(Number(reg.nota))));
+      if (Number.isFinite(Number(reg?.ovr))) return Math.max(35, Math.min(99, Math.round(Number(reg.ovr))));
+
+      const k = Number(reg.k) || 0;
+      const d = Number(reg.d) || 0;
+      const a = Number(reg.a) || 0;
+      const kdaEfetivo = d > 0 ? (k + a) / d : Math.min(k + a, 12);
+
+      const baseKda = Math.min(Math.log1p(kdaEfetivo) * 24, 42);
+      const participacao = Math.min((k + a) * 0.35, 8);
+      const resultadoMod = venceu ? 5 : -3;
+      const mvpMod = isMvp ? 4 : 0;
+
+      return Math.max(35, Math.min(99, Math.round(36 + baseKda + participacao + resultadoMod + mvpMod)));
+    }
+
+    function tierMini(nota, isMvp) {
+      if (isMvp) return { cls: 'tier-mvp', label: 'MVP' };
+      if (nota >= 90) return { cls: 'tier-god', label: 'GOD' };
+      if (nota >= 80) return { cls: 'tier-craque', label: 'CRAQUE' };
+      if (nota >= 70) return { cls: 'tier-bom', label: 'BOM' };
+      if (nota >= 58) return { cls: 'tier-mediano', label: 'MEDIANO' };
+      return { cls: 'tier-bagre', label: 'BAGRE' };
+    }
+
+    function renderizarCartinhasPartida(partida, isAram) {
+      const azul = (partida.timeAzul?.jogadores || [])
+        .filter(ehJogadorValido)
+        .map(j => ({ ...j, lado: 'AZUL', nomeTime: partida.timeAzul.nome, venceu: Boolean(partida.timeAzul.venceu) }));
+
+      const vermelho = (partida.timeVermelho?.jogadores || [])
+        .filter(ehJogadorValido)
+        .map(j => ({ ...j, lado: 'VERMELHO', nomeTime: partida.timeVermelho.nome, venceu: Boolean(partida.timeVermelho.venceu) }));
+
+      const todos = [...azul, ...vermelho]
+        .filter(j => {
+          if (filtroCartinhas === 'AZUL') return j.lado === 'AZUL';
+          if (filtroCartinhas === 'VERMELHO') return j.lado === 'VERMELHO';
+          return true;
+        })
+        .map(j => {
+          const isMvp = Boolean(partida.mvp && String(partida.mvp).trim().toLowerCase() === String(j.nick).trim().toLowerCase());
+          const ovr = calcularNotaPartida(j, j.venceu, isMvp);
+          return { ...j, isMvp, ovr };
+        })
+        .sort((a, b) => (b.isMvp - a.isMvp) || (b.ovr - a.ovr));
+
+      const cardsHtml = todos.map(j => {
+        const k = Number(j.k) || 0;
+        const d = Number(j.d) || 0;
+        const a = Number(j.a) || 0;
+        const kda = d > 0 ? ((k + a) / d).toFixed(2) : (k + a).toFixed(2);
+        const tag = tierMini(j.ovr, j.isMvp);
+        const foto = `${j.nick.toLowerCase()}.png`;
+        const extraLabel = isAram ? 'Dano' : 'CS';
+        const extraVal = isAram
+          ? (j.dano !== undefined ? `${Math.round(Number(j.dano) / 1000)}k` : (j.cs ?? '-'))
+          : (j.cs ?? '-');
+
+        return `
+          <article class="match-player-card ${tag.cls}">
+            <div class="card-top">
+              <span class="card-ovr">${j.ovr}</span>
+              <span class="card-tag ${tag.cls}">${tag.label}</span>
+            </div>
+            <div class="card-identity">
+              <img src="${foto}" alt="${j.nick}" onerror="this.src='logo.jpg'">
+              <div>
+                <a href="detalhes-jogador.html?nick=${encodeURIComponent(j.nick)}" class="card-nick">${j.nick}</a>
+                <div class="card-champ">${j.campeao}</div>
+              </div>
+            </div>
+            <div class="card-metrics">
+              <div><span class="lbl">KDA</span><span class="val">${kda}</span></div>
+              <div><span class="lbl">Placar</span><span class="val">${k}/${d}/${a}</span></div>
+              <div><span class="lbl">${extraLabel}</span><span class="val">${extraVal}</span></div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      return `
+        <section class="cards-hud-panel">
+          <div class="cards-hud-header">
+            <h2>Cartinhas da Partida</h2>
+            <div class="filter-row">
+              <button type="button" class="filter-btn ${filtroCartinhas === 'TODOS' ? 'active' : ''}" onclick="setFiltroCartinhas('TODOS')">Todos</button>
+              <button type="button" class="filter-btn ${filtroCartinhas === 'AZUL' ? 'active' : ''}" onclick="setFiltroCartinhas('AZUL')">Time Azul</button>
+              <button type="button" class="filter-btn ${filtroCartinhas === 'VERMELHO' ? 'active' : ''}" onclick="setFiltroCartinhas('VERMELHO')">Time Vermelho</button>
+            </div>
+          </div>
+          <div class="match-cards-grid">${cardsHtml || '<p style="color: var(--text-muted);">Sem cartinhas para este filtro.</p>'}</div>
+        </section>
+      `;
+    }
+
+    function setFiltroCartinhas(filtro) {
+      filtroCartinhas = filtro;
+      if (partidaAtualCache) {
+        montarViewPartida(partidaAtualCache, isAramCache);
+      }
+    }
+
     function renderizarTabelaTime(time, ladoClasse, isAram) {
-      const jogadores = Array.isArray(time?.jogadores) ? time.jogadores : [];
+      const jogadores = (Array.isArray(time?.jogadores) ? time.jogadores : []).filter(ehJogadorValido);
       const linhas = jogadores.map(j => {
         const k = Number(j.k) || 0;
         const d = Number(j.d) || 0;
@@ -355,7 +670,7 @@
         const kda = d > 0 ? ((k + a) / d).toFixed(2) : (k + a).toFixed(2);
         const foto = `${j.nick.toLowerCase()}.png`;
         const csOuDano = isAram
-          ? (j.dano !== undefined ? Number(j.dano).toLocaleString('pt-BR') : (j.cs ?? '-'))
+          ? (j.dano !== undefined ? Number(j.dano).toLocaleString('pt-PT') : (j.cs ?? '-'))
           : (j.cs ?? '-');
 
         return `
@@ -384,51 +699,28 @@
               ${time.venceu ? 'VITÓRIA' : 'DERROTA'}
             </span>
           </div>
-          <table>
-            <thead>
-              <tr>
-                <th>Jogador</th>
-                <th>Campeão</th>
-                <th class="num">K / D / A</th>
-                <th class="num">KDA</th>
-                <th class="num">${quintaColuna}</th>
-              </tr>
-            </thead>
-            <tbody>${linhas}</tbody>
-          </table>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Jogador</th>
+                  <th>Campeão</th>
+                  <th class="num">K / D / A</th>
+                  <th class="num">KDA</th>
+                  <th class="num">${quintaColuna}</th>
+                </tr>
+              </thead>
+              <tbody>${linhas}</tbody>
+            </table>
+          </div>
         </div>
       `;
     }
 
-    function carregarDetalhes() {
-      const params = new URLSearchParams(window.location.search);
-      const id = params.get('id');
-      const tipoParam = (params.get('tipo') || '').toLowerCase();
+    function montarViewPartida(partida, isAram) {
       const container = document.getElementById('conteudo-detalhes');
-
-      let partida = null;
-      let isAram = false;
-
-      if (tipoParam === 'aram' && Array.isArray(partidasAram)) {
-        partida = partidasAram.find(p => String(p.id) === String(id));
-        isAram = Boolean(partida);
-      } else {
-        if (Array.isArray(partidas)) {
-          partida = partidas.find(p => String(p.id) === String(id));
-        }
-        if (!partida && Array.isArray(partidasAram)) {
-          partida = partidasAram.find(p => String(p.id) === String(id));
-          isAram = Boolean(partida);
-        }
-      }
-
-      if (!partida) {
-        container.innerHTML = `<p style="color: var(--text-muted);">Partida não encontrada.</p>`;
-        return;
-      }
-
-      const jogadoresAzul = partida.timeAzul?.jogadores || [];
-      const jogadoresVermelho = partida.timeVermelho?.jogadores || [];
+      const jogadoresAzul = (partida.timeAzul?.jogadores || []).filter(ehJogadorValido);
+      const jogadoresVermelho = (partida.timeVermelho?.jogadores || []).filter(ehJogadorValido);
 
       const somaKillsAzul = jogadoresAzul.reduce((acc, j) => acc + (Number(j.k) || 0), 0);
       const somaKillsVermelho = jogadoresVermelho.reduce((acc, j) => acc + (Number(j.k) || 0), 0);
@@ -449,7 +741,7 @@
         : '';
 
       container.innerHTML = `
-        <section class="scoreboard-hero" style="margin-bottom: 24px;">
+        <section class="scoreboard-hero">
           <div class="hero-meta">
             <span>
               ${partida.titulo} · ${partida.data || ''}
@@ -480,11 +772,50 @@
           </div>
         </section>
 
+        ${renderizarCartinhasPartida(partida, isAram)}
+
         <div style="display: flex; flex-direction: column; gap: 24px;">
           ${renderizarTabelaTime(partida.timeAzul, 'blue', isAram)}
           ${renderizarTabelaTime(partida.timeVermelho, 'red', isAram)}
         </div>
       `;
+    }
+
+    function carregarDetalhes() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const tipoParam = (params.get('tipo') || '').toLowerCase();
+      const container = document.getElementById('conteudo-detalhes');
+      const hudId = document.getElementById('hud-partida-id');
+
+      if (hudId && id) {
+        hudId.textContent = tipoParam === 'aram' ? `ARAM #${id}` : `Partida #${id}`;
+      }
+
+      let partida = null;
+      let isAram = false;
+
+      if (tipoParam === 'aram' && Array.isArray(partidasAram)) {
+        partida = partidasAram.find(p => String(p.id) === String(id));
+        isAram = Boolean(partida);
+      } else {
+        if (Array.isArray(partidas)) {
+          partida = partidas.find(p => String(p.id) === String(id));
+        }
+        if (!partida && Array.isArray(partidasAram)) {
+          partida = partidasAram.find(p => String(p.id) === String(id));
+          isAram = Boolean(partida);
+        }
+      }
+
+      if (!partida) {
+        container.innerHTML = `<p style="color: var(--text-muted);">Partida não encontrada.</p>`;
+        return;
+      }
+
+      partidaAtualCache = partida;
+      isAramCache = isAram;
+      montarViewPartida(partida, isAram);
     }
 
     document.addEventListener('DOMContentLoaded', carregarDetalhes);

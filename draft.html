@@ -19,12 +19,13 @@
       --gold: #f59e0b;
       --green: #10b981;
       --red: #ef4444;
+      --cyan: #06b6d4;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
       --border: #2a2e37;
     }
 
-    * {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -140,7 +141,7 @@
       margin-top: 4px;
     }
 
-    /* SELETOR DE MODO (5x5 vs X1) */
+    /* SELETOR DE MODO */
     .mode-switcher {
       display: flex;
       gap: 8px;
@@ -170,6 +171,12 @@
       background-color: var(--primary);
       border-color: var(--primary);
       color: #fff;
+    }
+
+    .mode-btn[data-modo="ARAM"].active {
+      background-color: var(--cyan);
+      border-color: var(--cyan);
+      color: #061318;
     }
 
     /* CONTAINER PRINCIPAL */
@@ -212,6 +219,7 @@
     .badge-tag.red { background-color: rgba(230, 36, 41, 0.15); color: var(--primary); }
     .badge-tag.gold { background-color: rgba(245, 158, 11, 0.15); color: var(--gold); }
     .badge-tag.green { background-color: rgba(16, 185, 129, 0.15); color: var(--green); }
+    .badge-tag.cyan { background-color: rgba(6, 182, 212, 0.16); color: var(--cyan); }
 
     .highlight-content {
       display: flex;
@@ -359,6 +367,7 @@
     .text-win { color: var(--green); font-weight: 700; }
     .text-loss { color: var(--red); font-weight: 700; }
     .text-gold { color: var(--gold); font-family: 'Oswald', sans-serif; font-weight: 700; }
+    .text-cyan { color: var(--cyan); font-family: 'Oswald', sans-serif; font-weight: 700; }
 
     /* FOOTER */
     footer {
@@ -401,6 +410,7 @@
           <li><a href="partidas.html">Partidas</a></li>
           <li><a href="draft.html" class="active">Draft</a></li>
           <li><a href="estatisticas.html">Estatísticas</a></li>
+          <li><a href="roleta.html">Roleta</a></li>
           <li><a href="clipes.html">Clipes</a></li>
           <li><a href="youtube.html">YouTube</a></li>
           <li><a href="hall-of-nissinha.html" class="hall-link">Hall of Nissinha</a></li>
@@ -414,12 +424,13 @@
     <div class="page-banner-inner">
       <div>
         <h1>Painel de Draft & Meta</h1>
-        <p id="subtitulo-banner">Picks, bans e winrate por campeão separados entre 5x5 e X1</p>
+        <p id="subtitulo-banner">Picks, bans e winrate por campeão separados entre 5x5, X1 e ARAM</p>
       </div>
 
       <div class="mode-switcher" id="seletor-modo">
         <button class="mode-btn active" data-modo="5X5">5x5</button>
         <button class="mode-btn" data-modo="X1">X1</button>
+        <button class="mode-btn" data-modo="ARAM">ARAM</button>
         <button class="mode-btn" data-modo="GERAL">Geral</button>
       </div>
     </div>
@@ -470,6 +481,7 @@
   </footer>
 
   <script src="dados-partidas.js"></script>
+  <script src="dados-aram.js"></script>
   <script>
     const correcaoNomes = {
       "Kai'sa": "Kaisa",
@@ -550,12 +562,12 @@
     let ordemAscendente = false;
 
     function processarDadosDraft() {
-      if (typeof partidas === 'undefined' || !partidas.length) return;
-
       const mapa = {};
       const ehX1 = modoSelecionado === 'X1';
+      const ehAram = modoSelecionado === 'ARAM';
+      const ocultarBans = ehX1 || ehAram;
 
-      if (ehX1 && colunaAtual === 'bans') {
+      if (ocultarBans && colunaAtual === 'bans') {
         colunaAtual = 'picks';
         ordemAscendente = false;
       }
@@ -566,36 +578,58 @@
         }
       }
 
-      const partidasFiltradas = partidas.filter(p => {
-        if (modoSelecionado === 'GERAL') return true;
-        const isX1 = ehPartidaX1(p);
-        return modoSelecionado === 'X1' ? isX1 : !isX1;
-      });
+      if (typeof partidas !== 'undefined' && Array.isArray(partidas) && !ehAram) {
+        const partidasFiltradas = partidas.filter(p => {
+          if (modoSelecionado === 'GERAL') return true;
+          const isX1 = ehPartidaX1(p);
+          return modoSelecionado === 'X1' ? isX1 : !isX1;
+        });
 
-      partidasFiltradas.forEach(p => {
-        if (p.bans) {
-          extrairCampeoes(p.bans).forEach(nomeB => {
-            garantir(nomeB);
-            mapa[nomeB].bans += 1;
-          });
-        }
-
-        const procTime = (time, venceu) => {
-          if (time && time.jogadores) {
-            time.jogadores.forEach(j => {
-              extrairCampeoes(j.campeao).forEach(champ => {
-                garantir(champ);
-                mapa[champ].picks += 1;
-                if (venceu) mapa[champ].vitorias += 1;
-                else mapa[champ].derrotas += 1;
-              });
+        partidasFiltradas.forEach(p => {
+          if (p.bans) {
+            extrairCampeoes(p.bans).forEach(nomeB => {
+              garantir(nomeB);
+              mapa[nomeB].bans += 1;
             });
           }
-        };
 
-        procTime(p.timeAzul, p.timeAzul.venceu);
-        procTime(p.timeVermelho, p.timeVermelho.venceu);
-      });
+          const procTime = (time, venceu) => {
+            if (time && time.jogadores) {
+              time.jogadores.forEach(j => {
+                extrairCampeoes(j.campeao).forEach(champ => {
+                  garantir(champ);
+                  mapa[champ].picks += 1;
+                  if (venceu) mapa[champ].vitorias += 1;
+                  else mapa[champ].derrotas += 1;
+                });
+              });
+            }
+          };
+
+          procTime(p.timeAzul, p.timeAzul?.venceu);
+          procTime(p.timeVermelho, p.timeVermelho?.venceu);
+        });
+      }
+
+      if (typeof partidasAram !== 'undefined' && Array.isArray(partidasAram) && (ehAram || modoSelecionado === 'GERAL')) {
+        partidasAram.forEach(p => {
+          const procTime = (time, venceu) => {
+            if (time && time.jogadores) {
+              time.jogadores.forEach(j => {
+                extrairCampeoes(j.campeao).forEach(champ => {
+                  garantir(champ);
+                  mapa[champ].picks += 1;
+                  if (venceu) mapa[champ].vitorias += 1;
+                  else mapa[champ].derrotas += 1;
+                });
+              });
+            }
+          };
+
+          procTime(p.timeAzul, p.timeAzul?.venceu);
+          procTime(p.timeVermelho, p.timeVermelho?.venceu);
+        });
+      }
 
       dadosCache = Object.values(mapa).map(c => {
         const total = c.picks;
@@ -605,20 +639,26 @@
 
       const subtituloBanner = document.getElementById('subtitulo-banner');
       if (subtituloBanner) {
-        subtituloBanner.textContent = ehX1
-          ? 'Picks e winrate por campeão nos duelos de X1'
-          : 'Picks, bans e winrate por campeão separados entre 5x5 e X1';
+        if (ehX1) {
+          subtituloBanner.textContent = 'Picks e winrate por campeão nos duelos de X1';
+        } else if (ehAram) {
+          subtituloBanner.textContent = 'Picks e winrate por campeão no ARAM Personalizado (Howling Abyss)';
+        } else if (modoSelecionado === 'GERAL') {
+          subtituloBanner.textContent = 'Picks e winrate consolidados entre 5x5, X1 e ARAM';
+        } else {
+          subtituloBanner.textContent = 'Picks, bans e winrate por campeão separados entre 5x5, X1 e ARAM';
+        }
       }
 
       const tituloTabela = document.getElementById('titulo-tabela-draft');
       if (tituloTabela) {
-        const labelModo = modoSelecionado === 'GERAL' ? 'Geral (5x5 + X1)' : `Modo ${modoSelecionado}`;
+        const labelModo = modoSelecionado === 'GERAL' ? 'Geral (5x5 + X1 + ARAM)' : `Modo ${modoSelecionado}`;
         tituloTabela.textContent = `Estatísticas de Campeões · ${labelModo}`;
       }
 
       const descTabela = document.getElementById('descricao-tabela-draft');
       if (descTabela) {
-        descTabela.textContent = ehX1
+        descTabela.textContent = ocultarBans
           ? 'Clique em qualquer coluna do cabeçalho para ordenar os dados (ex: Picks, Vitórias, Winrate).'
           : 'Clique em qualquer coluna do cabeçalho para ordenar os dados (ex: Bans, Picks, Winrate).';
       }
@@ -631,13 +671,13 @@
     function renderizarCabecalhoTabela() {
       const thead = document.getElementById('tabela-draft-cabecalho');
       if (!thead) return;
-      const ehX1 = modoSelecionado === 'X1';
+      const ocultarBans = modoSelecionado === 'X1' || modoSelecionado === 'ARAM';
 
       thead.innerHTML = `
         <tr>
           <th onclick="ordenarTabela('nome')">Campeão <span id="sort-nome"></span></th>
           <th onclick="ordenarTabela('picks')">Picks <span id="sort-picks"></span></th>
-          ${ehX1 ? '' : `<th onclick="ordenarTabela('bans')">Bans <span id="sort-bans"></span></th>`}
+          ${ocultarBans ? '' : `<th onclick="ordenarTabela('bans')">Bans <span id="sort-bans"></span></th>`}
           <th onclick="ordenarTabela('vitorias')">Vitórias <span id="sort-vitorias"></span></th>
           <th onclick="ordenarTabela('derrotas')">Derrotas <span id="sort-derrotas"></span></th>
           <th onclick="ordenarTabela('winrate')">Winrate <span id="sort-winrate"></span></th>
@@ -653,7 +693,9 @@
       }
 
       const ehX1 = modoSelecionado === 'X1';
-      const labelModo = modoSelecionado === 'GERAL' ? 'no torneio' : `no ${modoSelecionado}`;
+      const ehAram = modoSelecionado === 'ARAM';
+      const ocultarBans = ehX1 || ehAram;
+      const labelModo = modoSelecionado === 'GERAL' ? 'no geral' : `no ${modoSelecionado}`;
       const maisPickado = [...dadosCache].sort((a, b) => b.picks - a.picks || b.vitorias - a.vitorias)[0];
       const maisBanido = [...dadosCache].sort((a, b) => b.bans - a.bans || b.picks - a.picks)[0];
       const comJogos = dadosCache.filter(c => c.picks > 0);
@@ -663,7 +705,7 @@
 
       const cardMaisEscolhido = `
         <div class="highlight-card">
-          <span class="badge-tag red">Campeão Mais Escolhido</span>
+          <span class="badge-tag ${ehAram ? 'cyan' : 'red'}">Campeão Mais Escolhido</span>
           <div class="highlight-content">
             <img src="${obterUrlImagem(maisPickado.nome)}" alt="${maisPickado.nome}" class="highlight-icon" onerror="this.src='logo.jpg'">
             <div class="highlight-info">
@@ -674,7 +716,7 @@
         </div>
       `;
 
-      const cardMaisBanido = ehX1 ? '' : `
+      const cardMaisBanido = ocultarBans ? '' : `
         <div class="highlight-card">
           <span class="badge-tag gold">Campeão Mais Banido</span>
           <div class="highlight-content">
@@ -714,8 +756,9 @@
     }
 
     function executarOrdenacao() {
-      const ehX1 = modoSelecionado === 'X1';
-      const colspanTotal = ehX1 ? 5 : 6;
+      const ehAram = modoSelecionado === 'ARAM';
+      const ocultarBans = modoSelecionado === 'X1' || ehAram;
+      const colspanTotal = ocultarBans ? 5 : 6;
 
       ['nome', 'picks', 'bans', 'vitorias', 'derrotas', 'winrate'].forEach(col => {
         const span = document.getElementById(`sort-${col}`);
@@ -751,6 +794,7 @@
       corpoTabela.innerHTML = listaExibida.map(c => {
         const imgUrl = obterUrlImagem(c.nome);
         const wrTexto = c.winrate !== -1 ? c.winrate + '%' : '-';
+        const classePick = ehAram ? 'text-cyan' : 'text-gold';
 
         return `
           <tr>
@@ -760,8 +804,8 @@
                 <span>${c.nome}</span>
               </div>
             </td>
-            <td class="text-gold">${c.picks}</td>
-            ${ehX1 ? '' : `<td style="color: var(--text-muted); font-weight: 600;">${c.bans}</td>`}
+            <td class="${classePick}">${c.picks}</td>
+            ${ocultarBans ? '' : `<td style="color: var(--text-muted); font-weight: 600;">${c.bans}</td>`}
             <td class="text-win">${c.vitorias}</td>
             <td class="text-loss">${c.derrotas}</td>
             <td><strong>${wrTexto}</strong></td>

@@ -651,7 +651,7 @@
     <section>
       <div class="section-header">
         <h2>Elenco & Campeão Favorito</h2>
-        <span class="section-hint">Lane de destaque apenas no 5x5 · 5x5, X1 e ARAM separados</span>
+        <span class="section-hint">Lane de destaque apenas no 5x5 · Totais gerais incluem 5x5, X1 e ARAM</span>
       </div>
       <div id="grid-jogadores" class="players-grid"></div>
     </section>
@@ -762,6 +762,23 @@
 
       avaliados.sort((a, b) => b.scoreTotal - a.scoreTotal || b.picks - a.picks || b.kda - a.kda);
       return avaliados[0].nome;
+    }
+
+    function mesclarMapasCampeoes(...mapas) {
+      const resultado = {};
+      mapas.forEach(mapa => {
+        Object.entries(mapa || {}).forEach(([nome, stats]) => {
+          if (!resultado[nome]) {
+            resultado[nome] = { picks: 0, vitorias: 0, k: 0, d: 0, a: 0 };
+          }
+          resultado[nome].picks += stats.picks || 0;
+          resultado[nome].vitorias += stats.vitorias || 0;
+          resultado[nome].k += stats.k || 0;
+          resultado[nome].d += stats.d || 0;
+          resultado[nome].a += stats.a || 0;
+        });
+      });
+      return resultado;
     }
 
     function analisarDadosTorneio() {
@@ -917,7 +934,7 @@
               est.danoAram += dano;
               est.minutosAram += minutos;
               est.kpSomaAram += kpPartida;
-              if (reg.firstBlood) est.firstBloodsAram += 1;
+              if (reg.firstBlood || p.firstBlood === nick) est.firstBloodsAram += 1;
 
               if (reg.campeao) {
                 if (!est.campeoesAram[reg.campeao]) {
@@ -943,14 +960,18 @@
 
       const jogadoresProcessados = listaNicks.map(nick => {
         const est = estatisticasJogadores[nick];
-        const jogos = est.jogos;
-        const vitorias = est.vitorias;
+        const jogos = est.jogos + est.jogosAram;
+        const vitorias = est.vitorias + est.vitoriasAram;
+        const somaK = est.somaK + est.kAram;
+        const somaD = est.somaD + est.dAram;
+        const somaA = est.somaA + est.aAram;
+
         const winrate = jogos > 0 ? Math.round((vitorias / jogos) * 100) + "%" : "-";
         const winrateNum = jogos > 0 ? (vitorias / jogos) * 100 : -1;
         
-        const kdaMedio = est.somaD > 0 
-          ? ((est.somaK + est.somaA) / est.somaD).toFixed(2) 
-          : (jogos > 0 ? (est.somaK + est.somaA).toFixed(2) : "-");
+        const kdaMedio = somaD > 0 
+          ? ((somaK + somaA) / somaD).toFixed(2) 
+          : (jogos > 0 ? (somaK + somaA).toFixed(2) : "-");
 
         const wr5x5 = est.jogos5x5 > 0 ? `${Math.round((est.vitorias5x5 / est.jogos5x5) * 100)}%` : "-";
         const wrX1 = est.jogosX1 > 0 ? `${Math.round((est.vitoriasX1 / est.jogosX1) * 100)}%` : "-";
@@ -970,7 +991,8 @@
           roleFavorita = "ARAM";
         }
 
-        const campeaoFavorito = calcularCampeaoFavorito(est.campeoes);
+        const campeoesGerais = mesclarMapasCampeoes(est.campeoes, est.campeoesAram);
+        const campeaoFavorito = calcularCampeaoFavorito(campeoesGerais);
         const fav5x5 = calcularCampeaoFavorito(est.campeoes5x5);
         const favX1 = calcularCampeaoFavorito(est.campeoesX1);
         const favAram = calcularCampeaoFavorito(est.campeoesAram);
@@ -1000,7 +1022,7 @@
       const filtrados = jogadoresProcessados.filter(j => {
         const bateRota =
           rotaSelecionada === "TODOS" ||
-          (rotaSelecionada === "SEM JOGOS" && j.jogos === 0 && j.jogosAram === 0) ||
+          (rotaSelecionada === "SEM JOGOS" && j.jogos === 0) ||
           (rotaSelecionada === "SOLO" && j.jogosX1 > 0) ||
           (rotaSelecionada === "ARAM" && j.jogosAram > 0) ||
           j.rotas5x5Jogadas.includes(rotaSelecionada);

@@ -20,6 +20,7 @@
       --gold: #f59e0b;
       --green: #10b981;
       --red-side: #ef4444;
+      --cyan: #06b6d4;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
       --border: #2a2e37;
@@ -196,6 +197,12 @@
       color: #fff;
     }
 
+    .filter-btn[data-rota="ARAM"].active {
+      background-color: var(--cyan);
+      border-color: var(--cyan);
+      color: #061318;
+    }
+
     /* CONTAINER PRINCIPAL */
     main {
       max-width: 1200px;
@@ -215,6 +222,10 @@
       border-left: 4px solid var(--primary);
       padding-left: 14px;
       margin-bottom: 24px;
+    }
+
+    .section-header.aram-header {
+      border-left-color: var(--cyan);
     }
 
     .section-header h2 {
@@ -340,13 +351,13 @@
       color: var(--text-main);
     }
 
-    /* SEPARAÇÃO 5x5 vs X1 NO CARD */
+    /* SEPARAÇÃO 5x5 vs X1 vs ARAM NO CARD */
     .mode-split {
       padding: 10px 18px;
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
       background-color: rgba(255, 255, 255, 0.015);
     }
 
@@ -354,24 +365,39 @@
       background-color: var(--bg-body);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 7px 10px;
+      padding: 7px 8px;
+      min-width: 0;
+    }
+
+    .mode-box.aram-box {
+      border-color: rgba(6, 182, 212, 0.35);
     }
 
     .mode-tag {
-      font-size: 0.64rem;
+      font-size: 0.6rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.4px;
       color: var(--text-muted);
       display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mode-box.aram-box .mode-tag {
+      color: var(--cyan);
     }
 
     .mode-val {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-main);
       margin-top: 1px;
       display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .player-footer {
@@ -417,6 +443,10 @@
       align-items: center;
     }
 
+    .lane-card.aram-card .lane-card-header {
+      border-left-color: var(--cyan);
+    }
+
     .lane-title {
       font-family: 'Oswald', sans-serif;
       font-size: 1.25rem;
@@ -433,6 +463,11 @@
       border-radius: 4px;
       background-color: rgba(230, 36, 41, 0.15);
       color: var(--primary);
+    }
+
+    .lane-card.aram-card .lane-badge {
+      background-color: rgba(6, 182, 212, 0.16);
+      color: var(--cyan);
     }
 
     .lane-highlights {
@@ -554,6 +589,9 @@
       .lanes-grid {
         grid-template-columns: 1fr;
       }
+      .mode-split {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -573,6 +611,7 @@
           <li><a href="partidas.html">Partidas</a></li>
           <li><a href="draft.html">Draft</a></li>
           <li><a href="estatisticas.html">Estatísticas</a></li>
+          <li><a href="roleta.html">Roleta</a></li>
           <li><a href="clipes.html">Clipes</a></li>
           <li><a href="youtube.html">YouTube</a></li>
           <li><a href="hall-of-nissinha.html" class="hall-link">Hall of Nissinha</a></li>
@@ -599,6 +638,7 @@
           <button class="filter-btn" data-rota="ADC">ADC</button>
           <button class="filter-btn" data-rota="SUP">Sup</button>
           <button class="filter-btn" data-rota="SOLO">X1</button>
+          <button class="filter-btn" data-rota="ARAM">ARAM</button>
           <button class="filter-btn" data-rota="SEM JOGOS">Sem Jogos</button>
         </div>
       </div>
@@ -611,7 +651,7 @@
     <section>
       <div class="section-header">
         <h2>Elenco & Campeão Favorito</h2>
-        <span class="section-hint">Lane de destaque apenas no 5x5 · Campeão favorito pondera picks + KDA · 5x5 e X1 separados</span>
+        <span class="section-hint">Lane de destaque apenas no 5x5 · 5x5, X1 e ARAM separados</span>
       </div>
       <div id="grid-jogadores" class="players-grid"></div>
     </section>
@@ -624,6 +664,15 @@
       </div>
       <div id="grid-lanes" class="lanes-grid"></div>
     </section>
+
+    <!-- ESTATÍSTICAS INDIVIDUAIS NO ARAM -->
+    <section>
+      <div class="section-header aram-header">
+        <h2>Estatísticas por Jogador · ARAM</h2>
+        <span class="section-hint">Jogos, WR%, KDA, KP%, Dano/min e First Bloods no Howling Abyss</span>
+      </div>
+      <div id="grid-aram-jogadores" class="lanes-grid"></div>
+    </section>
   </main>
 
   <!-- RODAPÉ -->
@@ -633,8 +682,9 @@
 
   <!-- IMPORTA AS PARTIDAS -->
   <script src="dados-partidas.js"></script>
+  <script src="dados-aram.js"></script>
   <script>
-    const listaNicks = ["Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China", "Kall", "Ryan", "Pancada", "Deimos", "Nando", "Val", "Yuna", "Carolzinha", "Matheus"];
+    const listaNicks = ["Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China", "Kall", "Ryan", "Pancada", "Deimos", "Nando", "Val", "Yuna", "Carolzinha", "Matheus", "Jão"];
 
     const LANES_ORDEM = ["TOP", "JUNGLE", "MID", "ADC", "SUP", "SOLO"];
     const ROTAS_5X5 = ["TOP", "JUNGLE", "MID", "ADC", "SUP"];
@@ -652,6 +702,12 @@
 
     function obterIniciais(nick) {
       return nick.slice(0, 2).toUpperCase();
+    }
+
+    function duracaoParaMinutosAram(duracaoStr) {
+      if (!duracaoStr || !duracaoStr.includes(':')) return 0;
+      const [min, seg] = duracaoStr.split(':').map(Number);
+      return min + (seg / 60);
     }
 
     function ehPartidaSolo(partida) {
@@ -725,11 +781,21 @@
           vitorias5x5: 0,
           jogosX1: 0,
           vitoriasX1: 0,
+          jogosAram: 0,
+          vitoriasAram: 0,
+          kAram: 0,
+          dAram: 0,
+          aAram: 0,
+          danoAram: 0,
+          minutosAram: 0,
+          kpSomaAram: 0,
+          firstBloodsAram: 0,
           rotas: {},
           rotas5x5: {},
           campeoes: {},
           campeoes5x5: {},
-          campeoesX1: {}
+          campeoesX1: {},
+          campeoesAram: {}
         };
       });
 
@@ -820,6 +886,54 @@
         });
       }
 
+      if (typeof partidasAram !== "undefined" && Array.isArray(partidasAram)) {
+        partidasAram.forEach(p => {
+          const minutos = Math.max(duracaoParaMinutosAram(p.duracao), 1);
+          const lados = [
+            { time: p.timeAzul, venceu: Boolean(p.timeAzul?.venceu) },
+            { time: p.timeVermelho, venceu: Boolean(p.timeVermelho?.venceu) }
+          ];
+
+          lados.forEach(({ time, venceu }) => {
+            const jogadores = time?.jogadores || [];
+            const killsTime = jogadores.reduce((acc, j) => acc + (Number(j.k) || 0), 0);
+
+            jogadores.forEach(reg => {
+              const nick = reg.nick;
+              if (!estatisticasJogadores[nick]) return;
+
+              const est = estatisticasJogadores[nick];
+              const k = Number(reg.k) || 0;
+              const d = Number(reg.d) || 0;
+              const a = Number(reg.a) || 0;
+              const dano = Number(reg.dano) || 0;
+              const kpPartida = killsTime > 0 ? Math.min((k + a) / killsTime, 1) : 0;
+
+              est.jogosAram += 1;
+              if (venceu) est.vitoriasAram += 1;
+              est.kAram += k;
+              est.dAram += d;
+              est.aAram += a;
+              est.danoAram += dano;
+              est.minutosAram += minutos;
+              est.kpSomaAram += kpPartida;
+              if (reg.firstBlood) est.firstBloodsAram += 1;
+
+              if (reg.campeao) {
+                if (!est.campeoesAram[reg.campeao]) {
+                  est.campeoesAram[reg.campeao] = { picks: 0, vitorias: 0, k: 0, d: 0, a: 0 };
+                }
+                est.campeoesAram[reg.campeao].picks += 1;
+                if (venceu) est.campeoesAram[reg.campeao].vitorias += 1;
+                est.campeoesAram[reg.campeao].k += k;
+                est.campeoesAram[reg.campeao].d += d;
+                est.campeoesAram[reg.campeao].a += a;
+              }
+            });
+          });
+        });
+      }
+
       return { estatisticasJogadores, mapaLanes, recordesUnicosLane };
     }
 
@@ -840,6 +954,7 @@
 
         const wr5x5 = est.jogos5x5 > 0 ? `${Math.round((est.vitorias5x5 / est.jogos5x5) * 100)}%` : "-";
         const wrX1 = est.jogosX1 > 0 ? `${Math.round((est.vitoriasX1 / est.jogosX1) * 100)}%` : "-";
+        const wrAram = est.jogosAram > 0 ? `${Math.round((est.vitoriasAram / est.jogosAram) * 100)}%` : "-";
 
         let roleFavorita = "SEM JOGOS";
         let rotas5x5Jogadas = [];
@@ -851,11 +966,14 @@
           rotas5x5Jogadas = entradasRotas5x5.map(e => e[0]);
         } else if (est.jogosX1 > 0) {
           roleFavorita = "APENAS X1";
+        } else if (est.jogosAram > 0) {
+          roleFavorita = "ARAM";
         }
 
         const campeaoFavorito = calcularCampeaoFavorito(est.campeoes);
         const fav5x5 = calcularCampeaoFavorito(est.campeoes5x5);
         const favX1 = calcularCampeaoFavorito(est.campeoesX1);
+        const favAram = calcularCampeaoFavorito(est.campeoesAram);
 
         return {
           nick,
@@ -867,11 +985,14 @@
           wr5x5,
           jogosX1: est.jogosX1,
           wrX1,
+          jogosAram: est.jogosAram,
+          wrAram,
           roleFavorita,
           rotas5x5Jogadas,
           campeaoFavorito,
           fav5x5,
           favX1,
+          favAram,
           foto: `${nick.toLowerCase()}.png`
         };
       });
@@ -879,8 +1000,9 @@
       const filtrados = jogadoresProcessados.filter(j => {
         const bateRota =
           rotaSelecionada === "TODOS" ||
-          (rotaSelecionada === "SEM JOGOS" && j.jogos === 0) ||
+          (rotaSelecionada === "SEM JOGOS" && j.jogos === 0 && j.jogosAram === 0) ||
           (rotaSelecionada === "SOLO" && j.jogosX1 > 0) ||
+          (rotaSelecionada === "ARAM" && j.jogosAram > 0) ||
           j.rotas5x5Jogadas.includes(rotaSelecionada);
         const bateNome = j.nick.toLowerCase().includes(termoBusca.toLowerCase());
         return bateRota && bateNome;
@@ -928,6 +1050,10 @@
               <div class="mode-box">
                 <span class="mode-tag">X1 · ${jogador.jogosX1}J (${jogador.wrX1})</span>
                 <span class="mode-val" title="Favorito X1">${jogador.favX1}</span>
+              </div>
+              <div class="mode-box aram-box">
+                <span class="mode-tag">ARAM · ${jogador.jogosAram}J (${jogador.wrAram})</span>
+                <span class="mode-val" title="Favorito ARAM">${jogador.favAram}</span>
               </div>
             </div>
 
@@ -1050,6 +1176,97 @@
       }).join('');
     }
 
+    function renderizarAramJogadores() {
+      const container = document.getElementById('grid-aram-jogadores');
+      if (!container) return;
+      const { estatisticasJogadores } = analisarDadosTorneio();
+
+      const listaAram = Object.values(estatisticasJogadores)
+        .filter(j => j.jogosAram > 0)
+        .map(j => {
+          const wr = Math.round((j.vitoriasAram / j.jogosAram) * 100);
+          const kda = j.dAram > 0 ? (j.kAram + j.aAram) / j.dAram : (j.kAram + j.aAram);
+          const kp = Math.round((j.kpSomaAram / j.jogosAram) * 100);
+          const danoMin = j.minutosAram > 0 ? Math.round(j.danoAram / j.minutosAram) : 0;
+          return { ...j, wr, kda, kp, danoMin };
+        })
+        .sort((a, b) => b.jogosAram - a.jogosAram || b.kda - a.kda);
+
+      if (!listaAram.length) {
+        container.innerHTML = `<div class="lane-card aram-card"><div class="lane-card-header"><span class="lane-title">ARAM</span></div><p style="padding: 18px; color: var(--text-muted);">Nenhum registro de ARAM ainda.</p></div>`;
+        return;
+      }
+
+      const maisJogou = listaAram[0];
+      const maiorDano = [...listaAram].sort((a, b) => b.danoMin - a.danoMin)[0];
+      const maisFb = [...listaAram].sort((a, b) => b.firstBloodsAram - a.firstBloodsAram || b.jogosAram - a.jogosAram)[0];
+      const totalAparicoes = listaAram.reduce((acc, j) => acc + j.jogosAram, 0);
+
+      const linhas = listaAram.map(j => {
+        const foto = `${j.nick.toLowerCase()}.png`;
+        return `
+          <tr>
+            <td>
+              <div class="lane-player-cell">
+                <img src="${foto}" alt="${j.nick}" onerror="this.style.display='none'">
+                <span>${j.nick}</span>
+              </div>
+            </td>
+            <td class="num">${j.jogosAram}</td>
+            <td class="num">${j.wr}%</td>
+            <td class="num" style="color: var(--cyan); font-weight: 700;">${j.kda.toFixed(2)}</td>
+            <td class="num">${j.kp}%</td>
+            <td class="num">${j.danoMin}</td>
+            <td class="num">${j.firstBloodsAram}</td>
+          </tr>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <article class="lane-card aram-card" style="grid-column: 1 / -1;">
+          <div class="lane-card-header">
+            <span class="lane-title">Howling Abyss · Resumo Individual</span>
+            <span class="lane-badge">${totalAparicoes} aparições</span>
+          </div>
+
+          <div class="lane-highlights">
+            <div class="lane-highlight-box">
+              <span class="lane-highlight-label">Mais Jogou ARAM</span>
+              <span class="lane-highlight-val">${maisJogou.nick}</span>
+              <span class="lane-highlight-sub">${maisJogou.jogosAram} jogo(s)</span>
+            </div>
+            <div class="lane-highlight-box">
+              <span class="lane-highlight-label">Maior Dano / Min</span>
+              <span class="lane-highlight-val">${maiorDano.nick}</span>
+              <span class="lane-highlight-sub">${maiorDano.danoMin} dano/min</span>
+            </div>
+            <div class="lane-highlight-box">
+              <span class="lane-highlight-label">Mais First Bloods</span>
+              <span class="lane-highlight-val">${maisFb.nick}</span>
+              <span class="lane-highlight-sub">${maisFb.firstBloodsAram} FB(s)</span>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="lane-table">
+              <thead>
+                <tr>
+                  <th>Jogador</th>
+                  <th class="num">Jogos</th>
+                  <th class="num">WR%</th>
+                  <th class="num">KDA</th>
+                  <th class="num">KP%</th>
+                  <th class="num">Dano/Min</th>
+                  <th class="num">FBs</th>
+                </tr>
+              </thead>
+              <tbody>${linhas}</tbody>
+            </table>
+          </div>
+        </article>
+      `;
+    }
+
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -1067,6 +1284,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       renderizarJogadores();
       renderizarLanes();
+      renderizarAramJogadores();
     });
   </script>
 </body>

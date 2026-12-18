@@ -19,13 +19,14 @@
       --primary-hover: #ff3338;
       --gold: #f59e0b;
       --green: #10b981;
+      --cyan: #06b6d4;
       --red-side: #ef4444;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
       --border: #2a2e37;
     }
 
-    * {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -199,6 +200,11 @@
       color: var(--gold);
     }
 
+    .badge.cyan {
+      background-color: rgba(6, 182, 212, 0.15);
+      color: var(--cyan);
+    }
+
     /* MAIN CONTAINER */
     main {
       max-width: 1200px;
@@ -294,10 +300,10 @@
       font-weight: 600;
     }
 
-    /* BLOCOS LADO A LADO 5x5 vs X1 */
+    /* BLOCOS 5x5 vs X1 vs ARAM */
     .split-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 20px;
     }
 
@@ -332,6 +338,11 @@
       border-radius: 4px;
       background-color: rgba(230, 36, 41, 0.15);
       color: var(--primary);
+    }
+
+    .mode-panel-tag.cyan {
+      background-color: rgba(6, 182, 212, 0.15);
+      color: var(--cyan);
     }
 
     .mode-panel-body {
@@ -375,7 +386,7 @@
 
     .player-match-row {
       display: grid;
-      grid-template-columns: 125px 150px 1fr 150px 105px;
+      grid-template-columns: 135px 160px 1fr 165px 115px;
       align-items: center;
       padding: 16px 20px;
       border-bottom: 1px solid var(--border);
@@ -419,6 +430,11 @@
       color: var(--text-muted);
     }
 
+    .mode-pill.aram {
+      background-color: rgba(6, 182, 212, 0.16);
+      color: var(--cyan);
+    }
+
     .match-champion {
       font-weight: 700;
       font-size: 0.95rem;
@@ -459,6 +475,16 @@
     .match-link-btn a:hover {
       background-color: var(--primary);
       color: #fff;
+    }
+
+    .match-link-btn a.aram-link {
+      color: var(--cyan);
+      background-color: rgba(6, 182, 212, 0.14);
+    }
+
+    .match-link-btn a.aram-link:hover {
+      background-color: var(--cyan);
+      color: #0b0c0e;
     }
 
     /* FOOTER */
@@ -507,6 +533,7 @@
           <li><a href="partidas.html">Partidas</a></li>
           <li><a href="draft.html">Draft</a></li>
           <li><a href="estatisticas.html">Estatísticas</a></li>
+          <li><a href="roleta.html">Roleta</a></li>
           <li><a href="clipes.html">Clipes</a></li>
           <li><a href="hall-of-nissinha.html" class="hall-link">Hall of Nissinha</a></li>
         </ul>
@@ -535,12 +562,12 @@
       </div>
     </section>
 
-    <!-- SEPARAÇÃO 5x5 vs X1 -->
+    <!-- SEPARAÇÃO 5x5 vs X1 vs ARAM -->
     <section>
       <div class="section-header">
-        <h2>Comparativo 5x5 & X1</h2>
+        <h2>Comparativo 5x5, X1 & ARAM</h2>
       </div>
-      <div class="split-grid" id="split-5x5-x1">
+      <div class="split-grid" id="split-modos">
         <!-- Preenchido via JavaScript -->
       </div>
     </section>
@@ -552,6 +579,7 @@
         <div class="mode-tabs" id="abas-partidas">
           <button class="mode-tab-btn active" data-modo="5X5">5x5</button>
           <button class="mode-tab-btn" data-modo="X1">X1</button>
+          <button class="mode-tab-btn" data-modo="ARAM">ARAM</button>
           <button class="mode-tab-btn" data-modo="TODAS">Todas</button>
         </div>
       </div>
@@ -566,6 +594,7 @@
   </footer>
 
   <script src="dados-partidas.js"></script>
+  <script src="dados-aram.js"></script>
   <script>
     let modoPartidasAtual = "5X5";
     let partidasJogadorCache = [];
@@ -669,11 +698,16 @@
 
       histContainer.innerHTML = filtradas.map(m => {
         const kdaPartida = m.d > 0 ? ((m.k + m.a) / m.d).toFixed(2) : (m.k + m.a).toFixed(2);
+        const isAram = m.modo === "ARAM";
+        const href = isAram
+          ? `detalhes-partida.html?id=${encodeURIComponent(m.idPartida)}&tipo=aram`
+          : `detalhes-partida.html?id=${encodeURIComponent(m.idPartida)}`;
+
         return `
           <div class="player-match-row">
             <div>
               <span class="match-result-tag ${m.venceu ? 'win' : 'loss'}">${m.venceu ? 'Vitória' : 'Derrota'}</span>
-              <span class="mode-pill">${m.modo}</span>
+              <span class="mode-pill ${isAram ? 'aram' : ''}">${m.modo}</span>
               <div style="font-size: 0.78rem; color: var(--text-muted);">${m.data}</div>
             </div>
             <div>
@@ -685,7 +719,7 @@
             </div>
             <div class="match-date">${m.titulo}</div>
             <div class="match-link-btn">
-              <a href="detalhes-partida.html?id=${m.idPartida}">Ver Jogo</a>
+              <a href="${href}" class="${isAram ? 'aram-link' : ''}">Ver Jogo</a>
             </div>
           </div>
         `;
@@ -696,7 +730,7 @@
       const params = new URLSearchParams(window.location.search);
       const nickParam = params.get('nick');
 
-      if (!nickParam || typeof partidas === 'undefined') {
+      if (!nickParam || (typeof partidas === 'undefined' && typeof partidasAram === 'undefined')) {
         document.getElementById('perfil-card').innerHTML = `<p>Jogador não encontrado.</p>`;
         return;
       }
@@ -704,42 +738,78 @@
       const nickLimpo = decodeURIComponent(nickParam);
       partidasJogadorCache = [];
 
-      partidas.forEach(p => {
-        const isX1 = ehPartidaX1(p);
-        const lados = [
-          { time: p.timeAzul, nomeTime: p.timeAzul.nome, venceu: p.timeAzul.venceu },
-          { time: p.timeVermelho, nomeTime: p.timeVermelho.nome, venceu: p.timeVermelho.venceu }
-        ];
+      if (Array.isArray(partidas)) {
+        partidas.forEach(p => {
+          const isX1 = ehPartidaX1(p);
+          const lados = [
+            { time: p.timeAzul, nomeTime: p.timeAzul.nome, venceu: p.timeAzul.venceu },
+            { time: p.timeVermelho, nomeTime: p.timeVermelho.nome, venceu: p.timeVermelho.venceu }
+          ];
 
-        lados.forEach(l => {
-          const reg = l.time.jogadores.find(j => j.nick.toLowerCase() === nickLimpo.toLowerCase());
-          if (reg) {
-            partidasJogadorCache.push({
-              idPartida: p.id,
-              titulo: p.titulo,
-              data: p.data,
-              campeao: reg.campeao,
-              k: reg.k,
-              d: reg.d,
-              a: reg.a,
-              venceu: l.venceu,
-              time: l.nomeTime,
-              rota: isX1 ? "SOLO" : reg.rota,
-              modo: isX1 ? "X1" : "5X5"
-            });
-          }
+          lados.forEach(l => {
+            const reg = l.time?.jogadores?.find(j => j.nick.toLowerCase() === nickLimpo.toLowerCase());
+            if (reg) {
+              partidasJogadorCache.push({
+                idPartida: p.id,
+                titulo: p.titulo,
+                data: p.data,
+                campeao: reg.campeao,
+                k: reg.k || 0,
+                d: reg.d || 0,
+                a: reg.a || 0,
+                venceu: Boolean(l.venceu),
+                time: l.nomeTime,
+                rota: isX1 ? "SOLO" : (reg.rota || "N/A"),
+                modo: isX1 ? "X1" : "5X5"
+              });
+            }
+          });
         });
-      });
+      }
+
+      if (Array.isArray(partidasAram)) {
+        partidasAram.forEach(p => {
+          const lados = [
+            { time: p.timeAzul, nomeTime: p.timeAzul?.nome || "Time Azul", venceu: p.timeAzul?.venceu },
+            { time: p.timeVermelho, nomeTime: p.timeVermelho?.nome || "Time Vermelho", venceu: p.timeVermelho?.venceu }
+          ];
+
+          lados.forEach(l => {
+            const reg = l.time?.jogadores?.find(j => j.nick.toLowerCase() === nickLimpo.toLowerCase());
+            if (reg) {
+              partidasJogadorCache.push({
+                idPartida: p.id,
+                titulo: p.titulo,
+                data: p.data,
+                campeao: reg.campeao,
+                k: reg.k || 0,
+                d: reg.d || 0,
+                a: reg.a || 0,
+                venceu: Boolean(l.venceu),
+                time: l.nomeTime,
+                rota: "ARAM",
+                modo: "ARAM"
+              });
+            }
+          });
+        });
+      }
 
       const geral = resumirBloco(partidasJogadorCache);
       const stats5x5 = resumirBloco(partidasJogadorCache.filter(m => m.modo === "5X5"));
       const statsX1 = resumirBloco(partidasJogadorCache.filter(m => m.modo === "X1"));
+      const statsAram = resumirBloco(partidasJogadorCache.filter(m => m.modo === "ARAM"));
 
-      if (stats5x5.jogos === 0 && statsX1.jogos > 0) {
-        modoPartidasAtual = "X1";
-      } else {
+      if (stats5x5.jogos > 0) {
         modoPartidasAtual = "5X5";
+      } else if (statsX1.jogos > 0) {
+        modoPartidasAtual = "X1";
+      } else if (statsAram.jogos > 0) {
+        modoPartidasAtual = "ARAM";
+      } else {
+        modoPartidasAtual = "TODAS";
       }
+
       document.querySelectorAll('.mode-tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.modo === modoPartidasAtual);
       });
@@ -756,6 +826,7 @@
           <div class="profile-meta">
             <span class="badge">Partidas: ${geral.jogos}</span>
             <span class="badge">Winrate: ${geral.wr}%</span>
+            <span class="badge cyan">ARAM: ${statsAram.jogos} (${statsAram.wr}%)</span>
             <span class="badge gold">${favTextoTopo}</span>
           </div>
         </div>
@@ -765,17 +836,17 @@
         <div class="stat-box">
           <div class="stat-box-label">Partidas Disputadas</div>
           <div class="stat-box-val">${geral.jogos}</div>
-          <div class="stat-box-sub">${stats5x5.jogos} em 5x5 · ${statsX1.jogos} em X1</div>
+          <div class="stat-box-sub">${stats5x5.jogos} 5x5 · ${statsX1.jogos} X1 · ${statsAram.jogos} ARAM</div>
         </div>
         <div class="stat-box">
           <div class="stat-box-label">Taxa de Vitórias (Winrate)</div>
           <div class="stat-box-val" style="color: ${geral.wr >= 50 ? 'var(--green)' : 'var(--red-side)'};">${geral.wr}%</div>
-          <div class="stat-box-sub">${stats5x5.wr}% 5x5 · ${statsX1.wr}% X1</div>
+          <div class="stat-box-sub">${stats5x5.wr}% 5x5 · ${statsX1.wr}% X1 · ${statsAram.wr}% ARAM</div>
         </div>
         <div class="stat-box">
           <div class="stat-box-label">KDA Médio</div>
           <div class="stat-box-val" style="color: var(--primary);">${geral.kda}</div>
-          <div class="stat-box-sub">${stats5x5.kda} 5x5 · ${statsX1.kda} X1</div>
+          <div class="stat-box-sub">${stats5x5.kda} 5x5 · ${statsX1.kda} X1 · ${statsAram.kda} ARAM</div>
         </div>
         <div class="stat-box">
           <div class="stat-box-label">Média K / D / A</div>
@@ -785,7 +856,7 @@
         </div>
       `;
 
-      document.getElementById('split-5x5-x1').innerHTML = `
+      document.getElementById('split-modos').innerHTML = `
         <article class="mode-panel">
           <div class="mode-panel-header">
             <h3>Modo 5x5</h3>
@@ -824,6 +895,27 @@
             <div class="mini-stat" style="grid-column: 1 / -1;">
               <span class="mini-label">Campeão Favorito (X1)</span>
               <span class="mini-val" style="color: var(--gold);">${statsX1.fav}</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="mode-panel">
+          <div class="mode-panel-header">
+            <h3>Modo ARAM</h3>
+            <span class="mode-panel-tag cyan">${statsAram.jogos} jogo(s)</span>
+          </div>
+          <div class="mode-panel-body">
+            <div class="mini-stat">
+              <span class="mini-label">Winrate ARAM</span>
+              <span class="mini-val" style="color: ${statsAram.wr >= 50 ? 'var(--green)' : 'var(--text-main)'};">${statsAram.wr}%</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">KDA ARAM</span>
+              <span class="mini-val" style="color: var(--cyan);">${statsAram.kda}</span>
+            </div>
+            <div class="mini-stat" style="grid-column: 1 / -1;">
+              <span class="mini-label">Campeão Favorito (ARAM)</span>
+              <span class="mini-val" style="color: var(--gold);">${statsAram.fav}</span>
             </div>
           </div>
         </article>

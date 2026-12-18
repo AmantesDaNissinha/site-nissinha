@@ -118,11 +118,11 @@ const partidas = [
       abatesTotais: 0,
       venceu: true,
       jogadores: [
-        { nick: "Jotaeme",  rota: "TOP",    campeao: "Gnar",     k: 4,  d: 6,  a: 5,  cs: 179, visao: 21 },
-        { nick: "Kall",     rota: "JUNGLE", campeao: "Naafiri",  k: 8,  d: 6,  a: 5,  cs: 139, visao: 23 },
-        { nick: "Igor",     rota: "MID",    campeao: "Yasuo",    k: 5,  d: 5,  a: 12, cs: 173, visao: 24 },
-        { nick: "Chico",    rota: "ADC",    campeao: "Lucian",   k: 8,  d: 5,  a: 3,  cs: 162, visao: 32 },
-        { nick: "Complete", rota: "SUP",    campeao: "Karma",    k: 9,  d: 6,  a: 13, cs: 8,   visao: 66 }
+        { nick: "Jotaeme",  rota: "TOP",    campeao: "Gnar",      k: 4, d: 6, a: 5,  cs: 179, visao: 21 },
+        { nick: "Kall",     rota: "JUNGLE", campeao: "Naafiri",   k: 8, d: 6, a: 5,  cs: 139, visao: 23 },
+        { nick: "Igor",     rota: "MID",    campeao: "Yasuo",     k: 5, d: 5, a: 12, cs: 173, visao: 24 },
+        { nick: "Chico",    rota: "ADC",    campeao: "Lucian",    k: 8, d: 5, a: 3,  cs: 162, visao: 32 },
+        { nick: "Complete", rota: "SUP",    campeao: "Karma",     k: 9, d: 6, a: 13, cs: 8,   visao: 66 }
       ]
     },
     timeVermelho: {
@@ -131,11 +131,11 @@ const partidas = [
       abatesTotais: 0,
       venceu: false,
       jogadores: [
-        { nick: "Ryan",     rota: "TOP",    campeao: "Aatrox",   k: 4,  d: 5,  a: 1,  cs: 166, visao: 17 },
-        { nick: "Galado",   rota: "JUNGLE", campeao: "Viego",    k: 9,  d: 6,  a: 8,  cs: 152, visao: 10 },
-        { nick: "Deimos",   rota: "MID",    campeao: "Irelia",   k: 7,  d: 8,  a: 3,  cs: 188, visao: 17 },
-        { nick: "Complete", rota: "ADC",    campeao: "Ezreal",   k: 7,  d: 7,  a: 6,  cs: 162, visao: 20 },
-        { nick: "Leuxz",    rota: "SUP",    campeao: "Blitzcrank",k: 1, d: 8,  a: 8,  cs: 10,  visao: 28 }
+        { nick: "Ryan",     rota: "TOP",    campeao: "Aatrox",     k: 4, d: 5, a: 1, cs: 166, visao: 17 },
+        { nick: "Galado",   rota: "JUNGLE", campeao: "Viego",      k: 9, d: 6, a: 8, cs: 152, visao: 10 },
+        { nick: "Deimos",   rota: "MID",    campeao: "Irelia",     k: 7, d: 8, a: 3, cs: 188, visao: 17 },
+        { nick: "Complete", rota: "ADC",    campeao: "Ezreal",     k: 7, d: 7, a: 6, cs: 162, visao: 20 },
+        { nick: "Leuxz",    rota: "SUP",    campeao: "Blitzcrank", k: 1, d: 8, a: 8, cs: 10,  visao: 28 }
       ]
     }
   },
@@ -153,11 +153,11 @@ const partidas = [
       abatesTotais: 0,
       venceu: false,
       jogadores: [
-        { nick: "Kall",     rota: "TOP",    campeao: "Warwick",  k: 2,  d: 2,  a: 2,  cs: 179, visao: 20 },
-        { nick: "Complete", rota: "JUNGLE", campeao: "Vi",       k: 4,  d: 7,  a: 6,  cs: 139, visao: 25 },
-        { nick: "Chico",    rota: "MID",    campeao: "Lissandra",k: 4,  d: 5,  a: 3,  cs: 214, visao: 19 },
-        { nick: "Jotaeme",  rota: "ADC",    campeao: "Samira",   k: 5,  d: 7,  a: 6,  cs: 226, visao: 22 },
-        { nick: "Igor",     rota: "SUP",    campeao: "Nautilus", k: 0,  d: 8,  a: 12, cs: 21,  visao: 59 }
+        { nick: "Kall",     rota: "TOP",    campeao: "Warwick",   k: 2, d: 2, a: 2,  cs: 179, visao: 20 },
+        { nick: "Complete", rota: "JUNGLE", campeao: "Vi",        k: 4, d: 7, a: 6,  cs: 139, visao: 25 },
+        { nick: "Chico",    rota: "MID",    campeao: "Lissandra", k: 4, d: 5, a: 3,  cs: 214, visao: 19 },
+        { nick: "Jotaeme",  rota: "ADC",    campeao: "Samira",    k: 5, d: 7, a: 6,  cs: 226, visao: 22 },
+        { nick: "Igor",     rota: "SUP",    campeao: "Nautilus",  k: 0, d: 8, a: 12, cs: 21,  visao: 59 }
       ]
     },
     timeVermelho: {
@@ -166,11 +166,11 @@ const partidas = [
       abatesTotais: 0,
       venceu: true,
       jogadores: [
-        { nick: "Complete", rota: "TOP",    campeao: "Jax",      k: 13, d: 1,  a: 5,  cs: 232, visao: 22 },
-        { nick: "Leuxz",    rota: "JUNGLE", campeao: "Cho'Gath", k: 6,  d: 3,  a: 7,  cs: 159, visao: 13 },
-        { nick: "Ryan",     rota: "MID",    campeao: "Akali",    k: 5,  d: 3,  a: 7,  cs: 151, visao: 29 },
-        { nick: "Galado",   rota: "ADC",    campeao: "Ezreal",   k: 6,  d: 4,  a: 14, cs: 215, visao: 24 },
-        { nick: "Deimos",   rota: "SUP",    campeao: "Blitzcrank",k: 0, d: 4,  a: 18, cs: 36,  visao: 80 }
+        { nick: "Complete", rota: "TOP",    campeao: "Jax",        k: 13, d: 1, a: 5,  cs: 232, visao: 22 },
+        { nick: "Leuxz",    rota: "JUNGLE", campeao: "Cho'Gath",   k: 6,  d: 3, a: 7,  cs: 159, visao: 13 },
+        { nick: "Ryan",     rota: "MID",    campeao: "Akali",      k: 5,  d: 3, a: 7,  cs: 151, visao: 29 },
+        { nick: "Galado",   rota: "ADC",    campeao: "Ezreal",     k: 6,  d: 4, a: 14, cs: 215, visao: 24 },
+        { nick: "Deimos",   rota: "SUP",    campeao: "Blitzcrank", k: 0,  d: 4, a: 18, cs: 36,  visao: 80 }
       ]
     }
   },
@@ -269,11 +269,11 @@ const partidas = [
       abatesTotais: 41,
       venceu: true,
       jogadores: [
-        { nick: "Jotaeme",  rota: "TOP",    campeao: "Ambessa",   k: 12, d: 2,  a: 4,  cs: 200, visao: 25 },
-        { nick: "Kall",     rota: "JUNGLE", campeao: "Warwick",   k: 3,  d: 5,  a: 5,  cs: 152, visao: 25 },
-        { nick: "Complete", rota: "MID",    campeao: "Yone",      k: 9,  d: 5,  a: 6,  cs: 236, visao: 13 },
-        { nick: "Igor",     rota: "ADC",    campeao: "Jhin",      k: 17, d: 1,  a: 7,  cs: 170, visao: 19 },
-        { nick: "Ryan",     rota: "SUP",    campeao: "Morgana",   k: 0,  d: 4,  a: 14, cs: 0,   visao: 60 }
+        { nick: "Jotaeme",  rota: "TOP",    campeao: "Ambessa",  k: 12, d: 2, a: 4,  cs: 200, visao: 25, dano: 29605, firstBlood: false },
+        { nick: "Kall",     rota: "JUNGLE", campeao: "Warwick",  k: 3,  d: 5, a: 5,  cs: 152, visao: 25, dano: 7068,  firstBlood: false },
+        { nick: "Complete", rota: "MID",    campeao: "Yone",     k: 9,  d: 5, a: 6,  cs: 236, visao: 13, dano: 27203, firstBlood: false },
+        { nick: "Igor",     rota: "ADC",    campeao: "Jhin",     k: 17, d: 1, a: 7,  cs: 170, visao: 19, dano: 33613, firstBlood: true  },
+        { nick: "Ryan",     rota: "SUP",    campeao: "Morgana",  k: 0,  d: 4, a: 14, cs: 0,   visao: 60, dano: 11475, firstBlood: false }
       ]
     },
     timeVermelho: {
@@ -282,11 +282,11 @@ const partidas = [
       abatesTotais: 12,
       venceu: false,
       jogadores: [
-        { nick: "Complete", rota: "TOP",    campeao: "Heimerdinger", k: 2,  d: 11, a: 4,  cs: 116, visao: 15 },
-        { nick: "China",    rota: "JUNGLE", campeao: "Shyvana",      k: 6,  d: 9,  a: 5,  cs: 117, visao: 24 },
-        { nick: "Galado",   rota: "MID",    campeao: "Ahri",         k: 5,  d: 8,  a: 2,  cs: 169, visao: 12 },
-        { nick: "Chico",    rota: "ADC",    campeao: "Kai'sa",       k: 4,  d: 6,  a: 5,  cs: 200, visao: 17 },
-        { nick: "Leuxz",    rota: "SUP",    campeao: "Tahm Kench",   k: 0,  d: 7,  a: 7,  cs: 42,  visao: 34 }
+        { nick: "Complete", rota: "TOP",    campeao: "Heimerdinger", k: 2, d: 11, a: 4, cs: 116, visao: 15, dano: 15146, firstBlood: false },
+        { nick: "China",    rota: "JUNGLE", campeao: "Shyvana",      k: 6, d: 9,  a: 5, cs: 117, visao: 24, dano: 19225, firstBlood: false },
+        { nick: "Galado",   rota: "MID",    campeao: "Ahri",         k: 5, d: 8,  a: 2, cs: 169, visao: 12, dano: 19657, firstBlood: false },
+        { nick: "Chico",    rota: "ADC",    campeao: "Kai'sa",       k: 4, d: 6,  a: 5, cs: 200, visao: 17, dano: 12508, firstBlood: false },
+        { nick: "Leuxz",    rota: "SUP",    campeao: "Tahm Kench",   k: 0, d: 7,  a: 7, cs: 42,  visao: 34, dano: 4458,  firstBlood: false }
       ]
     }
   },
@@ -304,11 +304,11 @@ const partidas = [
       abatesTotais: 43,
       venceu: true,
       jogadores: [
-        { nick: "Igor",     rota: "TOP",    campeao: "Yasuo",    k: 11, d: 8,  a: 10, cs: 205, visao: 45 },
-        { nick: "Galado",   rota: "JUNGLE", campeao: "Viego",    k: 14, d: 6,  a: 7,  cs: 258, visao: 33 },
-        { nick: "China",    rota: "MID",    campeao: "Sylas",    k: 3,  d: 8,  a: 13, cs: 135, visao: 23 },
-        { nick: "Jotaeme",  rota: "ADC",    campeao: "Samira",   k: 15, d: 6,  a: 12, cs: 296, visao: 44 },
-        { nick: "Leuxz",    rota: "SUP",    campeao: "Nautilus", k: 3,  d: 7,  a: 19, cs: 28,  visao: 53 }
+        { nick: "Igor",     rota: "TOP",    campeao: "Yasuo",    k: 11, d: 8, a: 10, cs: 205, visao: 45, dano: 29819, firstBlood: false },
+        { nick: "Galado",   rota: "JUNGLE", campeao: "Viego",    k: 14, d: 6, a: 7,  cs: 258, visao: 33, dano: 39458, firstBlood: false },
+        { nick: "China",    rota: "MID",    campeao: "Sylas",    k: 3,  d: 8, a: 13, cs: 135, visao: 23, dano: 23767, firstBlood: false },
+        { nick: "Jotaeme",  rota: "ADC",    campeao: "Samira",   k: 15, d: 6, a: 12, cs: 296, visao: 44, dano: 53978, firstBlood: false },
+        { nick: "Leuxz",    rota: "SUP",    campeao: "Nautilus", k: 3,  d: 7, a: 19, cs: 28,  visao: 53, dano: 11345, firstBlood: false }
       ]
     },
     timeVermelho: {
@@ -317,11 +317,11 @@ const partidas = [
       abatesTotais: 28,
       venceu: false,
       jogadores: [
-        { nick: "Complete", rota: "TOP",    campeao: "Ezreal",     k: 10, d: 9,  a: 10, cs: 272, visao: 39 },
-        { nick: "Ryan",     rota: "JUNGLE", campeao: "Kayn",       k: 7,  d: 9,  a: 10, cs: 181, visao: 36 },
-        { nick: "Deimos",   rota: "MID",    campeao: "Locke",      k: 11, d: 12, a: 5,  cs: 158, visao: 30 },
-        { nick: "Chico",    rota: "ADC",    campeao: "Lucian",     k: 7,  d: 6,  a: 9,  cs: 223, visao: 28 },
-        { nick: "Kall",     rota: "SUP",    campeao: "Seraphine",  k: 0,  d: 10, a: 18, cs: 21,  visao: 78 }
+        { nick: "Complete", rota: "TOP",    campeao: "Ezreal",    k: 10, d: 9,  a: 10, cs: 272, visao: 39, dano: 60026, firstBlood: false },
+        { nick: "Ryan",     rota: "JUNGLE", campeao: "Kayn",      k: 7,  d: 9,  a: 10, cs: 181, visao: 36, dano: 24961, firstBlood: false },
+        { nick: "Deimos",   rota: "MID",    campeao: "Locke",     k: 11, d: 12, a: 5,  cs: 158, visao: 30, dano: 28166, firstBlood: false },
+        { nick: "Chico",    rota: "ADC",    campeao: "Lucian",    k: 7,  d: 6,  a: 9,  cs: 223, visao: 28, dano: 22298, firstBlood: true  },
+        { nick: "Kall",     rota: "SUP",    campeao: "Seraphine", k: 0,  d: 10, a: 18, cs: 21,  visao: 78, dano: 5626,  firstBlood: false }
       ]
     }
   },
@@ -339,11 +339,11 @@ const partidas = [
       abatesTotais: 38,
       venceu: true,
       jogadores: [
-        { nick: "Chico",    rota: "TOP",    campeao: "Pantheon",   k: 3,  d: 2,  a: 5,  cs: 236, visao: 14 },
-        { nick: "Pancada",  rota: "JUNGLE", campeao: "Ivern",      k: 1,  d: 1,  a: 12, cs: 115, visao: 14 },
-        { nick: "Deimos",   rota: "MID",    campeao: "LeBlanc",    k: 10, d: 2,  a: 6,  cs: 102, visao: 16 },
-        { nick: "Jotaeme",  rota: "ADC",    campeao: "Yunara",     k: 21, d: 1,  a: 7,  cs: 236, visao: 12 },
-        { nick: "Kall",     rota: "SUP",    campeao: "Yuumi",      k: 3,  d: 0,  a: 26, cs: 13,  visao: 19 }
+        { nick: "Chico",    rota: "TOP",    campeao: "Pantheon", k: 3,  d: 2, a: 5,  cs: 236, visao: 14, dano: 9778,  firstBlood: false },
+        { nick: "Pancada",  rota: "JUNGLE", campeao: "Ivern",    k: 1,  d: 1, a: 12, cs: 115, visao: 14, dano: 2121,  firstBlood: false },
+        { nick: "Deimos",   rota: "MID",    campeao: "LeBlanc",  k: 10, d: 2, a: 6,  cs: 102, visao: 16, dano: 18003, firstBlood: false },
+        { nick: "Jotaeme",  rota: "ADC",    campeao: "Yunara",   k: 21, d: 1, a: 7,  cs: 236, visao: 12, dano: 39293, firstBlood: true  },
+        { nick: "Kall",     rota: "SUP",    campeao: "Yuumi",    k: 3,  d: 0, a: 26, cs: 13,  visao: 19, dano: 5344,  firstBlood: false }
       ]
     },
     timeVermelho: {
@@ -352,11 +352,11 @@ const partidas = [
       abatesTotais: 5,
       venceu: false,
       jogadores: [
-        { nick: "China",    rota: "TOP",    campeao: "Gangplank",  k: 1,  d: 5,  a: 1,  cs: 99,  visao: 12 },
-        { nick: "Galado",   rota: "JUNGLE", campeao: "Briar",      k: 2,  d: 10, a: 2,  cs: 96,  visao: 14 },
-        { nick: "Igor",     rota: "MID",    campeao: "Galio",      k: 2,  d: 5,  a: 2,  cs: 93,  visao: 12 },
-        { nick: "Ryan",     rota: "ADC",    campeao: "Aurelion Sol",k: 0, d: 11, a: 1,  cs: 99,  visao: 8  },
-        { nick: "Leuxz",    rota: "SUP",    campeao: "Cho'Gath",   k: 0,  d: 7,  a: 0,  cs: 17,  visao: 10 }
+        { nick: "China",    rota: "TOP",    campeao: "Gangplank",    k: 1, d: 5,  a: 1, cs: 99, visao: 12, dano: 11446, firstBlood: false },
+        { nick: "Galado",   rota: "JUNGLE", campeao: "Briar",        k: 2, d: 10, a: 2, cs: 96, visao: 14, dano: 8601,  firstBlood: false },
+        { nick: "Igor",     rota: "MID",    campeao: "Galio",        k: 2, d: 5,  a: 2, cs: 93, visao: 12, dano: 7358,  firstBlood: false },
+        { nick: "Ryan",     rota: "ADC",    campeao: "Aurelion Sol", k: 0, d: 11, a: 1, cs: 99, visao: 8,  dano: 4304,  firstBlood: false },
+        { nick: "Leuxz",    rota: "SUP",    campeao: "Cho'Gath",     k: 0, d: 7,  a: 0, cs: 17, visao: 10, dano: 1114,  firstBlood: false }
       ]
     }
   },
@@ -374,11 +374,11 @@ const partidas = [
       abatesTotais: 40,
       venceu: true,
       jogadores: [
-        { nick: "Galado",   rota: "TOP",    campeao: "Vayne",    k: 15, d: 8,  a: 1,  cs: 318, visao: 31 },
-        { nick: "Complete", rota: "JUNGLE", campeao: "Viego",    k: 10, d: 7,  a: 11, cs: 228, visao: 16 },
-        { nick: "China",    rota: "MID",    campeao: "Ryze",     k: 3,  d: 10, a: 5,  cs: 251, visao: 34 },
-        { nick: "Complete", rota: "ADC",    campeao: "Kai'sa",   k: 12, d: 6,  a: 13, cs: 343, visao: 59 },
-        { nick: "Kall",     rota: "SUP",    campeao: "Morgana",  k: 0,  d: 7,  a: 21, cs: 46,  visao: 77 }
+        { nick: "Galado",   rota: "TOP",    campeao: "Vayne",   k: 15, d: 8, a: 1,  cs: 318, visao: 31 },
+        { nick: "Complete", rota: "JUNGLE", campeao: "Viego",   k: 10, d: 7, a: 11, cs: 228, visao: 16 },
+        { nick: "China",    rota: "MID",    campeao: "Ryze",    k: 3,  d: 10,a: 5,  cs: 251, visao: 34 },
+        { nick: "Complete", rota: "ADC",    campeao: "Kai'sa",  k: 12, d: 6, a: 13, cs: 343, visao: 59 },
+        { nick: "Kall",     rota: "SUP",    campeao: "Morgana", k: 0,  d: 7, a: 21, cs: 46,  visao: 77 }
       ]
     },
     timeVermelho: {
@@ -814,11 +814,11 @@ const partidas = [
       abatesTotais: 38,
       venceu: true,
       jogadores: [
-        { nick: "Chico",    rota: "TOP",    campeao: "Pantheon", k: 5,  d: 2,  a: 6,  cs: 152, visao: 25 },
-        { nick: "Jotaeme",  rota: "JUNGLE", campeao: "Vi",       k: 16, d: 3,  a: 7,  cs: 195, visao: 44 },
-        { nick: "Complete", rota: "MID",    campeao: "Vladimir", k: 4,  d: 3,  a: 5,  cs: 190, visao: 16 },
-        { nick: "Igor",     rota: "ADC",    campeao: "Jhin",     k: 7,  d: 1,  a: 15, cs: 152, visao: 14 },
-        { nick: "Val",      rota: "SUP",    campeao: "Lulu",     k: 3,  d: 3,  a: 14, cs: 23,  visao: 46 }
+        { nick: "Chico",    rota: "TOP",    campeao: "Pantheon", k: 5,  d: 2, a: 6,  cs: 152, visao: 25, dano: 14960, firstBlood: false },
+        { nick: "Jotaeme",  rota: "JUNGLE", campeao: "Vi",       k: 16, d: 3, a: 7,  cs: 195, visao: 44, dano: 26272, firstBlood: false },
+        { nick: "Complete", rota: "MID",    campeao: "Vladimir", k: 4,  d: 3, a: 5,  cs: 190, visao: 16, dano: 20238, firstBlood: false },
+        { nick: "Igor",     rota: "ADC",    campeao: "Jhin",     k: 7,  d: 1, a: 15, cs: 152, visao: 14, dano: 20283, firstBlood: true  },
+        { nick: "Val",      rota: "SUP",    campeao: "Lulu",     k: 3,  d: 3, a: 14, cs: 23,  visao: 46, dano: 4131,  firstBlood: false }
       ]
     },
     timeVermelho: {
@@ -827,11 +827,11 @@ const partidas = [
       abatesTotais: 14,
       venceu: false,
       jogadores: [
-        { nick: "Complete", rota: "TOP",    campeao: "Garen",   k: 5, d: 4,  a: 0, cs: 178, visao: 26 },
-        { nick: "Kall",     rota: "JUNGLE", campeao: "Naafiri", k: 2, d: 10, a: 1, cs: 108, visao: 15 },
-        { nick: "Deimos",   rota: "MID",    campeao: "Zed",     k: 4, d: 4,  a: 1, cs: 156, visao: 15 },
-        { nick: "Galado",   rota: "ADC",    campeao: "Yurana",  k: 1, d: 10, a: 3, cs: 164, visao: 16 },
-        { nick: "Leuxz",    rota: "SUP",    campeao: "Yuumi",   k: 2, d: 7,  a: 4, cs: 0,   visao: 26 }
+        { nick: "Complete", rota: "TOP",    campeao: "Garen",  k: 5, d: 4,  a: 0, cs: 178, visao: 26, dano: 9686,  firstBlood: false },
+        { nick: "Kall",     rota: "JUNGLE", campeao: "Naafiri",k: 2, d: 10, a: 1, cs: 108, visao: 15, dano: 6305,  firstBlood: false },
+        { nick: "Deimos",   rota: "MID",    campeao: "Zed",    k: 4, d: 4,  a: 1, cs: 156, visao: 15, dano: 18947, firstBlood: false },
+        { nick: "Galado",   rota: "ADC",    campeao: "Yurana", k: 1, d: 10, a: 3, cs: 164, visao: 16, dano: 13054, firstBlood: false },
+        { nick: "Leuxz",    rota: "SUP",    campeao: "Yuumi",  k: 2, d: 7,  a: 4, cs: 0,   visao: 26, dano: 3168,  firstBlood: false }
       ]
     }
   },
@@ -849,11 +849,11 @@ const partidas = [
       abatesTotais: 17,
       venceu: false,
       jogadores: [
-        { nick: "Kall",     rota: "TOP",    campeao: "Gragas",       k: 1, d: 5, a: 8,  cs: 106, visao: 18 },
-        { nick: "Leuxz",    rota: "JUNGLE", campeao: "Cho'Gath",     k: 4, d: 8, a: 3,  cs: 118, visao: 21 },
-        { nick: "Complete", rota: "MID",    campeao: "Aurelion Sol", k: 2, d: 7, a: 5,  cs: 175, visao: 14 },
-        { nick: "Jotaeme",  rota: "ADC",    campeao: "Samira",       k: 8, d: 9, a: 4,  cs: 239, visao: 23 },
-        { nick: "Val",      rota: "SUP",    campeao: "Rell",         k: 2, d: 9, a: 13, cs: 35,  visao: 59 }
+        { nick: "Kall",     rota: "TOP",    campeao: "Gragas",       k: 1, d: 5, a: 8,  cs: 106, visao: 18, dano: 7454,  firstBlood: false },
+        { nick: "Leuxz",    rota: "JUNGLE", campeao: "Cho'Gath",     k: 4, d: 8, a: 3,  cs: 118, visao: 21, dano: 9893,  firstBlood: false },
+        { nick: "Complete", rota: "MID",    campeao: "Aurelion Sol", k: 2, d: 7, a: 5,  cs: 175, visao: 14, dano: 16052, firstBlood: false },
+        { nick: "Jotaeme",  rota: "ADC",    campeao: "Samira",       k: 8, d: 9, a: 4,  cs: 239, visao: 23, dano: 23442, firstBlood: false },
+        { nick: "Val",      rota: "SUP",    campeao: "Rell",         k: 2, d: 9, a: 13, cs: 35,  visao: 59, dano: 10646, firstBlood: false }
       ]
     },
     timeVermelho: {
@@ -862,11 +862,11 @@ const partidas = [
       abatesTotais: 38,
       venceu: true,
       jogadores: [
-        { nick: "Galado",   rota: "TOP",    campeao: "Kalista",  k: 6,  d: 5, a: 4,  cs: 231, visao: 30 },
-        { nick: "Chico",    rota: "JUNGLE", campeao: "Nocturne", k: 5,  d: 2, a: 11, cs: 192, visao: 30 },
-        { nick: "Deimos",   rota: "MID",    campeao: "Yone",     k: 10, d: 2, a: 11, cs: 235, visao: 31 },
-        { nick: "Igor",     rota: "ADC",    campeao: "Yasuo",    k: 14, d: 6, a: 12, cs: 178, visao: 21 },
-        { nick: "Complete", rota: "SUP",    campeao: "Lux",      k: 3,  d: 2, a: 22, cs: 58,  visao: 85 }
+        { nick: "Galado",   rota: "TOP",    campeao: "Kalista",  k: 6,  d: 5, a: 4,  cs: 231, visao: 30, dano: 22460, firstBlood: false },
+        { nick: "Chico",    rota: "JUNGLE", campeao: "Nocturne", k: 5,  d: 2, a: 11, cs: 192, visao: 30, dano: 11646, firstBlood: false },
+        { nick: "Deimos",   rota: "MID",    campeao: "Yone",     k: 10, d: 2, a: 11, cs: 235, visao: 31, dano: 37017, firstBlood: false },
+        { nick: "Igor",     rota: "ADC",    campeao: "Yasuo",    k: 14, d: 6, a: 12, cs: 178, visao: 21, dano: 28488, firstBlood: true  },
+        { nick: "Complete", rota: "SUP",    campeao: "Lux",      k: 3,  d: 2, a: 22, cs: 58,  visao: 85, dano: 22547, firstBlood: false }
       ]
     }
   },
@@ -884,11 +884,11 @@ const partidas = [
       abatesTotais: 42,
       venceu: true,
       jogadores: [
-        { nick: "Chico",    rota: "TOP",    campeao: "Akali", k: 8,  d: 5, a: 7,  cs: 135, visao: 41 },
-        { nick: "Carolzinha", rota: "JUNGLE", campeao: "Quinn", k: 19, d: 2, a: 11, cs: 251, visao: 35 },
-        { nick: "Jotaeme",  rota: "MID",    campeao: "Ahri",  k: 14, d: 1, a: 9,  cs: 285, visao: 51 },
-        { nick: "Igor",     rota: "ADC",    campeao: "Nilah", k: 4,  d: 3, a: 14, cs: 189, visao: 25 },
-        { nick: "Leuxz",    rota: "SUP",    campeao: "Lux",   k: 7,  d: 5, a: 8,  cs: 33,  visao: 14 }
+        { nick: "Chico",      rota: "TOP",    campeao: "Akali", k: 8,  d: 5, a: 7,  cs: 135, visao: 41, dano: 22997, firstBlood: false },
+        { nick: "Carolzinha", rota: "JUNGLE", campeao: "Quinn", k: 19, d: 2, a: 11, cs: 251, visao: 35, dano: 41245, firstBlood: true  },
+        { nick: "Jotaeme",    rota: "MID",    campeao: "Ahri",  k: 14, d: 1, a: 9,  cs: 285, visao: 51, dano: 38719, firstBlood: false },
+        { nick: "Igor",       rota: "ADC",    campeao: "Nilah", k: 4,  d: 3, a: 14, cs: 189, visao: 25, dano: 11889, firstBlood: false },
+        { nick: "Leuxz",      rota: "SUP",    campeao: "Lux",   k: 7,  d: 5, a: 8,  cs: 33,  visao: 14, dano: 10614, firstBlood: false }
       ]
     },
     timeVermelho: {
@@ -897,11 +897,11 @@ const partidas = [
       abatesTotais: 16,
       venceu: false,
       jogadores: [
-        { nick: "Galado",   rota: "TOP",    campeao: "Heimerdinger", k: 4, d: 10, a: 0, cs: 208, visao: 36 },
-        { nick: "Kall",     rota: "JUNGLE", campeao: "Evelynn",      k: 2, d: 11, a: 1, cs: 128, visao: 18 },
-        { nick: "Complete", rota: "MID",    campeao: "Jayce",        k: 5, d: 9,  a: 2, cs: 252, visao: 19 },
-        { nick: "Deimos",   rota: "ADC",    campeao: "Tristana",     k: 5, d: 12, a: 0, cs: 202, visao: 23 },
-        { nick: "Val",      rota: "SUP",    campeao: "Soraka",       k: 0, d: 10, a: 6, cs: 20,  visao: 82 }
+        { nick: "Galado",   rota: "TOP",    campeao: "Heimerdinger", k: 4, d: 10, a: 0, cs: 208, visao: 36, dano: 34455, firstBlood: false },
+        { nick: "Kall",     rota: "JUNGLE", campeao: "Evelynn",      k: 2, d: 11, a: 1, cs: 128, visao: 18, dano: 6867,  firstBlood: false },
+        { nick: "Complete", rota: "MID",    campeao: "Jayce",        k: 5, d: 9,  a: 2, cs: 252, visao: 19, dano: 32578, firstBlood: false },
+        { nick: "Deimos",   rota: "ADC",    campeao: "Tristana",     k: 5, d: 12, a: 0, cs: 202, visao: 23, dano: 25212, firstBlood: false },
+        { nick: "Val",      rota: "SUP",    campeao: "Soraka",       k: 0, d: 10, a: 6, cs: 20,  visao: 82, dano: 5790,  firstBlood: false }
       ]
     }
   },
@@ -946,11 +946,11 @@ const partidas = [
       abatesTotais: 51,
       venceu: true,
       jogadores: [
-        { nick: "Chico",    rota: "TOP",    campeao: "Rumble",  k: 11, d: 3, a: 0,  cs: 193, visao: 23 },
-        { nick: "Complete", rota: "JUNGLE", campeao: "Ivern",   k: 1,  d: 4, a: 0,  cs: 117, visao: 13 },
-        { nick: "Complete", rota: "MID",    campeao: "Galio",   k: 7,  d: 0, a: 8,  cs: 153, visao: 15 },
-        { nick: "Jotaeme",  rota: "ADC",    campeao: "Jhin",    k: 16, d: 6, a: 7,  cs: 175, visao: 24 },
-        { nick: "Ryan",     rota: "SUP",    campeao: "Morgana", k: 3,  d: 6, a: 14, cs: 33,  visao: 61 }
+        { nick: "Chico",    rota: "TOP",    campeao: "Rumble",  k: 11, d: 3, a: 0,  cs: 193, visao: 23, dano: 22681, firstBlood: false },
+        { nick: "Complete", rota: "JUNGLE", campeao: "Ivern",   k: 1,  d: 4, a: 0,  cs: 117, visao: 13, dano: 4689,  firstBlood: false },
+        { nick: "Complete", rota: "MID",    campeao: "Galio",   k: 7,  d: 0, a: 8,  cs: 153, visao: 15, dano: 20803, firstBlood: false },
+        { nick: "Jotaeme",  rota: "ADC",    campeao: "Jhin",    k: 16, d: 6, a: 7,  cs: 175, visao: 24, dano: 27953, firstBlood: true  },
+        { nick: "Ryan",     rota: "SUP",    campeao: "Morgana", k: 3,  d: 6, a: 14, cs: 33,  visao: 61, dano: 11022, firstBlood: false }
       ]
     },
     timeVermelho: {
@@ -959,11 +959,11 @@ const partidas = [
       abatesTotais: 18,
       venceu: false,
       jogadores: [
-        { nick: "Matheus",  rota: "TOP",    campeao: "Malphite", k: 0, d: 9, a: 3, cs: 131, visao: 23 },
-        { nick: "Kall",     rota: "JUNGLE", campeao: "Naafiri",  k: 8, d: 7, a: 4, cs: 142, visao: 27 },
-        { nick: "Deimos",   rota: "MID",    campeao: "Ezreal",   k: 7, d: 5, a: 2, cs: 124, visao: 24 },
-        { nick: "Igor",     rota: "ADC",    campeao: "Yone",     k: 1, d: 8, a: 6, cs: 141, visao: 20 },
-        { nick: "Complete", rota: "SUP",    campeao: "Milio",    k: 2, d: 9, a: 7, cs: 25,  visao: 56 }
+        { nick: "Matheus",  rota: "TOP",    campeao: "Malphite", k: 0, d: 9, a: 3, cs: 131, visao: 23, dano: 5732,  firstBlood: false },
+        { nick: "Kall",     rota: "JUNGLE", campeao: "Naafiri",  k: 8, d: 7, a: 4, cs: 142, visao: 27, dano: 12436, firstBlood: false },
+        { nick: "Deimos",   rota: "MID",    campeao: "Ezreal",   k: 7, d: 5, a: 2, cs: 124, visao: 24, dano: 23414, firstBlood: false },
+        { nick: "Igor",     rota: "ADC",    campeao: "Yone",     k: 1, d: 8, a: 6, cs: 141, visao: 20, dano: 10970, firstBlood: false },
+        { nick: "Complete", rota: "SUP",    campeao: "Milio",    k: 2, d: 9, a: 7, cs: 25,  visao: 56, dano: 3780,  firstBlood: false }
       ]
     }
   },
@@ -981,11 +981,11 @@ const partidas = [
       abatesTotais: 34,
       venceu: true,
       jogadores: [
-        { nick: "Complete", rota: "TOP",    campeao: "Fiora",   k: 5,  d: 4, a: 8,  cs: 163, visao: 18 },
-        { nick: "Complete", rota: "JUNGLE", campeao: "Skarner", k: 5,  d: 3, a: 11, cs: 153, visao: 10 },
-        { nick: "Complete", rota: "MID",    campeao: "Lux",     k: 6,  d: 4, a: 7,  cs: 150, visao: 21 },
-        { nick: "Jotaeme",  rota: "ADC",    campeao: "Yunara",  k: 14, d: 4, a: 7,  cs: 245, visao: 22 },
-        { nick: "Yuna",     rota: "SUP",    campeao: "Lulu",    k: 2,  d: 0, a: 6,  cs: 13,  visao: 24 }
+        { nick: "Complete", rota: "TOP",    campeao: "Fiora",  k: 5,  d: 4, a: 8,  cs: 163, visao: 18, dano: 17385, firstBlood: false },
+        { nick: "Complete", rota: "JUNGLE", campeao: "Skarner",k: 5,  d: 3, a: 11, cs: 153, visao: 10, dano: 14779, firstBlood: false },
+        { nick: "Jão",      rota: "MID",    campeao: "Lux",    k: 6,  d: 4, a: 7,  cs: 150, visao: 21, dano: 15445, firstBlood: false },
+        { nick: "Jotaeme",  rota: "ADC",    campeao: "Yunara", k: 14, d: 4, a: 7,  cs: 245, visao: 22, dano: 44036, firstBlood: false },
+        { nick: "Yuna",     rota: "SUP",    campeao: "Lulu",   k: 2,  d: 0, a: 6,  cs: 13,  visao: 24, dano: 4081,  firstBlood: false }
       ]
     },
     timeVermelho: {
@@ -994,11 +994,11 @@ const partidas = [
       abatesTotais: 14,
       venceu: false,
       jogadores: [
-        { nick: "Leuxz",   rota: "TOP",    campeao: "Malphite", k: 0, d: 6, a: 6, cs: 132, visao: 14 },
-        { nick: "Kall",    rota: "JUNGLE", campeao: "Naafiri",  k: 2, d: 6, a: 4, cs: 103, visao: 10 },
-        { nick: "Ryan",    rota: "MID",    campeao: "Ekko",     k: 8, d: 9, a: 2, cs: 116, visao: 12 },
-        { nick: "Chico",   rota: "ADC",    campeao: "Ezreal",   k: 4, d: 4, a: 2, cs: 143, visao: 17 },
-        { nick: "Matheus", rota: "SUP",    campeao: "Nautilus", k: 0, d: 7, a: 6, cs: 22,  visao: 31 }
+        { nick: "Leuxz",   rota: "TOP",    campeao: "Malphite", k: 0, d: 6, a: 6, cs: 132, visao: 14, dano: 13432, firstBlood: false },
+        { nick: "Kall",    rota: "JUNGLE", campeao: "Naafiri",  k: 2, d: 6, a: 4, cs: 103, visao: 10, dano: 9621,  firstBlood: false },
+        { nick: "Ryan",    rota: "MID",    campeao: "Ekko",     k: 8, d: 9, a: 2, cs: 116, visao: 12, dano: 18621, firstBlood: true  },
+        { nick: "Chico",   rota: "ADC",    campeao: "Ezreal",   k: 4, d: 4, a: 2, cs: 143, visao: 17, dano: 14550, firstBlood: false },
+        { nick: "Matheus", rota: "SUP",    campeao: "Nautilus", k: 0, d: 7, a: 6, cs: 22,  visao: 31, dano: 2111,  firstBlood: false }
       ]
     }
   }

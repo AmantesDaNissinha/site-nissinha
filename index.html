@@ -56,24 +56,27 @@
     }
 
     .nav-container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 0 20px;
-      height: 70px;
+      min-height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      flex-shrink: 0;
       font-family: 'Oswald', sans-serif;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: 1px;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .brand-logo {
@@ -84,20 +87,31 @@
       display: block;
     }
 
+    nav {
+      min-width: 0;
+    }
+
     nav ul {
       display: flex;
       list-style: none;
-      gap: 20px;
+      gap: 14px;
       align-items: center;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav ul::-webkit-scrollbar {
+      display: none;
     }
 
     nav a {
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
       transition: color 0.2s;
     }
 
@@ -332,16 +346,16 @@
       margin-top: 40px;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 820px) {
       .nav-container {
         flex-direction: column;
         height: auto;
-        padding: 14px 20px;
-        gap: 12px;
+        padding: 12px 16px;
+        gap: 10px;
       }
       nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
+        max-width: 100%;
+        justify-content: flex-start;
         gap: 12px;
       }
       .hero h1 {
@@ -363,6 +377,7 @@
         <ul>
           <li><a href="index.html" class="active">Início</a></li>
           <li><a href="jogadores.html">Jogadores</a></li>
+          <li><a href="cartinhas.html">Cartinhas</a></li>
           <li><a href="partidas.html">Partidas</a></li>
           <li><a href="draft.html">Draft</a></li>
           <li><a href="estatisticas.html">Estatísticas</a></li>

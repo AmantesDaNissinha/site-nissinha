@@ -37,6 +37,7 @@
       color: var(--text-main);
       font-family: 'Inter', sans-serif;
       line-height: 1.5;
+      overflow-x: hidden;
     }
 
     a {
@@ -55,24 +56,27 @@
     }
 
     .nav-container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 0 20px;
-      height: 70px;
+      min-height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      flex-shrink: 0;
       font-family: 'Oswald', sans-serif;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: 1px;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .brand-logo {
@@ -83,20 +87,31 @@
       display: block;
     }
 
+    nav {
+      min-width: 0;
+    }
+
     nav ul {
       display: flex;
       list-style: none;
-      gap: 20px;
+      gap: 16px;
       align-items: center;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav ul::-webkit-scrollbar {
+      display: none;
     }
 
     nav a {
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
       transition: color 0.2s;
     }
 
@@ -120,7 +135,7 @@
     }
 
     .page-banner-inner {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -185,7 +200,7 @@
 
     /* LAYOUT PRINCIPAL */
     main {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 36px 20px;
       display: grid;
@@ -199,11 +214,11 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 28px 20px;
+      padding: 24px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       position: relative;
     }
 
@@ -211,6 +226,13 @@
       width: 100%;
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .wheel-hud-left {
+      display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
@@ -226,6 +248,11 @@
       background-color: rgba(230, 36, 41, 0.15);
       color: var(--primary);
       border: 1px solid rgba(230, 36, 41, 0.35);
+    }
+
+    .hud-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
 
     .sound-btn {
@@ -435,6 +462,7 @@
       background-color: rgba(245, 158, 11, 0.12);
       padding: 3px 9px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     /* TOGGLE MODO ELIMINAÇÃO */
@@ -448,6 +476,7 @@
       border-radius: 8px;
       padding: 10px 12px;
       font-size: 0.84rem;
+      cursor: pointer;
     }
 
     .toggle-row span small {
@@ -721,9 +750,7 @@
         gap: 12px;
       }
       nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
+        max-width: 100%;
       }
     }
   </style>
@@ -741,6 +768,7 @@
         <ul>
           <li><a href="index.html">Início</a></li>
           <li><a href="jogadores.html">Jogadores</a></li>
+          <li><a href="cartinhas.html">Cartinhas</a></li>
           <li><a href="partidas.html">Partidas</a></li>
           <li><a href="draft.html">Draft</a></li>
           <li><a href="estatisticas.html">Estatísticas</a></li>
@@ -762,13 +790,13 @@
       </div>
 
       <div class="preset-bar" role="tablist" aria-label="Modos da Roleta">
-        <button class="preset-btn active" data-preset="lados">🔵🔴 Sortear Lado</button>
-        <button class="preset-btn" data-preset="jogadores">👥 Sortear Jogador</button>
-        <button class="preset-btn" data-preset="lanes">🧭 Sortear Lane</button>
-        <button class="preset-btn" data-preset="regioes">🗺️ Regiões do LoL</button>
-        <button class="preset-btn" data-preset="classes">⚔️ Classes de Campeões</button>
-        <button class="preset-btn" data-preset="nissinha">🍜 Amantes da Nissinha</button>
-        <button class="preset-btn" data-preset="custom">🎲 Personalizada</button>
+        <button class="preset-btn active" role="tab" aria-selected="true" data-preset="lados">🔵🔴 Sortear Lado</button>
+        <button class="preset-btn" role="tab" aria-selected="false" data-preset="jogadores">👥 Sortear Jogador</button>
+        <button class="preset-btn" role="tab" aria-selected="false" data-preset="lanes">🧭 Sortear Lane</button>
+        <button class="preset-btn" role="tab" aria-selected="false" data-preset="regioes">🗺️ Regiões do LoL</button>
+        <button class="preset-btn" role="tab" aria-selected="false" data-preset="classes">⚔️ Classes de Campeões</button>
+        <button class="preset-btn" role="tab" aria-selected="false" data-preset="nissinha">🍜 Amantes da Nissinha</button>
+        <button class="preset-btn" role="tab" aria-selected="false" data-preset="custom">🎲 Personalizada</button>
       </div>
     </div>
   </section>
@@ -778,7 +806,10 @@
     <!-- COLUNA DA ROLETA -->
     <section class="wheel-panel">
       <div class="wheel-top-info">
-        <span class="mode-badge" id="badge-modo">Modo: Sortear Lado</span>
+        <div class="wheel-hud-left">
+          <span class="mode-badge" id="badge-modo">Modo: Sortear Lado</span>
+          <span class="hud-sub" id="hud-giros">0 giros na sessão</span>
+        </div>
         <button type="button" class="sound-btn" id="btn-som">🔊 Som: Ligado</button>
       </div>
 
@@ -871,38 +902,18 @@
     ];
 
     const REGIOES_LOL = [
-      "Águas de Sentina",
-      "Bandópolis",
-      "Ilha das Sombras",
-      "Demacia",
-      "Freljord",
-      "Ionia",
-      "Ixtal",
-      "Noxus",
-      "Piltover",
-      "Shurima",
-      "Targon",
-      "Vazio",
-      "Zaun"
+      "Águas de Sentina", "Bandópolis", "Ilha das Sombras", "Demacia",
+      "Freljord", "Ionia", "Ixtal", "Noxus", "Piltover", "Shurima",
+      "Targon", "Vazio", "Zaun"
     ];
 
     const CLASSES_LOL = [
-      "Assassino",
-      "Lutador",
-      "Mago",
-      "Atirador",
-      "Suporte",
-      "Tanque"
+      "Assassino", "Lutador", "Mago", "Atirador", "Suporte", "Tanque"
     ];
 
     const MODOS_NISSINHA = [
-      "DRAFT POR REGIAO",
-      "ESCOLHA AS CEGAS",
-      "DRAFT COM 2 LETRAS",
-      "ROLE SWAP",
-      "CLASSE UNICA",
-      "JOGADOR NO MUTE",
-      "TROCA DE JOGADORES"
+      "DRAFT POR REGIAO", "ESCOLHA AS CEGAS", "DRAFT COM 2 LETRAS",
+      "ROLE SWAP", "CLASSE UNICA", "JOGADOR NO MUTE", "TROCA DE JOGADORES"
     ];
 
     const PALETA_CORES = [
@@ -923,11 +934,7 @@
       jogadores: {
         nome: "Sortear Jogador",
         eliminarPadrao: true,
-        itens: ELENCO_NISSINHA.map((nick, i) => ({
-          nome: nick,
-          ativo: true,
-          cor: PALETA_CORES[i % PALETA_CORES.length]
-        }))
+        itens: ELENCO_NISSINHA.map((nick, i) => ({ nome: nick, ativo: true, cor: PALETA_CORES[i % PALETA_CORES.length] }))
       },
       lanes: {
         nome: "Sortear Lane",
@@ -943,29 +950,17 @@
       regioes: {
         nome: "Regiões do LoL",
         eliminarPadrao: true,
-        itens: REGIOES_LOL.map((regiao, i) => ({
-          nome: regiao,
-          ativo: true,
-          cor: PALETA_CORES[i % PALETA_CORES.length]
-        }))
+        itens: REGIOES_LOL.map((regiao, i) => ({ nome: regiao, ativo: true, cor: PALETA_CORES[i % PALETA_CORES.length] }))
       },
       classes: {
         nome: "Classes de Campeões",
         eliminarPadrao: true,
-        itens: CLASSES_LOL.map((classe, i) => ({
-          nome: classe,
-          ativo: true,
-          cor: PALETA_CORES[i % PALETA_CORES.length]
-        }))
+        itens: CLASSES_LOL.map((classe, i) => ({ nome: classe, ativo: true, cor: PALETA_CORES[i % PALETA_CORES.length] }))
       },
       nissinha: {
         nome: "AMANTES DA NISSINHA",
         eliminarPadrao: false,
-        itens: MODOS_NISSINHA.map((modo, i) => ({
-          nome: modo,
-          ativo: true,
-          cor: PALETA_CORES[i % PALETA_CORES.length]
-        }))
+        itens: MODOS_NISSINHA.map((modo, i) => ({ nome: modo, ativo: true, cor: PALETA_CORES[i % PALETA_CORES.length] }))
       },
       custom: {
         nome: "Personalizada",
@@ -989,13 +984,21 @@
     let audioCtx = null;
     let ultimoIndiceTick = -1;
     let historico = [];
-    let ultimoVencedorObj = null;
+    let ultimoVencedorId = null;
 
     const canvas = document.getElementById("roleta-canvas");
     const ctx = canvas.getContext("2d");
 
+    function gerarId() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return `item_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
     function clonarItens(lista) {
       return lista.map((item, idx) => ({
+        id: item.id || gerarId(),
         nome: item.nome,
         ativo: Boolean(item.ativo),
         cor: item.cor || PALETA_CORES[idx % PALETA_CORES.length]
@@ -1007,7 +1010,9 @@
       presetAtual = chave;
 
       document.querySelectorAll(".preset-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.preset === chave);
+        const ativo = btn.dataset.preset === chave;
+        btn.classList.toggle("active", ativo);
+        btn.setAttribute("aria-selected", String(ativo));
       });
 
       const cfg = PRESETS[chave];
@@ -1043,48 +1048,53 @@
       return itensAtuais.filter(i => i.ativo);
     }
 
-    function tocarTick() {
-      if (!somAtivo) return;
+    async function garantirAudio() {
+      if (!somAtivo) return null;
       try {
         if (!audioCtx) {
           audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         }
         if (audioCtx.state === "suspended") {
-          audioCtx.resume();
+          await audioCtx.resume();
         }
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        return audioCtx;
+      } catch {
+        return null;
+      }
+    }
+
+    async function tocarTick() {
+      const ctxAudio = await garantirAudio();
+      if (!ctxAudio) return;
+      try {
+        const osc = ctxAudio.createOscillator();
+        const gain = ctxAudio.createGain();
         osc.type = "triangle";
-        osc.frequency.setValueAtTime(680, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.035);
-
-        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
-
+        osc.frequency.setValueAtTime(680, ctxAudio.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(220, ctxAudio.currentTime + 0.035);
+        gain.gain.setValueAtTime(0.08, ctxAudio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + 0.035);
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        gain.connect(ctxAudio.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + 0.04);
+        osc.stop(ctxAudio.currentTime + 0.04);
       } catch {}
     }
 
-    function tocarSomVitoria() {
-      if (!somAtivo) return;
+    async function tocarSomVitoria() {
+      const ctxAudio = await garantirAudio();
+      if (!ctxAudio) return;
       try {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        const notas = [523.25, 659.25, 783.99];
-        notas.forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          const inicio = audioCtx.currentTime + idx * 0.08;
+        [523.25, 659.25, 783.99].forEach((freq, idx) => {
+          const osc = ctxAudio.createOscillator();
+          const gain = ctxAudio.createGain();
+          const inicio = ctxAudio.currentTime + idx * 0.08;
           osc.type = "sine";
           osc.frequency.setValueAtTime(freq, inicio);
           gain.gain.setValueAtTime(0.09, inicio);
           gain.gain.exponentialRampToValueAtTime(0.001, inicio + 0.25);
           osc.connect(gain);
-          gain.connect(audioCtx.destination);
+          gain.connect(ctxAudio.destination);
           osc.start(inicio);
           osc.stop(inicio + 0.26);
         });
@@ -1114,7 +1124,6 @@
         ctx.arc(cx, cy, raio, 0, Math.PI * 2);
         ctx.fillStyle = "#14161a";
         ctx.fill();
-
         ctx.fillStyle = "#9ca3af";
         ctx.font = "700 20px Inter, sans-serif";
         ctx.textAlign = "center";
@@ -1135,7 +1144,6 @@
         ctx.closePath();
         ctx.fillStyle = item.cor;
         ctx.fill();
-
         ctx.lineWidth = 2;
         ctx.strokeStyle = "rgba(11, 12, 14, 0.7)";
         ctx.stroke();
@@ -1143,16 +1151,13 @@
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(inicio + fatia / 2);
-
         ctx.fillStyle = "#ffffff";
         ctx.shadowColor = "rgba(0, 0, 0, 0.75)";
         ctx.shadowBlur = 4;
-
         const fontSize = ativos.length > 14 ? 13 : (ativos.length > 8 ? 15 : 19);
         ctx.font = `700 ${fontSize}px Oswald, sans-serif`;
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
-
         const label = item.nome.length > 22 ? item.nome.slice(0, 21) + "…" : item.nome;
         ctx.fillText(label.toUpperCase(), raio - 22, 0);
         ctx.restore();
@@ -1168,10 +1173,11 @@
       return Math.floor(rel / fatia) % ativos.length;
     }
 
-    function girarRoleta() {
+    async function girarRoleta() {
       const ativos = obterAtivos();
       if (girando || ativos.length === 0) return;
 
+      await garantirAudio();
       girando = true;
       atualizarEstadoBotoes();
 
@@ -1192,8 +1198,7 @@
 
       function animar(agora) {
         const progresso = Math.min((agora - inicioTempo) / duracao, 1);
-        const eased = easeOutCubic(progresso);
-        anguloAtual = anguloInicial + (anguloFinal - anguloInicial) * eased;
+        anguloAtual = anguloInicial + (anguloFinal - anguloInicial) * easeOutCubic(progresso);
 
         const idxAtual = indiceSobPonteiro(ativos);
         if (idxAtual !== ultimoIndiceTick) {
@@ -1217,7 +1222,7 @@
     function finalizarGiro(ativos) {
       const idx = indiceSobPonteiro(ativos);
       const vencedor = ativos[idx];
-      ultimoVencedorObj = vencedor;
+      ultimoVencedorId = vencedor.id;
 
       tocarSomVitoria();
 
@@ -1230,10 +1235,11 @@
         valor: vencedor.nome,
         hora: new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
       });
+      document.getElementById("hud-giros").textContent = `${historico.length} ${historico.length === 1 ? "giro" : "giros"} na sessão`;
       renderizarHistorico();
 
       if (document.getElementById("chk-eliminar").checked) {
-        const alvo = itensAtuais.find(i => i === vencedor);
+        const alvo = itensAtuais.find(i => i.id === vencedor.id);
         if (alvo) alvo.ativo = false;
         salvarCustomSeNecessario();
         renderizarLista();
@@ -1248,7 +1254,8 @@
       document.getElementById("modal-subtitulo").textContent = PRESETS[presetAtual].nome;
       document.getElementById("modal-titulo-vencedor").textContent = vencedor.nome;
       const btnRemover = document.getElementById("btn-modal-remover");
-      btnRemover.style.display = document.getElementById("chk-eliminar").checked ? "none" : "inline-block";
+      const alvo = itensAtuais.find(i => i.id === vencedor.id);
+      btnRemover.style.display = (document.getElementById("chk-eliminar").checked || !alvo?.ativo) ? "none" : "inline-block";
       document.getElementById("modal-vencedor").classList.add("open");
     }
 
@@ -1287,13 +1294,9 @@
         container.innerHTML = `<span style="font-size: 0.82rem; color: var(--text-muted);">Nenhum giro realizado ainda.</span>`;
         return;
       }
-
       container.innerHTML = historico.map(h => `
         <div class="history-item">
-          <div>
-            <strong>${h.valor}</strong>
-            <span class="history-mode"> · ${h.modo}</span>
-          </div>
+          <div><strong>${h.valor}</strong><span class="history-mode"> · ${h.modo}</span></div>
           <span style="color: var(--text-muted); font-size: 0.74rem;">${h.hora}</span>
         </div>
       `).join("");
@@ -1320,13 +1323,12 @@
       const input = document.getElementById("input-novo-item");
       const nome = input.value.trim();
       if (!nome) return;
-
       itensAtuais.push({
+        id: gerarId(),
         nome,
         ativo: true,
         cor: PALETA_CORES[itensAtuais.length % PALETA_CORES.length]
       });
-
       input.value = "";
       salvarCustomSeNecessario();
       renderizarLista();
@@ -1353,9 +1355,7 @@
 
     document.getElementById("btn-resetar").addEventListener("click", () => {
       if (girando) return;
-      if (presetAtual === "custom") {
-        localStorage.removeItem(STORAGE_CUSTOM_KEY);
-      }
+      if (presetAtual === "custom") localStorage.removeItem(STORAGE_CUSTOM_KEY);
       carregarPreset(presetAtual);
     });
 
@@ -1394,15 +1394,13 @@
         .split(/\r?\n/)
         .map(l => l.trim())
         .filter(Boolean);
-
       if (!linhas.length) return;
-
       itensAtuais = linhas.map((nome, idx) => ({
+        id: gerarId(),
         nome,
         ativo: true,
         cor: PALETA_CORES[idx % PALETA_CORES.length]
       }));
-
       document.getElementById("box-bulk").classList.remove("open");
       salvarCustomSeNecessario();
       renderizarLista();
@@ -1416,13 +1414,15 @@
 
     document.getElementById("btn-limpar-historico").addEventListener("click", () => {
       historico = [];
+      document.getElementById("hud-giros").textContent = "0 giros na sessão";
       renderizarHistorico();
     });
 
     document.getElementById("btn-modal-fechar").addEventListener("click", fecharModalVencedor);
     document.getElementById("btn-modal-remover").addEventListener("click", () => {
-      if (ultimoVencedorObj) {
-        ultimoVencedorObj.ativo = false;
+      if (ultimoVencedorId) {
+        const alvo = itensAtuais.find(i => i.id === ultimoVencedorId);
+        if (alvo) alvo.ativo = false;
         salvarCustomSeNecessario();
         renderizarLista();
         desenharRoleta();

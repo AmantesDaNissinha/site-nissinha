@@ -23,6 +23,7 @@
       --blue: #3b82f6;
       --yellow: #eab308;
       --purple: #a855f7;
+      --cyan: #06b6d4;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
       --border: #2a2e37;
@@ -155,6 +156,10 @@
       margin-bottom: 24px;
     }
 
+    .section-header.aram-header {
+      border-left-color: var(--cyan);
+    }
+
     .section-header h2 {
       font-family: 'Oswald', sans-serif;
       font-size: 1.5rem;
@@ -228,6 +233,10 @@
       min-width: 680px;
     }
 
+    #tabela-aram {
+      min-width: 880px;
+    }
+
     th {
       padding: 14px 12px;
       text-align: left;
@@ -292,7 +301,15 @@
       background-color: var(--primary);
     }
 
-    /* PÓDIO GERAL 5x5 */
+    .sub-record {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    /* PÓDIO GERAL 5x5 & ARAM */
     .geral-podium-wrapper {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
@@ -318,6 +335,10 @@
       letter-spacing: 0.8px;
       text-transform: uppercase;
       color: var(--gold);
+    }
+
+    .geral-podium-header.aram-podium-header h3 {
+      color: var(--cyan);
     }
 
     .geral-podium-note {
@@ -469,6 +490,7 @@
       font-size: 0.7rem;
       color: var(--text-muted);
       white-space: nowrap;
+      text-align: center;
     }
 
     .podium-role-tag {
@@ -669,6 +691,7 @@
           <li><a href="partidas.html">Partidas</a></li>
           <li><a href="draft.html">Draft</a></li>
           <li><a href="estatisticas.html" class="active">Estatísticas</a></li>
+          <li><a href="roleta.html">Roleta</a></li>
           <li><a href="clipes.html">Clipes</a></li>
           <li><a href="youtube.html">YouTube</a></li>
           <li><a href="hall-of-nissinha.html" class="hall-link">Hall of Nissinha</a></li>
@@ -841,6 +864,81 @@
         </div>
       </div>
     </section>
+
+    <!-- ARAM PERSONALIZADO (ABAIXO DO X1) -->
+    <section>
+      <div class="section-header aram-header">
+        <h2>ARAM Personalizado · Howling Abyss</h2>
+      </div>
+
+      <div class="leaders-grid" style="margin-bottom: 24px;">
+        <div class="leader-card" style="border-left: 4px solid var(--cyan);">
+          <div class="leader-title" style="color: var(--cyan);">❄️ Rei do Snowball</div>
+          <div class="leader-name" id="aram-lider-snowball">-</div>
+          <div class="leader-sub" id="aram-lider-snowball-sub">-</div>
+        </div>
+
+        <div class="leader-card" style="border-left: 4px solid var(--gold);">
+          <div class="leader-title" style="color: var(--gold);">🏅 Mais MVPs ARAM</div>
+          <div class="leader-name" id="aram-lider-mvp">-</div>
+          <div class="leader-sub" id="aram-lider-mvp-sub">-</div>
+        </div>
+
+        <div class="leader-card" style="border-left: 4px solid var(--green);">
+          <div class="leader-title" style="color: var(--green);">🔥 Dano / Min</div>
+          <div class="leader-name" id="aram-lider-dano">-</div>
+          <div class="leader-sub" id="aram-lider-dano-sub">-</div>
+        </div>
+
+        <div class="leader-card" style="border-left: 4px solid var(--blue);">
+          <div class="leader-title" style="color: var(--blue);">🫶 Senhor dos Poros</div>
+          <div class="leader-name" id="aram-lider-assist">-</div>
+          <div class="leader-sub" id="aram-lider-assist-sub">-</div>
+        </div>
+
+        <div class="leader-card" style="border-left: 4px solid var(--purple);">
+          <div class="leader-title" style="color: var(--purple);">🌉 Suicida da Ponte</div>
+          <div class="leader-name" id="aram-lider-ponte">-</div>
+          <div class="leader-sub" id="aram-lider-ponte-sub">-</div>
+        </div>
+
+        <div class="leader-card" style="border-left: 4px solid #f97316;">
+          <div class="leader-title" style="color: #f97316;">🩸 Rei do First Blood</div>
+          <div class="leader-name" id="aram-lider-fb">-</div>
+          <div class="leader-sub" id="aram-lider-fb-sub">-</div>
+        </div>
+      </div>
+
+      <div class="geral-podium-wrapper" aria-label="Pódio ARAM Personalizado">
+        <div class="geral-podium-header aram-podium-header">
+          <h3>❄️ Pódio ARAM Personalizado</h3>
+          <span class="geral-podium-note">Rating ARAM = KP% (40%) + KDA (35%) + Winrate (25%) com peso de amostra</span>
+        </div>
+        <div id="podio-aram" class="geral-podium-stage"></div>
+      </div>
+
+      <div class="ranking-container">
+        <table id="tabela-aram">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th onclick="ordenarAram('nick')">Jogador ↕</th>
+              <th onclick="ordenarAram('ratingAram')" class="num">Rating ↕</th>
+              <th onclick="ordenarAram('jogos')" class="num">Jogos ↕</th>
+              <th onclick="ordenarAram('winrate')" class="num">WR% (V-D) ↕</th>
+              <th onclick="ordenarAram('kda')" class="num">KDA ↕</th>
+              <th onclick="ordenarAram('kp')" class="num">KP% ↕</th>
+              <th onclick="ordenarAram('danoMin')" class="num">Dano/Min ↕</th>
+              <th onclick="ordenarAram('firstBloods')" class="num">First Bloods ↕</th>
+              <th onclick="ordenarAram('campeoesUnicos')" class="num">Champs ↕</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-aram">
+            <!-- Preenchido via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -848,12 +946,15 @@
   </footer>
 
   <script src="dados-partidas.js"></script>
+  <script src="dados-aram.js"></script>
   <script>
-    const listaNicksEst = ["Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China", "Kall", "Ryan", "Pancada", "Deimos", "Nando", "Val", "Yuna", "Carolzinha", "Matheus"];
+    const listaNicksEst = ["Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China", "Kall", "Ryan", "Pancada", "Deimos", "Nando", "Val", "Yuna", "Carolzinha", "Matheus", "Jão"];
     let dadosGlobais = [];
     let dadosX1Globais = [];
+    let dadosAramGlobais = [];
     let jogadorH2hSelecionado = "";
     let ordemAtual = { coluna: 'notaGeral', direcao: 'desc' };
+    let ordemAramAtual = { coluna: 'ratingAram', direcao: 'desc' };
 
     function duracaoParaMinutos(duracaoStr) {
       if (!duracaoStr || !duracaoStr.includes(':')) return 0;
@@ -943,7 +1044,6 @@
       return nota;
     }
 
-    // Peso maior da amostra para reduzir impacto de 1 jogo isolado sem exigir duelo mínimo
     function calcularRatingX1(x, mapaH2h, forcaBasePorNick) {
       const totalJogos = Math.max(x.placarV + x.placarD, x.seriesJogadas, 1);
       const wrDecimal = x.winrate / 100;
@@ -955,7 +1055,6 @@
       const scoreSaldo = Math.max(Math.min((saldoPorJogo + 2) / 5, 1.2), 0) * 100;
       const scoreCombate = scoreKd * 0.65 + scoreSaldo * 0.35;
 
-      // Fator de confiança por amostra: cresce mais gradualmente com mais jogos
       const fatorAmostra = totalJogos / (totalJogos + 3.0);
       const multiplicadorAmostra = 0.35 + 0.65 * fatorAmostra;
 
@@ -1196,6 +1295,100 @@
       });
     }
 
+    function calcularEstatisticasAram() {
+      if (typeof partidasAram === "undefined" || !Array.isArray(partidasAram) || !partidasAram.length) {
+        return [];
+      }
+
+      const mapaAram = {};
+
+      partidasAram.forEach(p => {
+        const minutos = Math.max(duracaoParaMinutos(p.duracao), 1);
+        const lados = [
+          { time: p.timeAzul, venceu: Boolean(p.timeAzul?.venceu) },
+          { time: p.timeVermelho, venceu: Boolean(p.timeVermelho?.venceu) }
+        ];
+
+        lados.forEach(({ time, venceu }) => {
+          const jogadores = time?.jogadores || [];
+          const killsTime = jogadores.reduce((acc, j) => acc + (Number(j.k) || 0), 0);
+
+          jogadores.forEach(reg => {
+            const nick = reg.nick;
+            if (!nick) return;
+
+            if (!mapaAram[nick]) {
+              mapaAram[nick] = {
+                nick,
+                jogos: 0,
+                vitorias: 0,
+                derrotas: 0,
+                k: 0,
+                d: 0,
+                a: 0,
+                danoTotal: 0,
+                minutosTotais: 0,
+                mvps: 0,
+                kpSoma: 0,
+                firstBloods: 0,
+                campeoes: new Set()
+              };
+            }
+
+            const k = Number(reg.k) || 0;
+            const d = Number(reg.d) || 0;
+            const a = Number(reg.a) || 0;
+            const dano = Number(reg.dano) || 0;
+            const kpPartida = killsTime > 0 ? Math.min((k + a) / killsTime, 1) : 0;
+
+            mapaAram[nick].jogos += 1;
+            if (venceu) {
+              mapaAram[nick].vitorias += 1;
+            } else {
+              mapaAram[nick].derrotas += 1;
+            }
+            mapaAram[nick].k += k;
+            mapaAram[nick].d += d;
+            mapaAram[nick].a += a;
+            mapaAram[nick].danoTotal += dano;
+            mapaAram[nick].minutosTotais += minutos;
+            if (p.mvp === nick) mapaAram[nick].mvps += 1;
+            mapaAram[nick].kpSoma += kpPartida;
+            if (reg.firstBlood) mapaAram[nick].firstBloods += 1;
+            if (reg.campeao) mapaAram[nick].campeoes.add(reg.campeao);
+          });
+        });
+      });
+
+      return Object.values(mapaAram).map(j => {
+        const winrate = j.jogos > 0 ? Math.round((j.vitorias / j.jogos) * 100) : 0;
+        const kdaNum = j.d > 0 ? (j.k + j.a) / j.d : (j.k + j.a);
+        const kpPct = j.jogos > 0 ? Math.round((j.kpSoma / j.jogos) * 100) : 0;
+        const danoMin = j.minutosTotais > 0 ? Math.round(j.danoTotal / j.minutosTotais) : 0;
+        const mortesPorJogo = j.jogos > 0 ? j.d / j.jogos : 0;
+        const campeoesUnicos = j.campeoes.size;
+
+        const scoreKp = Math.min(kpPct, 100);
+        const scoreKda = Math.min(kdaNum / 5.0, 1.25) * 100;
+        const fatorAmostra = j.jogos / (j.jogos + 2);
+        const ratingAram = parseFloat(
+          ((scoreKp * 0.40 + scoreKda * 0.35 + winrate * 0.25) * (0.55 + 0.45 * fatorAmostra)).toFixed(1)
+        );
+
+        return {
+          ...j,
+          winrate,
+          kda: parseFloat(kdaNum.toFixed(2)),
+          kp: kpPct,
+          danoMin,
+          mortesPorJogo: parseFloat(mortesPorJogo.toFixed(2)),
+          campeoesUnicos,
+          ratingAram,
+          rotaPrincipal: "ARAM"
+        };
+      });
+    }
+
     function agruparPodioComEmpates(listaOrdenada, chaveGetter) {
       const grupos = [];
 
@@ -1330,6 +1523,40 @@
       `;
     }
 
+    function renderizarPodioAram() {
+      const container = document.getElementById('podio-aram');
+      if (!container) return;
+
+      const ativos = [...dadosAramGlobais]
+        .filter(j => j.jogos > 0)
+        .sort((a, b) => b.ratingAram - a.ratingAram || b.kp - a.kp);
+
+      if (!ativos.length) {
+        container.innerHTML = `<div class="podium-empty">Nenhuma partida de ARAM registrada em dados-aram.js.</div>`;
+        return;
+      }
+
+      const grupos = agruparPodioComEmpates(ativos, j => j.ratingAram);
+      const grupo1 = grupos.find(g => g.posicao === 1) || null;
+      const grupo2 = grupos.find(g => g.posicao === 2) || null;
+      const grupo3 = grupos.find(g => g.posicao === 3) || null;
+
+      const opts = {
+        mostrarRota: true,
+        formatarSubDegrau: pts => `${pts.toFixed(1)} pts`,
+        formatarCardMeta: j => `${j.winrate}% WR (${j.vitorias}V-${j.derrotas}D) · ${j.kda} KDA`,
+        formatarTooltip: j => `${j.nick} · Rating ARAM ${j.ratingAram.toFixed(1)} · ${j.vitorias}V-${j.derrotas}D (${j.winrate}% WR) · ${j.k}/${j.d}/${j.a} · ${j.kp}% KP · ${j.danoMin} Dano/m`
+      };
+
+      container.innerHTML = `
+        <div class="podium-stage">
+          ${renderizarSlotDegrau(2, grupo2, opts)}
+          ${renderizarSlotDegrau(1, grupo1, opts)}
+          ${renderizarSlotDegrau(3, grupo3, opts)}
+        </div>
+      `;
+    }
+
     function renderizarConfrontosDiretos() {
       const seletor = document.getElementById('seletor-h2h');
       const resumo = document.getElementById('resumo-h2h');
@@ -1421,6 +1648,33 @@
         : "Sem registro";
     }
 
+    function preencherLideresAram() {
+      const snowball = [...dadosAramGlobais].sort((a, b) => (b.k + b.a) - (a.k + a.a))[0];
+      const mvp = [...dadosAramGlobais].sort((a, b) => b.mvps - a.mvps)[0];
+      const dano = [...dadosAramGlobais].sort((a, b) => b.danoMin - a.danoMin)[0];
+      const assist = [...dadosAramGlobais].sort((a, b) => b.a - a.a)[0];
+      const ponte = [...dadosAramGlobais].sort((a, b) => b.mortesPorJogo - a.mortesPorJogo)[0];
+      const fb = [...dadosAramGlobais].sort((a, b) => b.firstBloods - a.firstBloods || b.jogos - a.jogos)[0];
+
+      document.getElementById('aram-lider-snowball').textContent = snowball ? snowball.nick : "-";
+      document.getElementById('aram-lider-snowball-sub').textContent = snowball ? `${snowball.k + snowball.a} participações (${snowball.kp}% KP)` : "Sem registro";
+
+      document.getElementById('aram-lider-mvp').textContent = mvp && mvp.mvps > 0 ? mvp.nick : "Nenhum";
+      document.getElementById('aram-lider-mvp-sub').textContent = mvp && mvp.mvps > 0 ? `${mvp.mvps} MVP(s) ARAM` : "Sem registro";
+
+      document.getElementById('aram-lider-dano').textContent = dano && dano.danoMin > 0 ? dano.nick : "-";
+      document.getElementById('aram-lider-dano-sub').textContent = dano && dano.danoMin > 0 ? `${dano.danoMin} dano/min` : "Sem registro";
+
+      document.getElementById('aram-lider-assist').textContent = assist && assist.a > 0 ? assist.nick : "-";
+      document.getElementById('aram-lider-assist-sub').textContent = assist ? `${assist.a} assistências` : "Sem registro";
+
+      document.getElementById('aram-lider-ponte').textContent = ponte && ponte.d > 0 ? ponte.nick : "-";
+      document.getElementById('aram-lider-ponte-sub').textContent = ponte ? `${ponte.mortesPorJogo.toFixed(2)} mortes/jogo (${ponte.d} total)` : "Sem registro";
+
+      document.getElementById('aram-lider-fb').textContent = fb && fb.firstBloods > 0 ? fb.nick : "Nenhum";
+      document.getElementById('aram-lider-fb-sub').textContent = fb && fb.firstBloods > 0 ? `${fb.firstBloods} First Blood(s)` : "Sem registro";
+    }
+
     function renderizarTabelas() {
       const tbody = document.getElementById('corpo-ranking');
       tbody.innerHTML = dadosGlobais.map((j, index) => {
@@ -1481,8 +1735,41 @@
         }).join('');
       }
 
+      const tbodyAram = document.getElementById('corpo-aram');
+      if (!dadosAramGlobais.length) {
+        tbodyAram.innerHTML = `<tr><td colspan="10" style="text-align: center; color: var(--text-muted);">Nenhuma partida de ARAM registrada ainda.</td></tr>`;
+      } else {
+        tbodyAram.innerHTML = dadosAramGlobais.map((j, index) => {
+          const foto = `${j.nick.toLowerCase()}.png`;
+          const corWr = j.winrate >= 50 ? 'var(--green)' : 'var(--text-main)';
+          return `
+            <tr>
+              <td><strong>${index + 1}º</strong></td>
+              <td>
+                <div class="player-row-cell">
+                  <img src="${foto}" alt="${j.nick}" onerror="this.style.display='none'">
+                  <span>${j.nick}</span>
+                </div>
+              </td>
+              <td class="num" style="color: var(--cyan); font-weight: 700;">${j.ratingAram.toFixed(1)}</td>
+              <td class="num">${j.jogos}</td>
+              <td class="num" style="color: ${corWr}; font-weight: 700;">
+                ${j.winrate}%
+                <span class="sub-record">${j.vitorias}V - ${j.derrotas}D</span>
+              </td>
+              <td class="num" style="font-weight: 700;">${j.kda}</td>
+              <td class="num">${j.kp}%</td>
+              <td class="num">${j.danoMin}</td>
+              <td class="num">${j.firstBloods}</td>
+              <td class="num">${j.campeoesUnicos}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
       renderizarPodioGeral();
       renderizarPodioX1();
+      renderizarPodioAram();
       renderizarConfrontosDiretos();
     }
 
@@ -1515,6 +1802,30 @@
       renderizarTabelas();
     }
 
+    function ordenarAram(coluna) {
+      if (ordemAramAtual.coluna === coluna) {
+        ordemAramAtual.direcao = ordemAramAtual.direcao === 'desc' ? 'asc' : 'desc';
+      } else {
+        ordemAramAtual.coluna = coluna;
+        ordemAramAtual.direcao = 'desc';
+      }
+
+      dadosAramGlobais.sort((a, b) => {
+        let valorA = a[coluna];
+        let valorB = b[coluna];
+
+        if (typeof valorA === 'string') {
+          return ordemAramAtual.direcao === 'desc'
+            ? valorB.localeCompare(valorA)
+            : valorA.localeCompare(valorB);
+        }
+
+        return ordemAramAtual.direcao === 'desc' ? valorB - valorA : valorA - valorB;
+      });
+
+      renderizarTabelas();
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       const seletorH2h = document.getElementById('seletor-h2h');
       if (seletorH2h) {
@@ -1524,8 +1835,14 @@
       }
 
       dadosGlobais = calcularEstatisticas();
+      dadosAramGlobais = calcularEstatisticasAram();
+
       preencherLideres(dadosGlobais);
+      preencherLideresAram();
+
       dadosGlobais.sort((a, b) => b.notaGeral - a.notaGeral || b.kda - a.kda);
+      dadosAramGlobais.sort((a, b) => b.ratingAram - a.ratingAram || b.kp - a.kp);
+
       renderizarTabelas();
     });
   </script>

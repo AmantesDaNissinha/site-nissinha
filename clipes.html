@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
-  
+
   <style>
     :root {
       --bg-body: #0b0c0e;
@@ -32,6 +32,7 @@
       color: var(--text-main);
       font-family: 'Inter', sans-serif;
       line-height: 1.5;
+      overflow-x: hidden;
     }
 
     a {
@@ -39,7 +40,7 @@
       text-decoration: none;
     }
 
-    /* NAVBAR */
+    /* NAVBAR PADRONIZADA */
     header {
       background-color: rgba(11, 12, 14, 0.95);
       border-bottom: 1px solid var(--border);
@@ -50,24 +51,27 @@
     }
 
     .nav-container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 0 20px;
-      height: 70px;
+      min-height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      flex-shrink: 0;
       font-family: 'Oswald', sans-serif;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: 1px;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .brand-logo {
@@ -78,20 +82,31 @@
       display: block;
     }
 
+    nav {
+      min-width: 0;
+    }
+
     nav ul {
       display: flex;
       list-style: none;
-      gap: 20px;
+      gap: 16px;
       align-items: center;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav ul::-webkit-scrollbar {
+      display: none;
     }
 
     nav a {
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
       transition: color 0.2s;
     }
 
@@ -115,8 +130,13 @@
     }
 
     .page-banner-inner {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
     }
 
     .page-banner h1 {
@@ -132,9 +152,22 @@
       margin-top: 4px;
     }
 
+    .hud-pill {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
     /* CONTAINER PRINCIPAL E GRID DE CLIPS */
     main {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 40px 20px;
     }
@@ -144,7 +177,7 @@
       grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 24px;
     }
-    
+
     .clip-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
@@ -158,8 +191,7 @@
     .clip-card:hover {
       border-color: var(--primary);
     }
-    
-    /* Proporção 16:9 ideal para vídeos */
+
     .clip-video-wrapper {
       position: relative;
       width: 100%;
@@ -175,7 +207,7 @@
       height: 100%;
       object-fit: cover;
     }
-    
+
     .clip-info {
       padding: 18px;
     }
@@ -211,9 +243,7 @@
         gap: 12px;
       }
       nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
+        max-width: 100%;
       }
     }
   </style>
@@ -231,6 +261,7 @@
         <ul>
           <li><a href="index.html">Início</a></li>
           <li><a href="jogadores.html">Jogadores</a></li>
+          <li><a href="cartinhas.html">Cartinhas</a></li>
           <li><a href="partidas.html">Partidas</a></li>
           <li><a href="draft.html">Draft</a></li>
           <li><a href="estatisticas.html">Estatísticas</a></li>
@@ -246,8 +277,11 @@
   <!-- BANNER -->
   <section class="page-banner">
     <div class="page-banner-inner">
-      <h1>Clipes & Melhores Momentos</h1>
-      <p>As melhores jogadas, pentakills e momentos marcantes do torneio</p>
+      <div>
+        <h1>Clipes & Melhores Momentos</h1>
+        <p>As melhores jogadas, pentakills e momentos marcantes do torneio</p>
+      </div>
+      <span class="hud-pill" id="hud-total-clipes">12 clipes</span>
     </div>
   </section>
 
@@ -255,7 +289,6 @@
   <main>
     <div class="clips-grid">
 
-      <!-- -3. Pombo Necessitado -->
       <article class="clip-card">
         <div class="clip-video-wrapper">
           <video controls preload="metadata">
@@ -269,7 +302,6 @@
         </div>
       </article>
 
-      <!-- -2. Ta Atrasado Ryan -->
       <article class="clip-card">
         <div class="clip-video-wrapper">
           <video controls preload="metadata">
@@ -283,7 +315,6 @@
         </div>
       </article>
 
-      <!-- -1. Tem W Ja -->
       <article class="clip-card">
         <div class="clip-video-wrapper">
           <video controls preload="metadata">
@@ -297,7 +328,6 @@
         </div>
       </article>
 
-      <!-- 0. Voltou Pra Bater -->
       <article class="clip-card">
         <div class="clip-video-wrapper">
           <video controls preload="metadata">
@@ -311,7 +341,6 @@
         </div>
       </article>
 
-      <!-- 1. X1 Kall E Leuxz -->
       <article class="clip-card">
         <div class="clip-video-wrapper">
           <video controls preload="metadata">
@@ -320,12 +349,11 @@
           </video>
         </div>
         <div class="clip-info">
-          <h3 class="clip-title">X1 Kall E Leuxz(Malphite x Veigar)</h3>
-          <p class="clip-desc">Duelo valendo o respeito no X1 entre Kall e Leuxz, Com vitório do Malphite do Kall</p>
+          <h3 class="clip-title">X1 Kall E Leuxz (Malphite x Veigar)</h3>
+          <p class="clip-desc">Duelo valendo o respeito no X1 entre Kall e Leuxz, com vitória do Malphite do Kall.</p>
         </div>
       </article>
 
-      <!-- 2. Deu Bkkk -->
       <article class="clip-card">
         <div class="clip-video-wrapper">
           <video controls preload="metadata">
@@ -339,7 +367,6 @@
         </div>
       </article>
 
-      <!-- 3. Oh China.. -->
       <article class="clip-card">
         <div class="clip-video-wrapper">
           <video controls preload="metadata">
@@ -353,7 +380,6 @@
         </div>
       </article>
 
-      <!-- 4. Igor Fazendo Clutch -->
       <article class="clip-card">
         <div class="clip-video-wrapper">
           <video controls preload="metadata">
@@ -367,7 +393,6 @@
         </div>
       </article>
 
-      <!-- 5. Triple Salvando Fight -->
       <article class="clip-card">
         <div class="clip-video-wrapper">
           <video controls preload="metadata">
@@ -381,7 +406,6 @@
         </div>
       </article>
 
-      <!-- 6. Deimos... -->
       <article class="clip-card">
         <div class="clip-video-wrapper">
           <video controls preload="metadata">
@@ -395,7 +419,6 @@
         </div>
       </article>
 
-      <!-- 7. A Do Chico É Maior -->
       <article class="clip-card">
         <div class="clip-video-wrapper">
           <video controls preload="metadata">
@@ -409,7 +432,6 @@
         </div>
       </article>
 
-      <!-- 8. Triple Jotaeme - Partida 30/11/2026 -->
       <article class="clip-card">
         <div class="clip-video-wrapper">
           <video controls preload="metadata">
@@ -419,7 +441,7 @@
         </div>
         <div class="clip-info">
           <h3 class="clip-title">Triple Jotaeme - Partida 30/11/2026</h3>
-          <p class="clip-desc">Primeiro clipe dos site dos Amantes da Nissinha!</p>
+          <p class="clip-desc">Primeiro clipe do site dos Amantes da Nissinha!</p>
         </div>
       </article>
 
@@ -431,5 +453,12 @@
     <p>AMANTES DA NISSINHA © 2026 · TODOS OS DIREITOS RESERVADOS</p>
   </footer>
 
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const total = document.querySelectorAll(".clip-card").length;
+      const el = document.getElementById("hud-total-clipes");
+      if (el) el.textContent = `${total} ${total === 1 ? "clipe" : "clipes"}`;
+    });
+  </script>
 </body>
 </html>

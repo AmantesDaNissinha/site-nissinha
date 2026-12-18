@@ -107,7 +107,7 @@ const partidas = [
   {
     id: "4",
     titulo: "Jogo 4",
-    data: "30/12/2026",
+    data: "30/11/2026",
     formato: "PARTIDA ÚNICA",
     duracao: "25:32",
     mvp: "Igor",

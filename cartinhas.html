@@ -287,29 +287,11 @@
       filter: drop-shadow(0 20px 32px var(--tier-glow));
     }
 
-    /* TIERS — CADA UM COM SEU FORMATO DE ESCUDO */
     .tcg-card.tier-god {
       --tier-color: #f59e0b;
       --tier-glow: rgba(245, 158, 11, 0.55);
       --tier-bg: radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.36), rgba(120, 53, 15, 0.38) 50%, #0e0b06 95%);
-      --shield-clip: polygon(
-        50% 0%,
-        63% 7%,
-        82% 2%,
-        92% 13%,
-        100% 18%,
-        95% 32%,
-        99% 72%,
-        82% 88%,
-        50% 100%,
-        18% 88%,
-        1% 72%,
-        5% 32%,
-        0% 18%,
-        8% 13%,
-        18% 2%,
-        37% 7%
-      );
+      --shield-clip: polygon(50% 0%, 63% 7%, 82% 2%, 92% 13%, 100% 18%, 95% 32%, 99% 72%, 82% 88%, 50% 100%, 18% 88%, 1% 72%, 5% 32%, 0% 18%, 8% 13%, 18% 2%, 37% 7%);
       --inner-pad-bottom: 26px;
       background: linear-gradient(135deg, #fef08a 0%, #f59e0b 28%, #78350f 55%, #fde047 80%, #b45309 100%);
     }
@@ -327,19 +309,7 @@
       --tier-color: #10b981;
       --tier-glow: rgba(16, 185, 129, 0.42);
       --tier-bg: radial-gradient(circle at 50% 35%, rgba(52, 211, 153, 0.25), rgba(6, 78, 59, 0.38) 55%, #07120e 95%);
-      --shield-clip: polygon(
-        14% 3%,
-        86% 3%,
-        100% 14%,
-        100% 74%,
-        86% 88%,
-        64% 95%,
-        50% 100%,
-        36% 95%,
-        14% 88%,
-        0% 74%,
-        0% 14%
-      );
+      --shield-clip: polygon(14% 3%, 86% 3%, 100% 14%, 100% 74%, 86% 88%, 64% 95%, 50% 100%, 36% 95%, 14% 88%, 0% 74%, 0% 14%);
       --inner-pad-bottom: 26px;
       background: linear-gradient(135deg, #a7f3d0 0%, #10b981 32%, #064e3b 60%, #6ee7b7 85%, #047857 100%);
     }
@@ -376,7 +346,6 @@
       opacity: 0.78;
     }
 
-    /* COROA DECORATIVA NO TOPO */
     .card-crown {
       position: absolute;
       top: 10px;
@@ -435,7 +404,6 @@
       margin-top: 4px;
     }
 
-    /* OVERALL GRANDE ESQUERDO */
     .card-ovr-col {
       position: absolute;
       left: 0;
@@ -474,7 +442,6 @@
       color: #fff;
     }
 
-    /* SELOS LATERAIS DIREITOS */
     .card-side-badges {
       position: absolute;
       right: 0;
@@ -511,7 +478,6 @@
       border-color: rgba(239, 68, 68, 0.5);
     }
 
-    /* FOTO DO JOGADOR */
     .card-portrait {
       width: 176px;
       height: 196px;
@@ -536,7 +502,6 @@
       display: block;
     }
 
-    /* RODAPÉ DA CARTA */
     .card-footer-stats {
       position: relative;
       z-index: 3;
@@ -551,23 +516,9 @@
       margin-top: 8px;
     }
 
-    .c-stat span {
-      display: block;
-    }
-
-    .c-stat-l {
-      font-size: 0.58rem;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      letter-spacing: 0.5px;
-    }
-
-    .c-stat-v {
-      font-family: 'Oswald', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #fff;
-    }
+    .c-stat span { display: block; }
+    .c-stat-l { font-size: 0.58rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; }
+    .c-stat-v { font-family: 'Oswald', sans-serif; font-size: 0.92rem; font-weight: 700; color: #fff; }
 
     .card-lane-emblem {
       margin: 6px auto 0;
@@ -583,7 +534,6 @@
       z-index: 3;
     }
 
-    /* LEGENDA DE TIERS */
     .tier-legend {
       max-width: 1240px;
       margin: 24px auto 48px;
@@ -601,17 +551,8 @@
       text-align: center;
     }
 
-    .legend-item strong {
-      display: block;
-      font-family: 'Oswald', sans-serif;
-      font-size: 1rem;
-      letter-spacing: 0.6px;
-    }
-
-    .legend-item span {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
+    .legend-item strong { display: block; font-family: 'Oswald', sans-serif; font-size: 1rem; letter-spacing: 0.6px; }
+    .legend-item span { font-size: 0.78rem; color: var(--text-muted); }
 
     footer {
       border-top: 1px solid var(--border);
@@ -622,23 +563,13 @@
     }
 
     @media (max-width: 980px) {
-      .tier-legend-box {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .tier-legend-box { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (max-width: 820px) {
-      .tier-legend-box {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .nav-container {
-        flex-direction: column;
-        height: auto;
-        padding: 12px 16px;
-      }
-      nav ul {
-        max-width: 100%;
-      }
+      .tier-legend-box { grid-template-columns: repeat(2, 1fr); }
+      .nav-container { flex-direction: column; height: auto; padding: 12px 16px; }
+      nav ul { max-width: 100%; }
     }
   </style>
 </head>
@@ -675,32 +606,32 @@
         </div>
 
         <div class="mode-switch" id="modo-switch">
-          <button class="mode-btn active" data-mode="5X5">5x5</button>
-          <button class="mode-btn" data-mode="X1">X1</button>
-          <button class="mode-btn" data-mode="ARAM">ARAM</button>
+          <button type="button" class="mode-btn active" data-mode="5X5">5x5</button>
+          <button type="button" class="mode-btn" data-mode="X1">X1</button>
+          <button type="button" class="mode-btn" data-mode="ARAM">ARAM</button>
         </div>
       </div>
 
       <div class="controls-bar">
         <div class="filter-group" id="filtros-tier">
-          <button class="chip-btn active" data-tier="TODOS">Todos Tiers</button>
-          <button class="chip-btn" data-tier="GOD">GOD (90+)</button>
-          <button class="chip-btn" data-tier="CRAQUE">Craque (80-89)</button>
-          <button class="chip-btn" data-tier="BOM">Bom (70-79)</button>
-          <button class="chip-btn" data-tier="MEDIANO">Mediano (60-69)</button>
-          <button class="chip-btn" data-tier="BAGRE">Bagre (0-59)</button>
-          <button class="chip-btn" data-tier="SUMIDO">Sumido</button>
+          <button type="button" class="chip-btn active" data-tier="TODOS">Todos Tiers</button>
+          <button type="button" class="chip-btn" data-tier="GOD">GOD (90+)</button>
+          <button type="button" class="chip-btn" data-tier="CRAQUE">Craque (80-89)</button>
+          <button type="button" class="chip-btn" data-tier="BOM">Bom (70-79)</button>
+          <button type="button" class="chip-btn" data-tier="MEDIANO">Mediano (60-69)</button>
+          <button type="button" class="chip-btn" data-tier="BAGRE">Bagre (0-59)</button>
+          <button type="button" class="chip-btn" data-tier="SUMIDO">Sumido</button>
         </div>
 
         <div class="filter-group" id="filtros-rota">
-          <button class="chip-btn active" data-rota="TODAS">Geral (Todas)</button>
-          <button class="chip-btn" data-rota="TOP">TOP</button>
-          <button class="chip-btn" data-rota="JUNGLE">JG</button>
-          <button class="chip-btn" data-rota="MID">MID</button>
-          <button class="chip-btn" data-rota="ADC">ADC</button>
-          <button class="chip-btn" data-rota="SUP">SUP</button>
-          <button class="chip-btn" data-rota="SOLO">X1</button>
-          <button class="chip-btn" data-rota="ARAM">ARAM</button>
+          <button type="button" class="chip-btn active" data-rota="TODAS">Geral (Todas)</button>
+          <button type="button" class="chip-btn" data-rota="TOP">TOP</button>
+          <button type="button" class="chip-btn" data-rota="JUNGLE">JG</button>
+          <button type="button" class="chip-btn" data-rota="MID">MID</button>
+          <button type="button" class="chip-btn" data-rota="ADC">ADC</button>
+          <button type="button" class="chip-btn" data-rota="SUP">SUP</button>
+          <button type="button" class="chip-btn" data-rota="SOLO">X1</button>
+          <button type="button" class="chip-btn" data-rota="ARAM">ARAM</button>
         </div>
 
         <input type="text" id="busca-nick" class="search-input" placeholder="Buscar jogador...">
@@ -744,7 +675,7 @@
     let buscaAtual = "";
 
     function duracaoParaMinutos(duracaoStr) {
-      if (!duracaoStr || !duracaoStr.includes(":")) return 0;
+      if (!duracaoStr || typeof duracaoStr !== "string" || !duracaoStr.includes(":")) return 0;
       const [m, s] = duracaoStr.split(":").map(Number);
       return Number.isNaN(m) || Number.isNaN(s) ? 0 : m + s / 60;
     }
@@ -802,8 +733,8 @@
       if (modo === "X1") {
         const kd = st.d > 0 ? st.k / st.d : st.k;
         const bruto = wr * 0.56 + Math.min(kd / 1.5, 1) * 44;
-        const final = baseNeutra * (1 - confianca) + bruto * confianca;
-        const ovr = aplicarTetoVolume(Math.max(1, Math.round(final)), st.jogos);
+        const notaFinal = baseNeutra * (1 - confianca) + bruto * confianca;
+        const ovr = aplicarTetoVolume(Math.max(1, Math.round(notaFinal)), st.jogos);
         return {
           ovr,
           ovrDisplay: String(ovr),
@@ -821,8 +752,8 @@
         const kda = st.d > 0 ? (st.k + st.a) / st.d : (st.k + st.a);
         const kp = Math.round((st.kpSoma / st.jogos) * 100);
         const bruto = wr * 0.28 + Math.min(kda / 3.3, 1) * 38 + Math.min(kp / 78, 1) * 34;
-        const final = baseNeutra * (1 - confianca) + bruto * confianca;
-        const ovr = aplicarTetoVolume(Math.max(1, Math.round(final)), st.jogos);
+        const notaFinal = baseNeutra * (1 - confianca) + bruto * confianca;
+        const ovr = aplicarTetoVolume(Math.max(1, Math.round(notaFinal)), st.jogos);
         return {
           ovr,
           ovrDisplay: String(ovr),
@@ -839,13 +770,52 @@
       const kda = st.d > 0 ? (st.k + st.a) / st.d : (st.k + st.a);
       const dpm = st.min > 0 ? Math.round(st.dano / st.min) : 0;
 
-      const refDpmMapa = {
-        TOP: 480,
-        JUNGLE: 450,
-        MID: 560,
-        ADC: 600,
-        SUP: 240
-      };
+      // Ajuste focado APENAS no MID: mais peso para KDA/DPM e penalidade em amostra curta com WR inflado
+      if (rota === "MID") {
+        const kdaMidScore = Math.min(kda / 3.6, 1.35) * 38;
+        const dpmMidScore = st.min > 0 ? Math.min(dpm / 950, 1.35) * 30 : 12;
+        const wrAjustado = st.jogos === 1 ? (wr * 0.45 + 50 * 0.55) : wr;
+        const brutoMid = wrAjustado * 0.22 + kdaMidScore + dpmMidScore;
+        const confMid = st.jogos / (st.jogos + 1.8);
+        const notaMid = baseNeutra * (1 - confMid) + brutoMid * confMid;
+        const ovr = aplicarTetoVolume(Math.max(1, Math.round(notaMid)), st.jogos);
+        return {
+          ovr,
+          ovrDisplay: String(ovr),
+          isSumido: false,
+          jogos: st.jogos,
+          kdaTxt: kda.toFixed(2),
+          wrTxt: `${wrNum}%`,
+          extraLabel: "DPM",
+          extraVal: dpm > 0 ? `${dpm}` : "-",
+          trend
+        };
+      }
+
+      // Ajuste focado APENAS no SUP: meio-termo equilibrado entre KDA, APM e WR
+      if (rota === "SUP") {
+        const apm = st.min > 0 ? st.a / st.min : 0.4;
+        const kdaSupScore = Math.min(kda / 3.4, 1.25) * 37;
+        const apmSupScore = Math.min(apm / 0.5, 1.2) * 16;
+        const dpmSupBonus = st.min > 0 ? Math.min(dpm / 220, 1.15) * 7 : 3.5;
+        const brutoSup = wr * 0.34 + kdaSupScore + apmSupScore + dpmSupBonus;
+        const notaSup = baseNeutra * (1 - confianca) + brutoSup * confianca;
+        const ovr = aplicarTetoVolume(Math.max(1, Math.round(notaSup)), st.jogos);
+        return {
+          ovr,
+          ovrDisplay: String(ovr),
+          isSumido: false,
+          jogos: st.jogos,
+          kdaTxt: kda.toFixed(2),
+          wrTxt: `${wrNum}%`,
+          extraLabel: "DPM",
+          extraVal: dpm > 0 ? `${dpm}` : "-",
+          trend
+        };
+      }
+
+      // Demais rotas e 5x5 geral: fórmula original preservada
+      const refDpmMapa = { TOP: 480, JUNGLE: 450, MID: 560, ADC: 600, SUP: 240 };
       const refDpm = refDpmMapa[rota] || 520;
       const refKda = rota === "SUP" ? 3.5 : (rota === "TOP" ? 2.9 : 3.1);
 
@@ -862,8 +832,8 @@
       }
 
       const bruto = wr * 0.38 + kdaPontos + dpmBase + dpmExcesso;
-      const final = baseNeutra * (1 - confianca) + bruto * confianca;
-      const ovr = aplicarTetoVolume(Math.max(1, Math.round(final)), st.jogos);
+      const notaFinal = baseNeutra * (1 - confianca) + bruto * confianca;
+      const ovr = aplicarTetoVolume(Math.max(1, Math.round(notaFinal)), st.jogos);
 
       return {
         ovr,
@@ -947,7 +917,6 @@
 
       if (typeof partidasAram !== "undefined" && Array.isArray(partidasAram)) {
         partidasAram.forEach(p => {
-          const min = Math.max(duracaoParaMinutos(p.duracao), 1);
           [
             { time: p.timeAzul, venceu: Boolean(p.timeAzul?.venceu) },
             { time: p.timeVermelho, venceu: Boolean(p.timeVermelho?.venceu) }
@@ -1085,21 +1054,23 @@
           </a>
         `;
       }).join("");
-
-      ativarTilt3D();
     }
 
-    function ativarTilt3D() {
-      document.querySelectorAll("[data-tilt]").forEach(card => {
-        card.addEventListener("mousemove", e => {
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = `perspective(900px) rotateX(${(-y * 14).toFixed(1)}deg) rotateY(${(x * 14).toFixed(1)}deg) translateY(-6px)`;
-        });
-        card.addEventListener("mouseleave", () => {
+    function ativarTilt3DGlobal() {
+      const grid = document.getElementById("grid-cartinhas");
+      grid.addEventListener("mousemove", e => {
+        const card = e.target.closest("[data-tilt]");
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 14).toFixed(1)}deg) rotateY(${(x * 14).toFixed(1)}deg) translateY(-6px)`;
+      });
+      grid.addEventListener("mouseout", e => {
+        const card = e.target.closest("[data-tilt]");
+        if (card && !card.contains(e.relatedTarget)) {
           card.style.transform = "";
-        });
+        }
       });
     }
 
@@ -1147,7 +1118,10 @@
       renderizarCartinhas();
     });
 
-    document.addEventListener("DOMContentLoaded", renderizarCartinhas);
+    document.addEventListener("DOMContentLoaded", () => {
+      ativarTilt3DGlobal();
+      renderizarCartinhas();
+    });
   </script>
 </body>
 </html>

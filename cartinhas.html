@@ -671,7 +671,7 @@
       <div class="banner-top">
         <div>
           <h1>Cartinhas da Nissinha</h1>
-          <p id="subtitulo-cartinhas">Ranking geral por jogador · 1J até 82 · 2J até 88 · 3+J liberado para GOD</p>
+          <p id="subtitulo-cartinhas">Ranking geral por jogador · 1J até 79 · 2J até 86 · 3+J liberado para GOD</p>
         </div>
 
         <div class="mode-switch" id="modo-switch">
@@ -768,8 +768,8 @@
     }
 
     function aplicarTetoVolume(nota, jogos) {
-      if (jogos <= 1) return Math.min(nota, 82);
-      if (jogos === 2) return Math.min(nota, 88);
+      if (jogos <= 1) return Math.min(nota, 79);
+      if (jogos === 2) return Math.min(nota, 86);
       return Math.min(nota, 99);
     }
 
@@ -838,11 +838,33 @@
 
       const kda = st.d > 0 ? (st.k + st.a) / st.d : (st.k + st.a);
       const dpm = st.min > 0 ? Math.round(st.dano / st.min) : 0;
-      const refDpm = rota === "SUP" ? 240 : (rota === "JUNGLE" ? 460 : 580);
-      const refKda = rota === "SUP" ? 3.5 : 3.1;
-      const bruto = wr * 0.38 + Math.min(kda / refKda, 1) * 40 + Math.min(dpm / refDpm, 1) * 22;
+
+      const refDpmMapa = {
+        TOP: 480,
+        JUNGLE: 450,
+        MID: 560,
+        ADC: 600,
+        SUP: 240
+      };
+      const refDpm = refDpmMapa[rota] || 520;
+      const refKda = rota === "SUP" ? 3.5 : (rota === "TOP" ? 2.9 : 3.1);
+
+      const kdaRatio = Math.min(kda / refKda, 1.15) / 1.15;
+      const kdaPontos = Math.pow(kdaRatio, 0.85) * 38;
+
+      const dpmRatio = st.min > 0 ? dpm / refDpm : 0.85;
+      const dpmBase = Math.min(dpmRatio, 1) * 24;
+
+      let dpmExcesso = 0;
+      if (dpmRatio > 1) {
+        const pesoLane = rota === "ADC" ? 6.5 : (rota === "MID" ? 5.0 : 4.0);
+        dpmExcesso = Math.min(Math.log1p(dpmRatio - 1) * pesoLane, 8);
+      }
+
+      const bruto = wr * 0.38 + kdaPontos + dpmBase + dpmExcesso;
       const final = baseNeutra * (1 - confianca) + bruto * confianca;
       const ovr = aplicarTetoVolume(Math.max(1, Math.round(final)), st.jogos);
+
       return {
         ovr,
         ovrDisplay: String(ovr),
@@ -869,7 +891,7 @@
         porAram[nick] = criarBlocoStats();
       });
 
-      if (Array.isArray(partidas)) {
+      if (typeof partidas !== "undefined" && Array.isArray(partidas)) {
         partidas.forEach(p => {
           const isX1 = ehX1(p);
           const min = duracaoParaMinutos(p.duracao);
@@ -923,7 +945,7 @@
         });
       }
 
-      if (Array.isArray(partidasAram)) {
+      if (typeof partidasAram !== "undefined" && Array.isArray(partidasAram)) {
         partidasAram.forEach(p => {
           const min = Math.max(duracaoParaMinutos(p.duracao), 1);
           [
@@ -998,11 +1020,11 @@
       const sub = document.getElementById("subtitulo-cartinhas");
 
       if (modoAtual === "5X5" && ROTAS_5X5.includes(rotaAtual)) {
-        sub.textContent = `Ranking na rota ${ROTA_LABEL[rotaAtual]} · 1J até 82 · 2J até 88 · 3+J liberado para GOD`;
+        sub.textContent = `Ranking na rota ${ROTA_LABEL[rotaAtual]} · 1J até 79 · 2J até 86 · 3+J liberado para GOD`;
       } else if (modoAtual === "5X5") {
-        sub.textContent = "Ranking geral por jogador · 1J até 82 · 2J até 88 · 3+J liberado para GOD";
+        sub.textContent = "Ranking geral por jogador · 1J até 79 · 2J até 86 · 3+J liberado para GOD";
       } else {
-        sub.textContent = `Ranking ${modoAtual} por jogador · 1J até 82 · 2J até 88 · 3+J liberado para GOD`;
+        sub.textContent = `Ranking ${modoAtual} por jogador · 1J até 79 · 2J até 86 · 3+J liberado para GOD`;
       }
 
       const lista = calcularCartinhas()

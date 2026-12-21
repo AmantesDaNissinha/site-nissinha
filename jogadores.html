@@ -41,7 +41,7 @@
       color: var(--text-main);
       font-family: 'Inter', sans-serif;
       line-height: 1.5;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     a {
@@ -167,6 +167,8 @@
       flex-wrap: wrap;
       gap: 12px;
       align-items: center;
+      min-width: 0;
+      width: 100%;
     }
 
     .search-input {
@@ -287,6 +289,7 @@
       flex-direction: column;
       color: inherit;
       text-decoration: none;
+      min-width: 0;
     }
 
     .player-card:hover {
@@ -745,6 +748,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     .lane-card-header {
@@ -755,6 +759,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .lane-card.aram-card .lane-card-header {
@@ -777,6 +782,7 @@
       border-radius: 4px;
       background-color: rgba(230, 36, 41, 0.15);
       color: var(--primary);
+      white-space: nowrap;
     }
 
     .lane-card.aram-card .lane-badge {
@@ -786,7 +792,7 @@
 
     .lane-highlights {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
       padding: 12px 14px;
       border-bottom: 1px solid var(--border);
@@ -805,6 +811,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-width: 0;
     }
 
     .lane-highlight-label {
@@ -906,8 +913,13 @@
       .mode-split {
         grid-template-columns: 1fr;
       }
+      .search-input {
+        width: 100%;
+        min-width: 0;
+      }
     }
   </style>
+  <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 
@@ -1057,8 +1069,8 @@
     }
 
     function aplicarTetoVolume(nota, jogos) {
-      if (jogos <= 1) return Math.min(nota, 82);
-      if (jogos === 2) return Math.min(nota, 88);
+      if (jogos <= 1) return Math.min(nota, 79);
+      if (jogos === 2) return Math.min(nota, 86);
       return Math.min(nota, 99);
     }
 
@@ -1087,17 +1099,51 @@
       }
 
       const wr = (est.vitorias5x5 / jogos5x5) * 100;
+      const wrNum = Math.round(wr);
       const kda = est.d5x5 > 0 ? (est.k5x5 + est.a5x5) / est.d5x5 : (est.k5x5 + est.a5x5);
       const dpm = est.minutos5x5 > 0 ? Math.round(est.dano5x5 / est.minutos5x5) : 0;
-
-      const refDpm = rotaPrincipal === "SUP" ? 240 : (rotaPrincipal === "JUNGLE" ? 460 : 580);
-      const refKda = rotaPrincipal === "SUP" ? 3.5 : 3.1;
-      const bruto = wr * 0.38 + Math.min(kda / refKda, 1) * 40 + Math.min(dpm / refDpm, 1) * 22;
-
       const baseNeutra = 66;
       const confianca = jogos5x5 / (jogos5x5 + 1.6);
-      const final = baseNeutra * (1 - confianca) + bruto * confianca;
-      const ovr = aplicarTetoVolume(Math.max(1, Math.round(final)), jogos5x5);
+      const rota = rotaPrincipal || "TOP";
+
+      let ovr;
+      if (rota === "MID") {
+        const kdaMidScore = Math.min(kda / 3.6, 1.35) * 38;
+        const dpmMidScore = est.minutos5x5 > 0 ? Math.min(dpm / 950, 1.35) * 30 : 12;
+        const wrAjustado = jogos5x5 === 1 ? (wr * 0.45 + 50 * 0.55) : wr;
+        const brutoMid = wrAjustado * 0.22 + kdaMidScore + dpmMidScore;
+        const confMid = jogos5x5 / (jogos5x5 + 1.8);
+        const notaMid = baseNeutra * (1 - confMid) + brutoMid * confMid;
+        ovr = aplicarTetoVolume(Math.max(1, Math.round(notaMid)), jogos5x5);
+      } else if (rota === "SUP") {
+        const apm = est.minutos5x5 > 0 ? est.a5x5 / est.minutos5x5 : 0.4;
+        const kdaSupScore = Math.min(kda / 3.4, 1.25) * 37;
+        const apmSupScore = Math.min(apm / 0.5, 1.2) * 16;
+        const dpmSupBonus = est.minutos5x5 > 0 ? Math.min(dpm / 220, 1.15) * 7 : 3.5;
+        const brutoSup = wr * 0.34 + kdaSupScore + apmSupScore + dpmSupBonus;
+        const notaSup = baseNeutra * (1 - confianca) + brutoSup * confianca;
+        ovr = aplicarTetoVolume(Math.max(1, Math.round(notaSup)), jogos5x5);
+      } else {
+        const refDpmMapa = { TOP: 480, JUNGLE: 450, MID: 560, ADC: 600, SUP: 240 };
+        const refDpm = refDpmMapa[rota] || 520;
+        const refKda = rota === "SUP" ? 3.5 : (rota === "TOP" ? 2.9 : 3.1);
+
+        const kdaRatio = Math.min(kda / refKda, 1.15) / 1.15;
+        const kdaPontos = Math.pow(kdaRatio, 0.85) * 38;
+
+        const dpmRatio = est.minutos5x5 > 0 ? dpm / refDpm : 0.85;
+        const dpmBase = Math.min(dpmRatio, 1) * 24;
+
+        let dpmExcesso = 0;
+        if (dpmRatio > 1) {
+          const pesoLane = rota === "ADC" ? 6.5 : (rota === "MID" ? 5.0 : 4.0);
+          dpmExcesso = Math.min(Math.log1p(dpmRatio - 1) * pesoLane, 8);
+        }
+
+        const bruto = wr * 0.38 + kdaPontos + dpmBase + dpmExcesso;
+        const notaFinal = baseNeutra * (1 - confianca) + bruto * confianca;
+        ovr = aplicarTetoVolume(Math.max(1, Math.round(notaFinal)), jogos5x5);
+      }
 
       return {
         ovr,
@@ -1105,7 +1151,7 @@
         isSumido: false,
         jogos5x5,
         kdaTxt: kda.toFixed(2),
-        wrTxt: `${Math.round(wr)}%`,
+        wrTxt: `${wrNum}%`,
         dpmTxt: dpm > 0 ? String(dpm) : "-",
         tier: classificarTier(ovr, false)
       };
@@ -1202,151 +1248,149 @@
         };
       });
 
-      if (typeof partidas !== "undefined") {
-        partidas.forEach(p => {
-          const isSolo = ehPartidaSolo(p);
-          const minutosPartida = duracaoParaMinutos(p.duracao);
-          const lados = [
-            { time: p.timeAzul, venceu: p.timeAzul.venceu },
-            { time: p.timeVermelho, venceu: p.timeVermelho.venceu }
-          ];
+      const partidasSafe = (typeof partidas !== "undefined" && Array.isArray(partidas)) ? partidas : [];
+      partidasSafe.forEach(p => {
+        const isSolo = ehPartidaSolo(p);
+        const minutosPartida = duracaoParaMinutos(p.duracao);
+        const lados = [
+          { time: p.timeAzul, venceu: p.timeAzul?.venceu },
+          { time: p.timeVermelho, venceu: p.timeVermelho?.venceu }
+        ];
 
-          lados.forEach(l => {
-            l.time.jogadores.forEach(reg => {
-              const nick = reg.nick;
-              if (!estatisticasJogadores[nick]) return;
+        lados.forEach(l => {
+          (l.time?.jogadores || []).forEach(reg => {
+            const nick = reg.nick;
+            if (!estatisticasJogadores[nick]) return;
 
-              const est = estatisticasJogadores[nick];
-              const k = Number(reg.k) || 0;
-              const d = Number(reg.d) || 0;
-              const a = Number(reg.a) || 0;
-              const dano = Number(reg.dano) || 0;
-              const fb = Boolean(reg.firstBlood || p.firstBlood === nick);
-              const venceu = Boolean(l.venceu);
+            const est = estatisticasJogadores[nick];
+            const k = Number(reg.k) || 0;
+            const d = Number(reg.d) || 0;
+            const a = Number(reg.a) || 0;
+            const dano = Number(reg.dano) || 0;
+            const fb = Boolean(reg.firstBlood || p.firstBlood === nick);
+            const venceu = Boolean(l.venceu);
 
-              est.jogos += 1;
-              if (venceu) est.vitorias += 1;
-              est.somaK += k;
-              est.somaD += d;
-              est.somaA += a;
+            est.jogos += 1;
+            if (venceu) est.vitorias += 1;
+            est.somaK += k;
+            est.somaD += d;
+            est.somaA += a;
 
-              let rota = reg.rota ? reg.rota.toUpperCase() : "TOP";
-              if (isSolo) {
-                rota = "SOLO";
-                est.jogosX1 += 1;
-                if (venceu) est.vitoriasX1 += 1;
-              } else {
-                est.jogos5x5 += 1;
-                if (venceu) est.vitorias5x5 += 1;
-                est.k5x5 += k;
-                est.d5x5 += d;
-                est.a5x5 += a;
-                if (dano > 0 && minutosPartida > 0) {
-                  est.dano5x5 += dano;
-                  est.minutos5x5 += minutosPartida;
-                }
-                if (fb) est.firstBloods5x5 += 1;
-                if (ROTAS_5X5.includes(rota)) {
-                  est.rotas5x5[rota] = (est.rotas5x5[rota] || 0) + 1;
+            let rota = reg.rota ? reg.rota.toUpperCase() : "TOP";
+            if (isSolo) {
+              rota = "SOLO";
+              est.jogosX1 += 1;
+              if (venceu) est.vitoriasX1 += 1;
+            } else {
+              est.jogos5x5 += 1;
+              if (venceu) est.vitorias5x5 += 1;
+              est.k5x5 += k;
+              est.d5x5 += d;
+              est.a5x5 += a;
+              if (dano > 0 && minutosPartida > 0) {
+                est.dano5x5 += dano;
+                est.minutos5x5 += minutosPartida;
+              }
+              if (fb) est.firstBloods5x5 += 1;
+              if (ROTAS_5X5.includes(rota)) {
+                est.rotas5x5[rota] = (est.rotas5x5[rota] || 0) + 1;
+              }
+            }
+
+            est.rotas[rota] = (est.rotas[rota] || 0) + 1;
+
+            if (mapaLanes[rota]) {
+              if (!mapaLanes[rota][nick]) {
+                mapaLanes[rota][nick] = { nick: nick, jogos: 0, vitorias: 0, k: 0, d: 0, a: 0 };
+              }
+              mapaLanes[rota][nick].jogos += 1;
+              if (venceu) mapaLanes[rota][nick].vitorias += 1;
+              mapaLanes[rota][nick].k += k;
+              mapaLanes[rota][nick].d += d;
+              mapaLanes[rota][nick].a += a;
+
+              if ((k + d + a) > 0) {
+                const kdaPartida = (k + a) / (d || 1);
+                const atual = recordesUnicosLane[rota];
+                if (
+                  !atual ||
+                  kdaPartida > atual.kda ||
+                  (kdaPartida === atual.kda && d === 0 && atual.d > 0)
+                ) {
+                  recordesUnicosLane[rota] = {
+                    nick: nick,
+                    kda: kdaPartida,
+                    k: k,
+                    d: d,
+                    a: a
+                  };
                 }
               }
+            }
 
-              est.rotas[rota] = (est.rotas[rota] || 0) + 1;
-
-              if (mapaLanes[rota]) {
-                if (!mapaLanes[rota][nick]) {
-                  mapaLanes[rota][nick] = { nick: nick, jogos: 0, vitorias: 0, k: 0, d: 0, a: 0 };
+            if (reg.campeao) {
+              const alvo = isSolo ? est.campeoesX1 : est.campeoes5x5;
+              [est.campeoes, alvo].forEach(mapaCamp => {
+                if (!mapaCamp[reg.campeao]) {
+                  mapaCamp[reg.campeao] = { picks: 0, vitorias: 0, k: 0, d: 0, a: 0 };
                 }
-                mapaLanes[rota][nick].jogos += 1;
-                if (venceu) mapaLanes[rota][nick].vitorias += 1;
-                mapaLanes[rota][nick].k += k;
-                mapaLanes[rota][nick].d += d;
-                mapaLanes[rota][nick].a += a;
-
-                if ((k + d + a) > 0) {
-                  const kdaPartida = (k + a) / (d || 1);
-                  const atual = recordesUnicosLane[rota];
-                  if (
-                    !atual ||
-                    kdaPartida > atual.kda ||
-                    (kdaPartida === atual.kda && d === 0 && atual.d > 0)
-                  ) {
-                    recordesUnicosLane[rota] = {
-                      nick: nick,
-                      kda: kdaPartida,
-                      k: k,
-                      d: d,
-                      a: a
-                    };
-                  }
-                }
-              }
-
-              if (reg.campeao) {
-                const alvo = isSolo ? est.campeoesX1 : est.campeoes5x5;
-                [est.campeoes, alvo].forEach(mapaCamp => {
-                  if (!mapaCamp[reg.campeao]) {
-                    mapaCamp[reg.campeao] = { picks: 0, vitorias: 0, k: 0, d: 0, a: 0 };
-                  }
-                  mapaCamp[reg.campeao].picks += 1;
-                  if (venceu) mapaCamp[reg.campeao].vitorias += 1;
-                  mapaCamp[reg.campeao].k += k;
-                  mapaCamp[reg.campeao].d += d;
-                  mapaCamp[reg.campeao].a += a;
-                });
-              }
-            });
+                mapaCamp[reg.campeao].picks += 1;
+                if (venceu) mapaCamp[reg.campeao].vitorias += 1;
+                mapaCamp[reg.campeao].k += k;
+                mapaCamp[reg.campeao].d += d;
+                mapaCamp[reg.campeao].a += a;
+              });
+            }
           });
         });
-      }
+      });
 
-      if (typeof partidasAram !== "undefined" && Array.isArray(partidasAram)) {
-        partidasAram.forEach(p => {
-          const minutos = Math.max(duracaoParaMinutos(p.duracao), 1);
-          const lados = [
-            { time: p.timeAzul, venceu: Boolean(p.timeAzul?.venceu) },
-            { time: p.timeVermelho, venceu: Boolean(p.timeVermelho?.venceu) }
-          ];
+      const partidasAramSafe = (typeof partidasAram !== "undefined" && Array.isArray(partidasAram)) ? partidasAram : [];
+      partidasAramSafe.forEach(p => {
+        const minutos = Math.max(duracaoParaMinutos(p.duracao), 1);
+        const lados = [
+          { time: p.timeAzul, venceu: Boolean(p.timeAzul?.venceu) },
+          { time: p.timeVermelho, venceu: Boolean(p.timeVermelho?.venceu) }
+        ];
 
-          lados.forEach(({ time, venceu }) => {
-            const jogadores = time?.jogadores || [];
-            const killsTime = jogadores.reduce((acc, j) => acc + (Number(j.k) || 0), 0);
+        lados.forEach(({ time, venceu }) => {
+          const jogadores = time?.jogadores || [];
+          const killsTime = jogadores.reduce((acc, j) => acc + (Number(j.k) || 0), 0);
 
-            jogadores.forEach(reg => {
-              const nick = reg.nick;
-              if (!estatisticasJogadores[nick]) return;
+          jogadores.forEach(reg => {
+            const nick = reg.nick;
+            if (!estatisticasJogadores[nick]) return;
 
-              const est = estatisticasJogadores[nick];
-              const k = Number(reg.k) || 0;
-              const d = Number(reg.d) || 0;
-              const a = Number(reg.a) || 0;
-              const dano = Number(reg.dano) || 0;
-              const kpPartida = killsTime > 0 ? Math.min((k + a) / killsTime, 1) : 0;
+            const est = estatisticasJogadores[nick];
+            const k = Number(reg.k) || 0;
+            const d = Number(reg.d) || 0;
+            const a = Number(reg.a) || 0;
+            const dano = Number(reg.dano) || 0;
+            const kpPartida = killsTime > 0 ? Math.min((k + a) / killsTime, 1) : 0;
 
-              est.jogosAram += 1;
-              if (venceu) est.vitoriasAram += 1;
-              est.kAram += k;
-              est.dAram += d;
-              est.aAram += a;
-              est.danoAram += dano;
-              est.minutosAram += minutos;
-              est.kpSomaAram += kpPartida;
-              if (reg.firstBlood || p.firstBlood === nick) est.firstBloodsAram += 1;
+            est.jogosAram += 1;
+            if (venceu) est.vitoriasAram += 1;
+            est.kAram += k;
+            est.dAram += d;
+            est.aAram += a;
+            est.danoAram += dano;
+            est.minutosAram += minutos;
+            est.kpSomaAram += kpPartida;
+            if (reg.firstBlood || p.firstBlood === nick) est.firstBloodsAram += 1;
 
-              if (reg.campeao) {
-                if (!est.campeoesAram[reg.campeao]) {
-                  est.campeoesAram[reg.campeao] = { picks: 0, vitorias: 0, k: 0, d: 0, a: 0 };
-                }
-                est.campeoesAram[reg.campeao].picks += 1;
-                if (venceu) est.campeoesAram[reg.campeao].vitorias += 1;
-                est.campeoesAram[reg.campeao].k += k;
-                est.campeoesAram[reg.campeao].d += d;
-                est.campeoesAram[reg.campeao].a += a;
+            if (reg.campeao) {
+              if (!est.campeoesAram[reg.campeao]) {
+                est.campeoesAram[reg.campeao] = { picks: 0, vitorias: 0, k: 0, d: 0, a: 0 };
               }
-            });
+              est.campeoesAram[reg.campeao].picks += 1;
+              if (venceu) est.campeoesAram[reg.campeao].vitorias += 1;
+              est.campeoesAram[reg.campeao].k += k;
+              est.campeoesAram[reg.campeao].d += d;
+              est.campeoesAram[reg.campeao].a += a;
+            }
           });
         });
-      }
+      });
 
       return { estatisticasJogadores, mapaLanes, recordesUnicosLane };
     }
@@ -1657,19 +1701,21 @@
 
             ${destaquesHtml}
 
-            <table class="lane-table">
-              <thead>
-                <tr>
-                  <th>Jogador</th>
-                  <th class="num">Jogos</th>
-                  <th class="num">Winrate</th>
-                  ${ehSolo ? "" : `<th class="num">KDA</th>`}
-                </tr>
-              </thead>
-              <tbody>
-                ${linhasTabela || `<tr><td colspan="${ehSolo ? 3 : 4}" style="color: var(--text-muted); text-align: center;">Nenhum registro nesta categoria.</td></tr>`}
-              </tbody>
-            </table>
+            <div class="table-scroll">
+              <table class="lane-table">
+                <thead>
+                  <tr>
+                    <th>Jogador</th>
+                    <th class="num">Jogos</th>
+                    <th class="num">Winrate</th>
+                    ${ehSolo ? "" : `<th class="num">KDA</th>`}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${linhasTabela || `<tr><td colspan="${ehSolo ? 3 : 4}" style="color: var(--text-muted); text-align: center;">Nenhum registro nesta categoria.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
           </article>
         `;
       }).join('');
@@ -1746,7 +1792,7 @@
             </div>
           </div>
 
-          <div style="overflow-x: auto;">
+          <div class="table-scroll">
             <table class="lane-table">
               <thead>
                 <tr>

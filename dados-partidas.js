@@ -1001,5 +1001,75 @@ const partidas = [
         { nick: "Matheus", rota: "SUP",    campeao: "Nautilus", k: 0, d: 7, a: 6, cs: 22,  visao: 31, dano: 2111,  firstBlood: false }
       ]
     }
+  },
+  {
+    id: "46",
+    titulo: "Jogo 15",
+    data: "20/12/2026",
+    formato: "PARTIDA ÚNICA",
+    duracao: "31:22",
+    mvp: "Jotaeme",
+    bans: ["LeBlanc", "Kai'Sa", "Irelia", "Elise", "Samira", "Xerath", "Yasuo", "Jhin", "Malzahar", "Lucian"],
+    timeAzul: {
+      nome: "Time Azul",
+      placarSerie: 1,
+      abatesTotais: 46,
+      venceu: true,
+      jogadores: [
+        { nick: "Chico",    rota: "TOP",    campeao: "Pantheon", k: 7,  d: 5,  a: 13, cs: 177, visao: 22, dano: 21110, firstBlood: false },
+        { nick: "Jotaeme",  rota: "JUNGLE", campeao: "Ambessa",  k: 13, d: 6,  a: 18, cs: 241, visao: 33, dano: 42208, firstBlood: false },
+        { nick: "Complete", rota: "MID",    campeao: "Ekko",     k: 11, d: 9,  a: 5,  cs: 154, visao: 22, dano: 24127, firstBlood: false },
+        { nick: "Igor",     rota: "ADC",    campeao: "Yone",     k: 8,  d: 8,  a: 9,  cs: 198, visao: 28, dano: 16042, firstBlood: false },
+        { nick: "Jão",      rota: "SUP",    campeao: "Lux",      k: 7,  d: 9,  a: 14, cs: 20,  visao: 67, dano: 16876, firstBlood: false }
+      ]
+    },
+    timeVermelho: {
+      nome: "Time Vermelho",
+      placarSerie: 0,
+      abatesTotais: 36,
+      venceu: false,
+      jogadores: [
+        { nick: "Ryan",     rota: "TOP",    campeao: "Malphite", k: 11, d: 7,  a: 2,  cs: 208, visao: 33, dano: 23435, firstBlood: false },
+        { nick: "Complete", rota: "JUNGLE", campeao: "Lee Sin",  k: 11, d: 15, a: 10, cs: 165, visao: 30, dano: 28292, firstBlood: true  },
+        { nick: "Deimos",   rota: "MID",    campeao: "Zed",      k: 11, d: 11, a: 11, cs: 155, visao: 31, dano: 31411, firstBlood: false },
+        { nick: "Complete", rota: "ADC",    campeao: "Sivir",    k: 3,  d: 8,  a: 9,  cs: 211, visao: 23, dano: 14875, firstBlood: false },
+        { nick: "Leuxz",    rota: "SUP",    campeao: "Yuumi",    k: 0,  d: 5,  a: 14, cs: 4,   visao: 30, dano: 5360,  firstBlood: false }
+      ]
+    }
+  },
+  {
+    id: "47",
+    titulo: "Jogo 16",
+    data: "20/12/2026",
+    formato: "PARTIDA ÚNICA",
+    duracao: "53:43",
+    mvp: "Jotaeme",
+    bans: ["Yasuo", "Ahri", "Irelia", "Sejuani", "Qiyana", "Xerath", "Samira", "Jinx", "Katarina", "Caitlyn"],
+    timeAzul: {
+      nome: "Time Azul",
+      placarSerie: 1,
+      abatesTotais: 68,
+      venceu: true,
+      jogadores: [
+        { nick: "Chico",    rota: "TOP",    campeao: "Renekton", k: 11, d: 13, a: 16, cs: 269, visao: 36,  dano: 42857,  firstBlood: false },
+        { nick: "Ryan",     rota: "JUNGLE", campeao: "Kayn",     k: 7,  d: 16, a: 18, cs: 285, visao: 39,  dano: 42583,  firstBlood: false },
+        { nick: "Complete", rota: "MID",    campeao: "Teemo",    k: 12, d: 13, a: 24, cs: 340, visao: 33,  dano: 111545, firstBlood: false },
+        { nick: "Jotaeme",  rota: "ADC",    campeao: "Jhin",     k: 36, d: 9,  a: 9,  cs: 422, visao: 43,  dano: 118170, firstBlood: false },
+        { nick: "China",    rota: "SUP",    campeao: "Thresh",   k: 2,  d: 16, a: 29, cs: 29,  visao: 126, dano: 19831,  firstBlood: false }
+      ]
+    },
+    timeVermelho: {
+      nome: "Time Vermelho",
+      placarSerie: 0,
+      abatesTotais: 67,
+      venceu: false,
+      jogadores: [
+        { nick: "Deimos",   rota: "TOP",    campeao: "Sett",   k: 8,  d: 17, a: 12, cs: 285, visao: 52, dano: 58128,  firstBlood: false },
+        { nick: "Complete", rota: "JUNGLE", campeao: "Amumu",  k: 8,  d: 8,  a: 26, cs: 308, visao: 35, dano: 42008,  firstBlood: false },
+        { nick: "Jão",      rota: "MID",    campeao: "Zyra",   k: 15, d: 14, a: 17, cs: 299, visao: 61, dano: 84284,  firstBlood: false },
+        { nick: "Complete", rota: "ADC",    campeao: "Kai'Sa", k: 36, d: 14, a: 4,  cs: 440, visao: 62, dano: 132528, firstBlood: false },
+        { nick: "Leuxz",    rota: "SUP",    campeao: "Milio",  k: 0,  d: 15, a: 37, cs: 40,  visao: 57, dano: 8066,   firstBlood: false }
+      ]
+    }
   }
 ];

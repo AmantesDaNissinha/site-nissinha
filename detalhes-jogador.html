@@ -37,7 +37,7 @@
       color: var(--text-main);
       font-family: 'Inter', sans-serif;
       line-height: 1.5;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     a {
@@ -161,6 +161,7 @@
       align-items: center;
       gap: 30px;
       flex-wrap: wrap;
+      min-width: 0;
     }
 
     .profile-avatar {
@@ -186,12 +187,18 @@
       object-position: center top;
     }
 
+    .profile-info {
+      min-width: 0;
+      flex: 1;
+    }
+
     .profile-info h1 {
       font-family: 'Oswald', sans-serif;
       font-size: 2.5rem;
       letter-spacing: 1px;
       text-transform: uppercase;
       margin-bottom: 8px;
+      overflow-wrap: anywhere;
     }
 
     .profile-meta {
@@ -229,6 +236,7 @@
       display: flex;
       flex-direction: column;
       gap: 44px;
+      min-width: 0;
     }
 
     .section-header {
@@ -240,6 +248,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
+      min-width: 0;
     }
 
     .section-header h2 {
@@ -293,6 +302,7 @@
       border-radius: 10px;
       padding: 20px;
       text-align: center;
+      min-width: 0;
     }
 
     .stat-box-label {
@@ -319,7 +329,7 @@
     /* BLOCOS 5x5 vs X1 vs ARAM */
     .split-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 20px;
     }
 
@@ -328,6 +338,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
+      min-width: 0;
     }
 
     .mode-panel-header {
@@ -337,6 +348,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
 
     .mode-panel-header h3 {
@@ -365,7 +377,7 @@
     .mode-panel-body {
       padding: 18px;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
 
@@ -374,6 +386,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 12px;
+      min-width: 0;
     }
 
     .mini-stat span {
@@ -391,6 +404,7 @@
       font-family: 'Oswald', sans-serif;
       font-size: 1.25rem;
       font-weight: 700;
+      overflow-wrap: anywhere;
     }
 
     /* TABELA DE PARTIDAS DO JOGADOR */
@@ -399,16 +413,18 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
+      min-width: 0;
     }
 
     .player-match-row {
       display: grid;
-      grid-template-columns: 135px 160px 1fr 165px 115px;
+      grid-template-columns: 135px 160px minmax(0, 1fr) 165px 115px;
       align-items: center;
       padding: 16px 20px;
       border-bottom: 1px solid var(--border);
       transition: background-color 0.2s;
       gap: 10px;
+      min-width: 0;
     }
 
     .player-match-row:last-child {
@@ -455,6 +471,7 @@
     .match-champion {
       font-weight: 700;
       font-size: 0.95rem;
+      overflow-wrap: anywhere;
     }
 
     .match-kda {
@@ -472,6 +489,7 @@
     .match-date {
       color: var(--text-muted);
       font-size: 0.85rem;
+      overflow-wrap: anywhere;
     }
 
     .match-link-btn {
@@ -488,6 +506,7 @@
       border-radius: 6px;
       transition: background-color 0.2s;
       white-space: nowrap;
+      display: inline-block;
     }
 
     .match-link-btn a:hover {
@@ -515,23 +534,48 @@
       margin-top: 60px;
     }
 
-    @media (max-width: 768px) {
-      .player-match-row {
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        padding: 14px;
-      }
+    @media (max-width: 820px) {
       .nav-container {
         flex-direction: column;
         height: auto;
-        padding: 14px 20px;
-        gap: 12px;
+        padding: 12px 16px;
+        gap: 10px;
       }
       nav ul {
         max-width: 100%;
+        justify-content: flex-start;
+        gap: 12px;
+      }
+      .profile-card {
+        padding: 20px 16px;
+        gap: 18px;
+      }
+      .profile-info h1 {
+        font-size: 2rem;
+      }
+      main {
+        padding: 28px 16px;
+        gap: 32px;
+      }
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+      .player-match-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 12px;
+        padding: 14px 16px;
+      }
+      .match-link-btn {
+        grid-column: 1 / -1;
+        text-align: left;
+      }
+      .match-link-btn a {
+        width: 100%;
+        text-align: center;
       }
     }
   </style>
+  <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 
@@ -605,6 +649,15 @@
   <script>
     let modoPartidasAtual = "5X5";
     let partidasJogadorCache = [];
+
+    function escaparHtml(texto) {
+      return String(texto ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     function duracaoParaMinutos(duracaoStr) {
       if (!duracaoStr || !duracaoStr.includes(':')) return 0;
@@ -727,17 +780,17 @@
           <div class="player-match-row">
             <div>
               <span class="match-result-tag ${m.venceu ? 'win' : 'loss'}">${m.venceu ? 'Vitória' : 'Derrota'}</span>
-              <span class="mode-pill ${isAram ? 'aram' : ''}">${m.modo}</span>
-              <div style="font-size: 0.78rem; color: var(--text-muted);">${m.data}</div>
+              <span class="mode-pill ${isAram ? 'aram' : ''}">${escaparHtml(m.modo)}</span>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">${escaparHtml(m.data)}</div>
             </div>
             <div>
-              <div class="match-champion">${m.campeao}</div>
-              <div style="font-size: 0.78rem; color: var(--text-muted);">Rota: ${m.rota || 'N/A'}</div>
+              <div class="match-champion">${escaparHtml(m.campeao)}</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">Rota: ${escaparHtml(m.rota || 'N/A')}</div>
             </div>
             <div class="match-kda">
               ${m.k} / ${m.d} / ${m.a} <span>(${kdaPartida})</span>
             </div>
-            <div class="match-date">${m.titulo}</div>
+            <div class="match-date">${escaparHtml(m.titulo)}</div>
             <div class="match-link-btn">
               <a href="${href}" class="${isAram ? 'aram-link' : ''}">Ver Jogo</a>
             </div>
@@ -749,8 +802,10 @@
     function carregarPerfil() {
       const params = new URLSearchParams(window.location.search);
       const nickParam = params.get('nick');
+      const lista5x5 = typeof partidas !== 'undefined' && Array.isArray(partidas) ? partidas : [];
+      const listaAram = typeof partidasAram !== 'undefined' && Array.isArray(partidasAram) ? partidasAram : [];
 
-      if (!nickParam || (typeof partidas === 'undefined' && typeof partidasAram === 'undefined')) {
+      if (!nickParam || (!lista5x5.length && !listaAram.length)) {
         document.getElementById('perfil-card').innerHTML = `<p>Jogador não encontrado.</p>`;
         return;
       }
@@ -758,70 +813,66 @@
       const nickLimpo = decodeURIComponent(nickParam);
       partidasJogadorCache = [];
 
-      if (Array.isArray(partidas)) {
-        partidas.forEach(p => {
-          const isX1 = ehPartidaX1(p);
-          const minutos = duracaoParaMinutos(p.duracao);
-          const lados = [
-            { time: p.timeAzul, nomeTime: p.timeAzul.nome, venceu: p.timeAzul.venceu },
-            { time: p.timeVermelho, nomeTime: p.timeVermelho.nome, venceu: p.timeVermelho.venceu }
-          ];
+      lista5x5.forEach(p => {
+        const isX1 = ehPartidaX1(p);
+        const minutos = duracaoParaMinutos(p.duracao);
+        const lados = [
+          { time: p.timeAzul, nomeTime: p.timeAzul?.nome || "Time Azul", venceu: p.timeAzul?.venceu },
+          { time: p.timeVermelho, nomeTime: p.timeVermelho?.nome || "Time Vermelho", venceu: p.timeVermelho?.venceu }
+        ];
 
-          lados.forEach(l => {
-            const reg = l.time?.jogadores?.find(j => j.nick.toLowerCase() === nickLimpo.toLowerCase());
-            if (reg) {
-              partidasJogadorCache.push({
-                idPartida: p.id,
-                titulo: p.titulo,
-                data: p.data,
-                campeao: reg.campeao,
-                k: Number(reg.k) || 0,
-                d: Number(reg.d) || 0,
-                a: Number(reg.a) || 0,
-                dano: Number(reg.dano) || 0,
-                minutos,
-                firstBlood: Boolean(reg.firstBlood || p.firstBlood === reg.nick),
-                venceu: Boolean(l.venceu),
-                time: l.nomeTime,
-                rota: isX1 ? "SOLO" : (reg.rota || "N/A"),
-                modo: isX1 ? "X1" : "5X5"
-              });
-            }
-          });
+        lados.forEach(l => {
+          const reg = l.time?.jogadores?.find(j => j.nick.toLowerCase() === nickLimpo.toLowerCase());
+          if (reg) {
+            partidasJogadorCache.push({
+              idPartida: p.id,
+              titulo: p.titulo,
+              data: p.data,
+              campeao: reg.campeao,
+              k: Number(reg.k) || 0,
+              d: Number(reg.d) || 0,
+              a: Number(reg.a) || 0,
+              dano: Number(reg.dano) || 0,
+              minutos,
+              firstBlood: Boolean(reg.firstBlood || p.firstBlood === reg.nick),
+              venceu: Boolean(l.venceu),
+              time: l.nomeTime,
+              rota: isX1 ? "SOLO" : (reg.rota || "N/A"),
+              modo: isX1 ? "X1" : "5X5"
+            });
+          }
         });
-      }
+      });
 
-      if (Array.isArray(partidasAram)) {
-        partidasAram.forEach(p => {
-          const minutos = duracaoParaMinutos(p.duracao);
-          const lados = [
-            { time: p.timeAzul, nomeTime: p.timeAzul?.nome || "Time Azul", venceu: p.timeAzul?.venceu },
-            { time: p.timeVermelho, nomeTime: p.timeVermelho?.nome || "Time Vermelho", venceu: p.timeVermelho?.venceu }
-          ];
+      listaAram.forEach(p => {
+        const minutos = duracaoParaMinutos(p.duracao);
+        const lados = [
+          { time: p.timeAzul, nomeTime: p.timeAzul?.nome || "Time Azul", venceu: p.timeAzul?.venceu },
+          { time: p.timeVermelho, nomeTime: p.timeVermelho?.nome || "Time Vermelho", venceu: p.timeVermelho?.venceu }
+        ];
 
-          lados.forEach(l => {
-            const reg = l.time?.jogadores?.find(j => j.nick.toLowerCase() === nickLimpo.toLowerCase());
-            if (reg) {
-              partidasJogadorCache.push({
-                idPartida: p.id,
-                titulo: p.titulo,
-                data: p.data,
-                campeao: reg.campeao,
-                k: Number(reg.k) || 0,
-                d: Number(reg.d) || 0,
-                a: Number(reg.a) || 0,
-                dano: Number(reg.dano) || 0,
-                minutos,
-                firstBlood: Boolean(reg.firstBlood || p.firstBlood === reg.nick),
-                venceu: Boolean(l.venceu),
-                time: l.nomeTime,
-                rota: "ARAM",
-                modo: "ARAM"
-              });
-            }
-          });
+        lados.forEach(l => {
+          const reg = l.time?.jogadores?.find(j => j.nick.toLowerCase() === nickLimpo.toLowerCase());
+          if (reg) {
+            partidasJogadorCache.push({
+              idPartida: p.id,
+              titulo: p.titulo,
+              data: p.data,
+              campeao: reg.campeao,
+              k: Number(reg.k) || 0,
+              d: Number(reg.d) || 0,
+              a: Number(reg.a) || 0,
+              dano: Number(reg.dano) || 0,
+              minutos,
+              firstBlood: Boolean(reg.firstBlood || p.firstBlood === reg.nick),
+              venceu: Boolean(l.venceu),
+              time: l.nomeTime,
+              rota: "ARAM",
+              modo: "ARAM"
+            });
+          }
         });
-      }
+      });
 
       const geral = resumirBloco(partidasJogadorCache);
       const stats5x5 = resumirBloco(partidasJogadorCache.filter(m => m.modo === "5X5"));
@@ -837,15 +888,16 @@
         btn.classList.toggle('active', btn.dataset.modo === modoPartidasAtual);
       });
 
-      const fotoArquivo = `${nickLimpo.toLowerCase()}.png`;
-      const favTextoTopo = `Campeão Favorito: ${geral.fav}`;
+      const fotoArquivo = `${encodeURIComponent(nickLimpo.toLowerCase())}.png`;
+      const iniciais = escaparHtml(nickLimpo.slice(0, 2).toUpperCase());
+      const favTextoTopo = `Campeão Favorito: ${escaparHtml(geral.fav)}`;
 
       document.getElementById('perfil-card').innerHTML = `
         <div class="profile-avatar">
-          <img src="${fotoArquivo}" alt="${nickLimpo}" onerror="this.parentElement.textContent='${nickLimpo.slice(0,2).toUpperCase()}'">
+          <img src="${fotoArquivo}" alt="${escaparHtml(nickLimpo)}" onerror="this.parentElement.textContent='${iniciais}'">
         </div>
         <div class="profile-info">
-          <h1>${nickLimpo}</h1>
+          <h1>${escaparHtml(nickLimpo)}</h1>
           <div class="profile-meta">
             <span class="badge">Partidas: ${geral.jogos}</span>
             <span class="badge">Winrate: ${geral.wr}%</span>
@@ -890,7 +942,7 @@
             <div class="mini-stat"><span class="mini-label">KDA 5x5</span><span class="mini-val" style="color: var(--primary);">${stats5x5.kda}</span></div>
             <div class="mini-stat"><span class="mini-label">Dano / Min (5x5)</span><span class="mini-val">${stats5x5.dpm > 0 ? stats5x5.dpm : "-"}</span></div>
             <div class="mini-stat"><span class="mini-label">First Bloods (5x5)</span><span class="mini-val">${stats5x5.firstBloods}</span></div>
-            <div class="mini-stat" style="grid-column: 1 / -1;"><span class="mini-label">Campeão Favorito (5x5)</span><span class="mini-val" style="color: var(--gold);">${stats5x5.fav}</span></div>
+            <div class="mini-stat" style="grid-column: 1 / -1;"><span class="mini-label">Campeão Favorito (5x5)</span><span class="mini-val" style="color: var(--gold);">${escaparHtml(stats5x5.fav)}</span></div>
           </div>
         </article>
 
@@ -902,7 +954,7 @@
           <div class="mode-panel-body">
             <div class="mini-stat"><span class="mini-label">Winrate X1</span><span class="mini-val" style="color: ${statsX1.wr >= 50 ? 'var(--green)' : 'var(--text-main)'};">${statsX1.wr}%</span></div>
             <div class="mini-stat"><span class="mini-label">KDA X1</span><span class="mini-val" style="color: var(--primary);">${statsX1.kda}</span></div>
-            <div class="mini-stat" style="grid-column: 1 / -1;"><span class="mini-label">Campeão Favorito (X1)</span><span class="mini-val" style="color: var(--gold);">${statsX1.fav}</span></div>
+            <div class="mini-stat" style="grid-column: 1 / -1;"><span class="mini-label">Campeão Favorito (X1)</span><span class="mini-val" style="color: var(--gold);">${escaparHtml(statsX1.fav)}</span></div>
           </div>
         </article>
 
@@ -916,7 +968,7 @@
             <div class="mini-stat"><span class="mini-label">KDA ARAM</span><span class="mini-val" style="color: var(--cyan);">${statsAram.kda}</span></div>
             <div class="mini-stat"><span class="mini-label">Dano / Min (ARAM)</span><span class="mini-val">${statsAram.dpm > 0 ? statsAram.dpm : "-"}</span></div>
             <div class="mini-stat"><span class="mini-label">First Bloods (ARAM)</span><span class="mini-val">${statsAram.firstBloods}</span></div>
-            <div class="mini-stat" style="grid-column: 1 / -1;"><span class="mini-label">Campeão Favorito (ARAM)</span><span class="mini-val" style="color: var(--gold);">${statsAram.fav}</span></div>
+            <div class="mini-stat" style="grid-column: 1 / -1;"><span class="mini-label">Campeão Favorito (ARAM)</span><span class="mini-val" style="color: var(--gold);">${escaparHtml(statsAram.fav)}</span></div>
           </div>
         </article>
       `;

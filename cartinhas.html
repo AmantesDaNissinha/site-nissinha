@@ -37,7 +37,7 @@
       color: var(--text-main);
       font-family: 'Inter', sans-serif;
       line-height: 1.5;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     a {
@@ -138,6 +138,7 @@
       display: flex;
       flex-direction: column;
       gap: 18px;
+      min-width: 0;
     }
 
     .banner-top {
@@ -146,6 +147,7 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
+      min-width: 0;
     }
 
     .page-banner h1 {
@@ -167,6 +169,7 @@
       padding: 5px;
       border-radius: 8px;
       border: 1px solid var(--border);
+      max-width: 100%;
     }
 
     .mode-btn {
@@ -200,12 +203,14 @@
       gap: 10px;
       align-items: center;
       justify-content: space-between;
+      min-width: 0;
     }
 
     .filter-group {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      min-width: 0;
     }
 
     .chip-btn {
@@ -240,6 +245,7 @@
       border-radius: 6px;
       font-size: 0.88rem;
       min-width: 220px;
+      max-width: 100%;
       outline: none;
     }
 
@@ -570,8 +576,12 @@
       .tier-legend-box { grid-template-columns: repeat(2, 1fr); }
       .nav-container { flex-direction: column; height: auto; padding: 12px 16px; }
       nav ul { max-width: 100%; }
+      .mode-switch { width: 100%; justify-content: stretch; }
+      .mode-btn { flex: 1; padding: 8px 10px; }
+      .search-input { width: 100%; min-width: 0; }
     }
   </style>
+  <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
   <header>
@@ -770,7 +780,6 @@
       const kda = st.d > 0 ? (st.k + st.a) / st.d : (st.k + st.a);
       const dpm = st.min > 0 ? Math.round(st.dano / st.min) : 0;
 
-      // Ajuste focado APENAS no MID: mais peso para KDA/DPM e penalidade em amostra curta com WR inflado
       if (rota === "MID") {
         const kdaMidScore = Math.min(kda / 3.6, 1.35) * 38;
         const dpmMidScore = st.min > 0 ? Math.min(dpm / 950, 1.35) * 30 : 12;
@@ -792,7 +801,6 @@
         };
       }
 
-      // Ajuste focado APENAS no SUP: meio-termo equilibrado entre KDA, APM e WR
       if (rota === "SUP") {
         const apm = st.min > 0 ? st.a / st.min : 0.4;
         const kdaSupScore = Math.min(kda / 3.4, 1.25) * 37;
@@ -814,7 +822,6 @@
         };
       }
 
-      // Demais rotas e 5x5 geral: fórmula original preservada
       const refDpmMapa = { TOP: 480, JUNGLE: 450, MID: 560, ADC: 600, SUP: 240 };
       const refDpm = refDpmMapa[rota] || 520;
       const refKda = rota === "SUP" ? 3.5 : (rota === "TOP" ? 2.9 : 3.1);

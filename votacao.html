@@ -201,11 +201,23 @@
         return;
       }
 
-      const { data } = await sb
+      let { data, error } = await sb
         .from("eleitores_autorizados")
         .select("*")
         .eq("user_id", usuarioAtual.id)
         .maybeSingle();
+
+      if (error) console.error("Erro ao ler eleitor:", error);
+
+      if (!data) {
+        const nomeDiscord = usuarioAtual.user_metadata?.full_name || usuarioAtual.user_metadata?.name || usuarioAtual.email;
+        const resInsert = await sb
+          .from("eleitores_autorizados")
+          .upsert({ user_id: usuarioAtual.id, discord_nome: nomeDiscord, aprovado: true })
+          .select("*")
+          .maybeSingle();
+        data = resInsert.data;
+      }
 
       perfilEleitor = data;
       const nome = usuarioAtual.user_metadata?.full_name || usuarioAtual.user_metadata?.name || "Jogador";
@@ -293,7 +305,7 @@
       if (!usuarioAtual) {
         feedback.textContent = "Entre com sua conta do Discord para votar.";
       } else if (!perfilEleitor?.aprovado) {
-        feedback.textContent = "Conta conectada! Se já rodou o SQL de aprovação automática, recarregue com Ctrl + F5.";
+        feedback.textContent = "Conta conectada! Recarregue a página com Ctrl + F5 caso o status ainda não tenha atualizado.";
       } else {
         feedback.textContent = "Ajuste as notas (3.0 a 10.0) e clique em Salvar Meus Votos.";
       }

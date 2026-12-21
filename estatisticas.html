@@ -40,7 +40,7 @@
       color: var(--text-main);
       font-family: 'Inter', sans-serif;
       line-height: 1.5;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     a {
@@ -140,6 +140,7 @@
     .page-banner-inner {
       max-width: 1240px;
       margin: 0 auto;
+      min-width: 0;
     }
 
     .page-banner h1 {
@@ -163,6 +164,11 @@
       display: flex;
       flex-direction: column;
       gap: 50px;
+      min-width: 0;
+    }
+
+    main > section {
+      min-width: 0;
     }
 
     .section-header {
@@ -174,6 +180,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
+      min-width: 0;
     }
 
     .section-header.aram-header {
@@ -192,6 +199,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      max-width: 100%;
     }
 
     .aram-tab-btn {
@@ -223,7 +231,7 @@
     /* GRID DE LÍDERES */
     .leaders-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 20px;
     }
 
@@ -235,6 +243,7 @@
       position: relative;
       overflow: hidden;
       transition: transform 0.2s, border-color 0.2s;
+      min-width: 0;
     }
 
     .leader-card:hover {
@@ -266,6 +275,7 @@
     .leader-sub {
       font-size: 0.82rem;
       color: var(--text-muted);
+      overflow-wrap: anywhere;
     }
 
     /* TABELA DE RANKING */
@@ -274,6 +284,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       overflow-x: auto;
+      max-width: 100%;
     }
 
     table {
@@ -356,6 +367,7 @@
       object-fit: cover;
       object-position: center top;
       background-color: var(--primary);
+      flex-shrink: 0;
     }
 
     .sub-record {
@@ -373,6 +385,7 @@
       border-radius: 10px;
       padding: 24px;
       margin-bottom: 24px;
+      min-width: 0;
     }
 
     .geral-podium-header {
@@ -411,7 +424,7 @@
     /* LAYOUT X1: TABELA ESQUERDA + PÓDIO & H2H DIREITA */
     .x1-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(360px, 1fr);
+      grid-template-columns: minmax(0, 1.3fr) minmax(320px, 1fr);
       gap: 24px;
       align-items: start;
     }
@@ -420,6 +433,7 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
+      min-width: 0;
     }
 
     .podium-panel, .h2h-panel {
@@ -430,6 +444,7 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      min-width: 0;
     }
 
     .podium-header, .h2h-header {
@@ -598,6 +613,8 @@
       letter-spacing: 0.5px;
       margin-top: 4px;
       opacity: 0.9;
+      text-align: center;
+      padding: 0 4px;
     }
 
     .slot-1 .podium-step {
@@ -631,6 +648,7 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      max-width: 100%;
     }
 
     .h2h-select {
@@ -644,6 +662,7 @@
       font-weight: 600;
       outline: none;
       cursor: pointer;
+      max-width: 100%;
     }
 
     .h2h-select:focus {
@@ -653,6 +672,7 @@
     .h2h-summary {
       font-size: 0.8rem;
       color: var(--text-muted);
+      overflow-wrap: anywhere;
     }
 
     .h2h-list {
@@ -671,11 +691,14 @@
       justify-content: space-between;
       gap: 10px;
       font-size: 0.84rem;
+      min-width: 0;
     }
 
     .h2h-rival {
       font-weight: 700;
       color: var(--text-main);
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .h2h-badge {
@@ -685,6 +708,7 @@
       padding: 3px 8px;
       border-radius: 5px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .h2h-badge.win {
@@ -729,8 +753,52 @@
         justify-content: flex-start;
         gap: 12px;
       }
+      main {
+        padding: 28px 16px;
+        gap: 36px;
+      }
+      .leaders-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .aram-tabs {
+        width: 100%;
+      }
+      .aram-tab-btn {
+        flex: 1;
+        text-align: center;
+      }
+      .geral-podium-wrapper,
+      .podium-panel,
+      .h2h-panel {
+        padding: 16px;
+      }
+      .podium-stage {
+        gap: 6px;
+      }
+      .podium-player-card {
+        min-width: 0;
+        width: 100%;
+        padding: 6px;
+      }
+      .podium-nick {
+        max-width: 100%;
+        font-size: 0.72rem;
+      }
+      .podium-pts {
+        font-size: 0.62rem;
+        white-space: normal;
+      }
+      .podium-step-num {
+        font-size: 1.5rem;
+      }
+      .h2h-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
+  <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 

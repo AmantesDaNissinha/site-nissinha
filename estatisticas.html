@@ -945,7 +945,7 @@
               <th onclick="ordenarTabela('a')" class="num">Assist. ↕</th>
               <th onclick="ordenarTabela('danoMin')" class="num">Dano/Min ↕</th>
               <th onclick="ordenarTabela('firstBloods')" class="num">First Bloods ↕</th>
-              <th onclick="ordenarTabela('visao')" class="num">Visão ↕</th>
+              <th onclick="ordenarTabela('visaoAjustada')" class="num">Visão ↕</th>
               <th onclick="ordenarTabela('mediaCs')" class="num">Média CS ↕</th>
               <th onclick="ordenarTabela('csMin')" class="num">CS/Min ↕</th>
             </tr>
@@ -1106,12 +1106,31 @@
   <script src="dados-aram.js"></script>
   <script>
     const listaNicksEst = ["Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China", "Kall", "Ryan", "Pancada", "Deimos", "Nando", "Val", "Yuna", "Carolzinha", "Matheus", "Jão"];
+    const FATOR_VISAO_ROLE = {
+      SUP: 0.85,
+      SUPPORT: 0.85,
+      JUNGLE: 1.15,
+      JG: 1.15,
+      MID: 1.30,
+      TOP: 1.30,
+      ADC: 1.40,
+      BOT: 1.40
+    };
+    const MIN_JOGOS_VISAO = 3;
+
     let dadosGlobais = [];
     let dadosX1Globais = [];
     let dadosAramGlobais = [];
     let jogadorH2hSelecionado = "";
     let ordemAtual = { coluna: 'notaGeral', direcao: 'desc' };
     let ordemAramAtual = { coluna: 'ratingAram', direcao: 'desc' };
+
+    function normalizarRotaVisao(rota) {
+      const r = String(rota || "TOP").trim().toUpperCase();
+      if (r === "SUPORTE") return "SUP";
+      if (r === "CAÇADOR") return "JUNGLE";
+      return r || "TOP";
+    }
 
     function duracaoParaMinutos(duracaoStr) {
       if (!duracaoStr || !duracaoStr.includes(':')) return 0;
@@ -1450,6 +1469,13 @@
 
         const entradasRotas = Object.entries(j.rotas).sort((a, b) => b[1] - a[1]);
         const rotaPrincipal = entradasRotas.length ? entradasRotas[0][0] : "-";
+        const rotaVisao = normalizarRotaVisao(rotaPrincipal);
+        const fatorVisao = FATOR_VISAO_ROLE[rotaVisao] ?? 1.0;
+        const visaoMedia = j.jogos > 0 ? j.visao / j.jogos : 0;
+        const pesoAmostraVisao = j.jogos > 0 ? Math.min(1, j.jogos / MIN_JOGOS_VISAO) : 0;
+        const visaoAjustada = j.jogos > 0
+          ? parseFloat((visaoMedia * fatorVisao * (0.7 + 0.3 * pesoAmostraVisao)).toFixed(1))
+          : 0;
 
         return { 
           ...j, 
@@ -1459,7 +1485,12 @@
           csMin: parseFloat(csMin),
           danoMin,
           notaGeral,
-          rotaPrincipal
+          rotaPrincipal,
+          rotaVisao,
+          fatorVisao,
+          visaoMedia: parseFloat(visaoMedia.toFixed(1)),
+          visaoAjustada,
+          visaoConfiavel: j.jogos >= MIN_JOGOS_VISAO
         };
       });
     }
@@ -1650,7 +1681,7 @@
         mostrarRota: true,
         formatarSubDegrau: pts => `${pts.toFixed(1)} pts`,
         formatarCardMeta: j => `${j.kda} KDA · ${j.winrate}% WR`,
-        formatarTooltip: j => `${j.nick} (${j.rotaPrincipal}) · Rating ${j.notaGeral.toFixed(1)} · ${j.k}/${j.d}/${j.a} (${j.kda} KDA) · ${j.danoMin > 0 ? j.danoMin + " Dano/m" : "- Dano/m"} · ${j.firstBloods} FB · ${j.csMin.toFixed(1)} CS/m · ${j.visao} Visão`
+        formatarTooltip: j => `${j.nick} (${j.rotaPrincipal}) · Rating ${j.notaGeral.toFixed(1)} · ${j.k}/${j.d}/${j.a} (${j.kda} KDA) · ${j.danoMin > 0 ? j.danoMin + " Dano/m" : "- Dano/m"} · ${j.firstBloods} FB · ${j.csMin.toFixed(1)} CS/m · ${j.visaoMedia.toFixed(1)} Visão/j (aj. ${j.visaoAjustada.toFixed(1)})`
       };
 
       container.innerHTML = `
@@ -1787,7 +1818,11 @@
       const assistLider = [...dados].sort((a, b) => b.a - a.a)[0];
       const danoLider = [...dados].filter(j => j.danoMin > 0).sort((a, b) => b.danoMin - a.danoMin)[0];
       const fbLider = [...dados].sort((a, b) => b.firstBloods - a.firstBloods || b.jogos - a.jogos)[0];
-      const visaoLider = [...dados].sort((a, b) => b.visao - a.visao)[0];
+      const candidatosVisao = dados.filter(j => j.jogos > 0 && j.visao > 0);
+      const elegiveisVisao = candidatosVisao.some(j => j.visaoConfiavel)
+        ? candidatosVisao.filter(j => j.visaoConfiavel)
+        : candidatosVisao;
+      const visaoLider = [...elegiveisVisao].sort((a, b) => b.visaoAjustada - a.visaoAjustada || b.visaoMedia - a.visaoMedia)[0];
       const farmLider = [...dados].filter(j => j.jogos > 0).sort((a, b) => b.csMin - a.csMin)[0];
       const morreLider = [...dados].sort((a, b) => b.d - a.d)[0];
       const x1Lider = dadosX1Globais[0];
@@ -1810,8 +1845,10 @@
       document.getElementById('lider-fb').textContent = fbLider && fbLider.firstBloods > 0 ? fbLider.nick : "Nenhum";
       document.getElementById('lider-fb-sub').textContent = fbLider && fbLider.firstBloods > 0 ? `${fbLider.firstBloods} First Blood(s)` : "Sem registro";
 
-      document.getElementById('lider-visao').textContent = visaoLider && visaoLider.visao > 0 ? visaoLider.nick : "-";
-      document.getElementById('lider-visao-sub').textContent = visaoLider ? `${visaoLider.visao} placar total` : "-";
+      document.getElementById('lider-visao').textContent = visaoLider ? visaoLider.nick : "-";
+      document.getElementById('lider-visao-sub').textContent = visaoLider
+        ? `${visaoLider.visaoMedia.toFixed(1)}/jogo · Aj. ${visaoLider.visaoAjustada.toFixed(1)} (${visaoLider.rotaVisao} ${visaoLider.fatorVisao}x · ${visaoLider.visao} tot)`
+        : "Sem registro";
 
       document.getElementById('lider-farm').textContent = farmLider && farmLider.jogos > 0 ? farmLider.nick : "-";
       document.getElementById('lider-farm-sub').textContent = farmLider && farmLider.jogos > 0 ? `${farmLider.csMin.toFixed(1)} CS/min (${farmLider.mediaCs.toFixed(1)}/jogo)` : "-";
@@ -1887,7 +1924,10 @@
             <td class="num">${j.a}</td>
             <td class="num">${danoStr}</td>
             <td class="num">${j.firstBloods}</td>
-            <td class="num">${j.visao}</td>
+            <td class="num" title="Média ${j.visaoMedia.toFixed(1)}/jogo · Role ${j.rotaVisao} (${j.fatorVisao}x) · Total ${j.visao}">
+              ${j.visaoMedia.toFixed(1)}/j
+              <span class="sub-record">Aj. ${j.visaoAjustada.toFixed(1)} · ${j.visao} tot</span>
+            </td>
             <td class="num">${j.mediaCs.toFixed(1)}</td>
             <td class="num">${j.csMin.toFixed(1)}</td>
           </tr>

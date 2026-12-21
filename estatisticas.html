@@ -1117,6 +1117,8 @@
       BOT: 1.40
     };
     const MIN_JOGOS_VISAO = 3;
+    const MIN_JOGOS_KDA = 3;
+    const PESO_SUAVIZACAO_KDA = 3;
 
     let dadosGlobais = [];
     let dadosX1Globais = [];
@@ -1456,8 +1458,22 @@
         jogadorH2hSelecionado = dadosX1Globais[0].nick;
       }
 
+      const totaisLiga = Object.values(mapa).reduce(
+        (acc, j) => {
+          acc.ka += j.k + j.a;
+          acc.d += j.d;
+          return acc;
+        },
+        { ka: 0, d: 0 }
+      );
+      const kdaMedioLiga = totaisLiga.d > 0 ? totaisLiga.ka / totaisLiga.d : 3.0;
+
       return Object.values(mapa).map(j => {
         const kda = j.d > 0 ? ((j.k + j.a) / j.d).toFixed(2) : (j.k + j.a).toFixed(2);
+        const kdaAjustado = parseFloat(
+          (((j.k + j.a) + PESO_SUAVIZACAO_KDA * kdaMedioLiga) / (j.d + PESO_SUAVIZACAO_KDA)).toFixed(2)
+        );
+        const kdaConfiavel = j.jogos >= MIN_JOGOS_KDA;
         const winrate = j.jogos > 0 ? Math.round((j.vitorias / j.jogos) * 100) : 0;
         const mediaCs = j.jogos > 0 ? (j.csTotal / j.jogos).toFixed(1) : "0.0";
         const csMin = j.minutosTotais > 0 ? (j.csTotal / j.minutosTotais).toFixed(1) : "0.0";
@@ -1479,7 +1495,9 @@
 
         return { 
           ...j, 
-          kda: parseFloat(kda), 
+          kda: parseFloat(kda),
+          kdaAjustado,
+          kdaConfiavel,
           winrate, 
           mediaCs: parseFloat(mediaCs), 
           csMin: parseFloat(csMin),
@@ -1813,7 +1831,13 @@
 
     function preencherLideres(dados) {
       const mvpLider = [...dados].sort((a, b) => b.mvps - a.mvps)[0];
-      const kdaLider = [...dados].filter(j => j.jogos > 0).sort((a, b) => b.kda - a.kda)[0];
+      const candidatosKda = dados.filter(j => j.jogos > 0);
+      const elegiveisKda = candidatosKda.some(j => j.kdaConfiavel)
+        ? candidatosKda.filter(j => j.kdaConfiavel)
+        : candidatosKda;
+      const kdaLider = [...elegiveisKda].sort(
+        (a, b) => b.kdaAjustado - a.kdaAjustado || b.kda - a.kda || b.jogos - a.jogos
+      )[0];
       const abateLider = [...dados].sort((a, b) => b.k - a.k)[0];
       const assistLider = [...dados].sort((a, b) => b.a - a.a)[0];
       const danoLider = [...dados].filter(j => j.danoMin > 0).sort((a, b) => b.danoMin - a.danoMin)[0];
@@ -1830,8 +1854,10 @@
       document.getElementById('lider-mvp').textContent = mvpLider && mvpLider.mvps > 0 ? mvpLider.nick : "Nenhum";
       document.getElementById('lider-mvp-sub').textContent = mvpLider && mvpLider.mvps > 0 ? `${mvpLider.mvps} vez(es) MVP` : "Sem registro";
 
-      document.getElementById('lider-kda').textContent = kdaLider && kdaLider.jogos > 0 ? kdaLider.nick : "-";
-      document.getElementById('lider-kda-sub').textContent = kdaLider && kdaLider.jogos > 0 ? `${kdaLider.kda} de KDA` : "Sem jogos";
+      document.getElementById('lider-kda').textContent = kdaLider ? kdaLider.nick : "-";
+      document.getElementById('lider-kda-sub').textContent = kdaLider
+        ? `${kdaLider.kda} KDA · Aj. ${kdaLider.kdaAjustado.toFixed(2)} (${kdaLider.k}/${kdaLider.d}/${kdaLider.a} · ${kdaLider.jogos}j)`
+        : "Sem jogos";
 
       document.getElementById('lider-abates').textContent = abateLider && abateLider.k > 0 ? abateLider.nick : "-";
       document.getElementById('lider-abates-sub').textContent = abateLider ? `${abateLider.k} abates totais` : "-";

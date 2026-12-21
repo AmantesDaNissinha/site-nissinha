@@ -625,20 +625,39 @@
   <script src="dados-partidas.js"></script>
   <script src="dados-aram.js"></script>
   <script>
-    const listaNicksOficiais = new Set([
+    const listaNicksTitulares = new Set([
       "Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China",
-      "Kall", "Ryan", "Pancada", "Deimos", "Nando", "Val", "Yuna",
-      "Carolzinha", "Matheus", "Jão"
+      "Kall", "Ryan", "Pancada", "Deimos", "Nando", "Val"
     ].map(n => n.toLowerCase()));
 
     let abaAtual = '5x5';
     const paineisAbertos = new Set();
 
-    function ehJogadorValido(reg) {
-      const nick = String(reg?.nick || '').trim().toLowerCase();
-      if (!nick) return false;
-      if (['complete', 'tbd', 'vazio', 'bot', 'sem jogador'].includes(nick)) return false;
-      return listaNicksOficiais.has(nick) || !nick.startsWith('complete');
+    function ehComplete(reg) {
+      if (!reg) return true;
+      if (
+        reg.complete === true ||
+        reg.isComplete === true ||
+        reg.substituto === true ||
+        reg.sub === true ||
+        String(reg.complete || '').toLowerCase() === 'true' ||
+        String(reg.tipo || '').toLowerCase() === 'complete'
+      ) {
+        return true;
+      }
+
+      const nick = String(reg.nick || '').trim().toLowerCase();
+      if (!nick) return true;
+      if (['complete', 'tbd', 'vazio', 'bot', 'sem jogador'].includes(nick)) return true;
+      if (nick.startsWith('complete')) return true;
+
+      return !listaNicksTitulares.has(nick);
+    }
+
+    function somarAbatesTime(time) {
+      if (!time) return 0;
+      if (Number.isFinite(Number(time.abatesTotais))) return Number(time.abatesTotais);
+      return (time.jogadores || []).reduce((acc, j) => acc + (Number(j.k) || 0), 0);
     }
 
     function ehX1(partida) {
@@ -659,7 +678,6 @@
       const a = Number(reg.a) || 0;
       const kdaEfetivo = d > 0 ? (k + a) / d : Math.min(k + a, 12);
 
-      // Curva amortecida para não inflar picos isolados nem afundar derrotas com KDA decente
       const baseKda = Math.min(Math.log1p(kdaEfetivo) * 24, 42);
       const participacao = Math.min((k + a) * 0.35, 8);
       const resultadoMod = venceu ? 5 : -3;
@@ -686,7 +704,7 @@
       const cartas = [];
       lados.forEach(({ time, side, venceu }) => {
         (time?.jogadores || [])
-          .filter(ehJogadorValido)
+          .filter(reg => !ehComplete(reg))
           .forEach(reg => {
             const isMvp = Boolean(partida.mvp && String(partida.mvp).trim().toLowerCase() === String(reg.nick).trim().toLowerCase());
             const nota = calcularNotaPartida(reg, venceu, isMvp);
@@ -708,7 +726,7 @@
       });
 
       if (!cartas.length) {
-        return `<p style="color: var(--text-muted); font-size: 0.85rem;">Nenhum jogador inscrito com cartinha nesta partida.</p>`;
+        return `<p style="color: var(--text-muted); font-size: 0.85rem;">Sem cartinhas de titulares nesta partida (os completes continuam contabilizados nos abates e estatísticas).</p>`;
       }
 
       cartas.sort((a, b) => (b.isMvp - a.isMvp) || (b.nota - a.nota));
@@ -763,8 +781,8 @@
           const aberto = paineisAbertos.has(painelId);
           const azul = p.timeAzul || { nome: 'Time Azul', venceu: false, jogadores: [] };
           const vermelho = p.timeVermelho || { nome: 'Time Vermelho', venceu: false, jogadores: [] };
-          const abatesAzul = azul.jogadores.reduce((acc, j) => acc + (Number(j.k) || 0), 0);
-          const abatesVermelho = vermelho.jogadores.reduce((acc, j) => acc + (Number(j.k) || 0), 0);
+          const abatesAzul = somarAbatesTime(azul);
+          const abatesVermelho = somarAbatesTime(vermelho);
           const resultadoTexto = azul.venceu ? 'AZUL VENCEU' : (vermelho.venceu ? 'VERMELHO VENCEU' : 'RESULTADO');
           const duracao = p.duracao && p.duracao !== '00:00' ? ` · ⏱️ ${p.duracao}` : '';
 
@@ -824,8 +842,8 @@
       container.innerHTML = filtradas.map(p => {
         const painelId = `match-${p.id}`;
         const aberto = paineisAbertos.has(painelId);
-        const abatesAzul = p.timeAzul.abatesTotais || p.timeAzul.jogadores.reduce((acc, j) => acc + j.k, 0);
-        const abatesVermelho = p.timeVermelho.abatesTotais || p.timeVermelho.jogadores.reduce((acc, j) => acc + j.k, 0);
+        const abatesAzul = somarAbatesTime(p.timeAzul);
+        const abatesVermelho = somarAbatesTime(p.timeVermelho);
 
         return `
           <article class="series-card">

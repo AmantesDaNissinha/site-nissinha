@@ -162,6 +162,13 @@
       font-size: 0.92rem;
     }
 
+    .banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
     .mode-switch {
       display: flex;
       gap: 8px;
@@ -195,6 +202,25 @@
     .mode-btn[data-mode="ARAM"].active {
       background-color: var(--cyan);
       color: #061318;
+    }
+
+    .votes-toggle-btn {
+      background-color: var(--bg-surface);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: var(--gold);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .votes-toggle-btn.active {
+      background-color: rgba(245, 158, 11, 0.18);
+      color: #fde047;
     }
 
     .controls-bar {
@@ -271,7 +297,7 @@
     .tcg-card {
       width: 100%;
       max-width: 268px;
-      aspect-ratio: 3 / 4.45;
+      aspect-ratio: 3 / 4.65;
       position: relative;
       padding: 8px;
       display: flex;
@@ -283,7 +309,7 @@
       --tier-glow: rgba(100, 116, 139, 0.35);
       --tier-bg: linear-gradient(160deg, #1e242d 0%, #0d1015 65%, #181c24 100%);
       --shield-clip: polygon(50% 0%, 92% 7%, 100% 18%, 97% 74%, 80% 89%, 50% 100%, 20% 89%, 3% 74%, 0% 18%, 8% 7%);
-      --inner-pad-bottom: 24px;
+      --inner-pad-bottom: 26px;
       clip-path: var(--shield-clip);
       background: linear-gradient(145deg, #cbd5e1, var(--tier-color), #1f2430, var(--tier-color));
       filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.65));
@@ -298,7 +324,7 @@
       --tier-glow: rgba(245, 158, 11, 0.55);
       --tier-bg: radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.36), rgba(120, 53, 15, 0.38) 50%, #0e0b06 95%);
       --shield-clip: polygon(50% 0%, 63% 7%, 82% 2%, 92% 13%, 100% 18%, 95% 32%, 99% 72%, 82% 88%, 50% 100%, 18% 88%, 1% 72%, 5% 32%, 0% 18%, 8% 13%, 18% 2%, 37% 7%);
-      --inner-pad-bottom: 26px;
+      --inner-pad-bottom: 28px;
       background: linear-gradient(135deg, #fef08a 0%, #f59e0b 28%, #78350f 55%, #fde047 80%, #b45309 100%);
     }
 
@@ -307,7 +333,7 @@
       --tier-glow: rgba(168, 85, 247, 0.48);
       --tier-bg: radial-gradient(circle at 50% 35%, rgba(192, 132, 252, 0.28), rgba(88, 28, 135, 0.35) 55%, #0d0814 95%);
       --shield-clip: polygon(50% 0%, 100% 12%, 94% 25%, 98% 75%, 76% 91%, 50% 100%, 24% 91%, 2% 75%, 6% 25%, 0% 12%);
-      --inner-pad-bottom: 28px;
+      --inner-pad-bottom: 30px;
       background: linear-gradient(135deg, #e9d5ff 0%, #a855f7 32%, #3b0764 60%, #d8b4fe 85%, #7e22ce 100%);
     }
 
@@ -316,7 +342,7 @@
       --tier-glow: rgba(16, 185, 129, 0.42);
       --tier-bg: radial-gradient(circle at 50% 35%, rgba(52, 211, 153, 0.25), rgba(6, 78, 59, 0.38) 55%, #07120e 95%);
       --shield-clip: polygon(14% 3%, 86% 3%, 100% 14%, 100% 74%, 86% 88%, 64% 95%, 50% 100%, 36% 95%, 14% 88%, 0% 74%, 0% 14%);
-      --inner-pad-bottom: 26px;
+      --inner-pad-bottom: 28px;
       background: linear-gradient(135deg, #a7f3d0 0%, #10b981 32%, #064e3b 60%, #6ee7b7 85%, #047857 100%);
     }
 
@@ -325,7 +351,7 @@
       --tier-glow: rgba(59, 130, 246, 0.38);
       --tier-bg: radial-gradient(circle at 50% 35%, rgba(96, 165, 250, 0.22), rgba(30, 58, 138, 0.35) 55%, #080d16 95%);
       --shield-clip: polygon(10% 3%, 90% 3%, 100% 14%, 96% 78%, 74% 92%, 50% 100%, 26% 92%, 4% 78%, 0% 14%);
-      --inner-pad-bottom: 26px;
+      --inner-pad-bottom: 28px;
       background: linear-gradient(135deg, #bfdbfe 0%, #3b82f6 35%, #1e3a8a 65%, #93c5fd 90%, #1d4ed8 100%);
     }
 
@@ -334,7 +360,7 @@
       --tier-glow: rgba(100, 116, 139, 0.3);
       --tier-bg: radial-gradient(circle at 50% 35%, rgba(148, 163, 184, 0.16), rgba(30, 41, 59, 0.35) 60%, #0b0d10 95%);
       --shield-clip: polygon(8% 6%, 52% 2%, 93% 9%, 100% 21%, 94% 75%, 84% 86%, 50% 100%, 19% 88%, 4% 73%, 0% 20%);
-      --inner-pad-bottom: 28px;
+      --inner-pad-bottom: 30px;
       background: linear-gradient(135deg, #94a3b8 0%, #475569 40%, #1e293b 70%, #64748b 100%);
     }
 
@@ -343,7 +369,7 @@
       --tier-glow: rgba(148, 163, 184, 0.24);
       --tier-bg: radial-gradient(circle at 50% 35%, rgba(148, 163, 184, 0.18), rgba(15, 23, 42, 0.55) 65%, #090b0e 100%);
       --shield-clip: polygon(18% 4%, 82% 4%, 100% 20%, 95% 80%, 50% 100%, 5% 80%, 0% 20%);
-      --inner-pad-bottom: 26px;
+      --inner-pad-bottom: 28px;
       background: linear-gradient(135deg, #334155 0%, #94a3b8 48%, #1e293b 78%, #475569 100%);
     }
 
@@ -486,7 +512,7 @@
 
     .card-portrait {
       width: 176px;
-      height: 196px;
+      height: 192px;
       border-radius: 14px 14px 6px 6px;
       overflow: hidden;
       position: relative;
@@ -514,7 +540,7 @@
       background: rgba(11, 12, 14, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 9px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
@@ -526,18 +552,44 @@
     .c-stat-l { font-size: 0.58rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; }
     .c-stat-v { font-family: 'Oswald', sans-serif; font-size: 0.92rem; font-weight: 700; color: #fff; }
 
+    .card-bottom-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      z-index: 3;
+    }
+
     .card-lane-emblem {
-      margin: 6px auto 0;
       padding: 2px 12px;
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.72);
       border: 1px solid var(--tier-color);
       font-family: 'Oswald', sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       letter-spacing: 1px;
       text-transform: uppercase;
       color: #fff;
-      z-index: 3;
+    }
+
+    .card-vote-line {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(120, 53, 15, 0.82);
+      border: 1px solid rgba(245, 158, 11, 0.7);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #fde047;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+
+    .card-vote-line.empty {
+      background: rgba(11, 12, 14, 0.68);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: var(--text-muted);
+      font-weight: 600;
     }
 
     .tier-legend {
@@ -595,6 +647,7 @@
           <li><a href="index.html">Início</a></li>
           <li><a href="jogadores.html">Jogadores</a></li>
           <li><a href="cartinhas.html" class="active">Cartinhas</a></li>
+          <li><a href="votacao.html">Votação</a></li>
           <li><a href="partidas.html">Partidas</a></li>
           <li><a href="draft.html">Draft</a></li>
           <li><a href="estatisticas.html">Estatísticas</a></li>
@@ -615,10 +668,13 @@
           <p id="subtitulo-cartinhas">Ranking geral por jogador · 1J até 79 · 2J até 86 · 3+J liberado para GOD</p>
         </div>
 
-        <div class="mode-switch" id="modo-switch">
-          <button type="button" class="mode-btn active" data-mode="5X5">5x5</button>
-          <button type="button" class="mode-btn" data-mode="X1">X1</button>
-          <button type="button" class="mode-btn" data-mode="ARAM">ARAM</button>
+        <div class="banner-actions">
+          <button type="button" class="votes-toggle-btn active" id="btn-toggle-votos">Votos da Galera: ON</button>
+          <div class="mode-switch" id="modo-switch">
+            <button type="button" class="mode-btn active" data-mode="5X5">5x5</button>
+            <button type="button" class="mode-btn" data-mode="X1">X1</button>
+            <button type="button" class="mode-btn" data-mode="ARAM">ARAM</button>
+          </div>
         </div>
       </div>
 
@@ -671,6 +727,7 @@
   <script src="dados-partidas.js"></script>
   <script src="dados-aram.js"></script>
   <script>
+    const STORAGE_KEY_VOTES = "nissinha_votos_locais_v2";
     const NICKS = [
       "Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado", "China", "Kall",
       "Ryan", "Pancada", "Deimos", "Nando", "Val", "Yuna", "Carolzinha", "Matheus", "Jão"
@@ -683,6 +740,101 @@
     let tierAtual = "TODOS";
     let rotaAtual = "TODAS";
     let buscaAtual = "";
+    let usarVotosGalera = true;
+
+    function isComplete(nick) {
+      return String(nick || "").trim().toLowerCase() === "complete";
+    }
+
+    function normalizarRotaVoto(voto, mapaPartidas) {
+      const rotaDireta = String(voto?.rota || voto?.lane || "").trim().toUpperCase();
+      if (ROTAS_5X5.includes(rotaDireta) || rotaDireta === "SOLO" || rotaDireta === "ARAM") {
+        return rotaDireta;
+      }
+
+      const matchId = voto?.match_id ?? voto?.partida_id ?? voto?.matchId ?? null;
+      const nick = String(voto?.player_nick || "").trim().toLowerCase();
+      if (matchId != null && nick && mapaPartidas[String(matchId)]) {
+        const partida = mapaPartidas[String(matchId)];
+        if (ehX1(partida)) return "SOLO";
+        if (partida.ehAram) return "ARAM";
+        const encontrada = partida.rotaPorNick?.[nick];
+        if (encontrada && ROTAS_5X5.includes(encontrada)) return encontrada;
+      }
+
+      return "GERAL";
+    }
+
+    function montarIndicePartidas() {
+      const mapa = {};
+      const registrar = (lista, ehAram) => {
+        if (!Array.isArray(lista)) return;
+        lista.forEach((p, idx) => {
+          const id = p?.id ?? p?.match_id ?? idx;
+          const rotaPorNick = {};
+          [p?.timeAzul, p?.timeVermelho].forEach(time => {
+            (time?.jogadores || []).forEach(j => {
+              const n = String(j?.nick || "").trim().toLowerCase();
+              const r = String(j?.rota || "").trim().toUpperCase();
+              if (n && r) rotaPorNick[n] = r;
+            });
+          });
+          mapa[String(id)] = { ...p, ehAram, rotaPorNick };
+        });
+      };
+      if (typeof partidas !== "undefined") registrar(partidas, false);
+      if (typeof partidasAram !== "undefined") registrar(partidasAram, true);
+      return mapa;
+    }
+
+    function calcularMediana(notas) {
+      const ord = [...notas].sort((a, b) => a - b);
+      const meio = Math.floor(ord.length / 2);
+      return ord.length % 2 !== 0 ? ord[meio] : (ord[meio - 1] + ord[meio]) / 2;
+    }
+
+    function lerVotosGalera() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_VOTES);
+        const lista = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(lista)) return { porRota: {}, geral: {} };
+
+        const mapaPartidas = montarIndicePartidas();
+        const bucketsRota = {};
+        const bucketsGeral = {};
+
+        lista.forEach(v => {
+          const nick = String(v?.player_nick || "").trim();
+          const nota = Number(v?.nota);
+          if (!nick || isComplete(nick) || Number.isNaN(nota)) return;
+          const chaveNick = nick.toLowerCase();
+          const rota = normalizarRotaVoto(v, mapaPartidas);
+
+          if (!bucketsGeral[chaveNick]) bucketsGeral[chaveNick] = [];
+          bucketsGeral[chaveNick].push(nota);
+
+          if (rota !== "GERAL") {
+            const chaveRota = `${chaveNick}__${rota}`;
+            if (!bucketsRota[chaveRota]) bucketsRota[chaveRota] = [];
+            bucketsRota[chaveRota].push(nota);
+          }
+        });
+
+        const resumoRota = {};
+        Object.entries(bucketsRota).forEach(([chave, notas]) => {
+          resumoRota[chave] = { mediana: calcularMediana(notas), total: notas.length };
+        });
+
+        const resumoGeral = {};
+        Object.entries(bucketsGeral).forEach(([chave, notas]) => {
+          resumoGeral[chave] = { mediana: calcularMediana(notas), total: notas.length };
+        });
+
+        return { porRota: resumoRota, geral: resumoGeral };
+      } catch {
+        return { porRota: {}, geral: {} };
+      }
+    }
 
     function duracaoParaMinutos(duracaoStr) {
       if (!duracaoStr || typeof duracaoStr !== "string" || !duracaoStr.includes(":")) return 0;
@@ -714,11 +866,33 @@
       return Math.min(nota, 99);
     }
 
-    function criarBlocoStats() {
-      return { jogos: 0, vitorias: 0, k: 0, d: 0, a: 0, dano: 0, min: 0, kpSoma: 0, rotas: {} };
+    function aplicarAjusteVotos(ovrBase, jogos, votoInfo) {
+      if (!usarVotosGalera || !votoInfo || !votoInfo.total || jogos === 0) {
+        return ovrBase;
+      }
+      const deltaBruto = (votoInfo.mediana - 7.0) * 3.0;
+      const peso = Math.min(1, votoInfo.total / 4);
+      const delta = Math.max(-6, Math.min(6, deltaBruto * peso));
+      return aplicarTetoVolume(Math.max(1, Math.round(ovrBase + delta)), jogos);
     }
 
-    function calcularOvrBloco(st, modo, rota) {
+    function criarBlocoStats() {
+      return { jogos: 0, vitorias: 0, k: 0, d: 0, a: 0, dano: 0, min: 0, jogosComDpm: 0, kpSoma: 0, rotas: {} };
+    }
+
+    function redistribuirPesoSemDpm(pesosBase, temDpm) {
+      if (temDpm) return { ...pesosBase };
+      const pesoDpm = pesosBase.dpm || 0;
+      const restantes = Object.entries(pesosBase).filter(([chave]) => chave !== "dpm");
+      const somaRestante = restantes.reduce((acc, [, v]) => acc + v, 0) || 1;
+      const ajustados = {};
+      restantes.forEach(([chave, peso]) => {
+        ajustados[chave] = peso + (peso / somaRestante) * pesoDpm;
+      });
+      return ajustados;
+    }
+
+    function calcularOvrBloco(st, modo, rota, votoInfo) {
       if (!st || st.jogos === 0) {
         return {
           ovr: -1,
@@ -740,122 +914,97 @@
       const baseNeutra = 66;
       const confianca = st.jogos / (st.jogos + 1.6);
 
+      let ovrBase;
+      let extraLabel = "DPM";
+      let extraVal = "-";
+      let kdaTxt = "-";
+
       if (modo === "X1") {
         const kd = st.d > 0 ? st.k / st.d : st.k;
         const bruto = wr * 0.56 + Math.min(kd / 1.5, 1) * 44;
         const notaFinal = baseNeutra * (1 - confianca) + bruto * confianca;
-        const ovr = aplicarTetoVolume(Math.max(1, Math.round(notaFinal)), st.jogos);
-        return {
-          ovr,
-          ovrDisplay: String(ovr),
-          isSumido: false,
-          jogos: st.jogos,
-          kdaTxt: kd.toFixed(2),
-          wrTxt: `${wrNum}%`,
-          extraLabel: "V-D",
-          extraVal: `${st.vitorias}-${st.jogos - st.vitorias}`,
-          trend
-        };
-      }
-
-      if (modo === "ARAM") {
+        ovrBase = aplicarTetoVolume(Math.max(1, Math.round(notaFinal)), st.jogos);
+        kdaTxt = kd.toFixed(2);
+        extraLabel = "V-D";
+        extraVal = `${st.vitorias}-${st.jogos - st.vitorias}`;
+      } else if (modo === "ARAM") {
         const kda = st.d > 0 ? (st.k + st.a) / st.d : (st.k + st.a);
         const kp = Math.round((st.kpSoma / st.jogos) * 100);
         const bruto = wr * 0.28 + Math.min(kda / 3.3, 1) * 38 + Math.min(kp / 78, 1) * 34;
         const notaFinal = baseNeutra * (1 - confianca) + bruto * confianca;
-        const ovr = aplicarTetoVolume(Math.max(1, Math.round(notaFinal)), st.jogos);
-        return {
-          ovr,
-          ovrDisplay: String(ovr),
-          isSumido: false,
-          jogos: st.jogos,
-          kdaTxt: kda.toFixed(2),
-          wrTxt: `${wrNum}%`,
-          extraLabel: "KP%",
-          extraVal: `${kp}%`,
-          trend
-        };
+        ovrBase = aplicarTetoVolume(Math.max(1, Math.round(notaFinal)), st.jogos);
+        kdaTxt = kda.toFixed(2);
+        extraLabel = "KP%";
+        extraVal = `${kp}%`;
+      } else {
+        const kda = st.d > 0 ? (st.k + st.a) / st.d : (st.k + st.a);
+        const temDpm = st.min > 0 && st.dano > 0;
+        const dpm = temDpm ? Math.round(st.dano / st.min) : 0;
+        kdaTxt = kda.toFixed(2);
+        extraLabel = "DPM";
+        extraVal = temDpm ? `${dpm}` : "-";
+
+        if (rota === "MID") {
+          const pesos = redistribuirPesoSemDpm({ wr: 0.22, kda: 0.48, dpm: 0.30 }, temDpm);
+          const kdaScore = Math.min(kda / 3.6, 1.35) * 100;
+          const dpmScore = temDpm ? Math.min(dpm / 950, 1.35) * 100 : 0;
+          const wrAjustado = st.jogos === 1 ? (wr * 0.45 + 50 * 0.55) : wr;
+          const brutoMid = wrAjustado * pesos.wr + kdaScore * pesos.kda + dpmScore * (pesos.dpm || 0);
+          const confMid = st.jogos / (st.jogos + 1.8);
+          const notaMid = baseNeutra * (1 - confMid) + brutoMid * confMid;
+          ovrBase = aplicarTetoVolume(Math.max(1, Math.round(notaMid)), st.jogos);
+        } else if (rota === "SUP") {
+          const apm = st.min > 0 ? st.a / st.min : 0.4;
+          const pesos = redistribuirPesoSemDpm({ wr: 0.34, kda: 0.37, apm: 0.22, dpm: 0.07 }, temDpm);
+          const kdaScore = Math.min(kda / 3.4, 1.25) * 100;
+          const apmScore = Math.min(apm / 0.5, 1.2) * 100;
+          const dpmScore = temDpm ? Math.min(dpm / 220, 1.15) * 100 : 0;
+          const brutoSup = wr * pesos.wr + kdaScore * pesos.kda + apmScore * pesos.apm + dpmScore * (pesos.dpm || 0);
+          const notaSup = baseNeutra * (1 - confianca) + brutoSup * confianca;
+          ovrBase = aplicarTetoVolume(Math.max(1, Math.round(notaSup)), st.jogos);
+        } else {
+          const refDpmMapa = { TOP: 480, JUNGLE: 450, MID: 560, ADC: 600, SUP: 240 };
+          const refDpm = refDpmMapa[rota] || 520;
+          const refKda = rota === "SUP" ? 3.5 : (rota === "TOP" ? 2.9 : 3.1);
+
+          const kdaRatio = Math.min(kda / refKda, 1.15) / 1.15;
+          const kdaBase = Math.pow(kdaRatio, 0.85) * 100;
+
+          let dpmBase = 0;
+          let dpmExcesso = 0;
+          if (temDpm) {
+            const dpmRatio = dpm / refDpm;
+            dpmBase = Math.min(dpmRatio, 1) * 100;
+            if (dpmRatio > 1) {
+              const pesoLane = rota === "ADC" ? 6.5 : (rota === "MID" ? 5.0 : 4.0);
+              dpmExcesso = Math.min(Math.log1p(dpmRatio - 1) * pesoLane, 8);
+            }
+          }
+
+          const pesos = redistribuirPesoSemDpm({ wr: 0.38, kda: 0.38, dpm: 0.24 }, temDpm);
+          const bruto = wr * pesos.wr + kdaBase * pesos.kda + dpmBase * (pesos.dpm || 0) + (temDpm ? dpmExcesso : 0);
+          const notaFinal = baseNeutra * (1 - confianca) + bruto * confianca;
+          ovrBase = aplicarTetoVolume(Math.max(1, Math.round(notaFinal)), st.jogos);
+        }
       }
 
-      const kda = st.d > 0 ? (st.k + st.a) / st.d : (st.k + st.a);
-      const dpm = st.min > 0 ? Math.round(st.dano / st.min) : 0;
-
-      if (rota === "MID") {
-        const kdaMidScore = Math.min(kda / 3.6, 1.35) * 38;
-        const dpmMidScore = st.min > 0 ? Math.min(dpm / 950, 1.35) * 30 : 12;
-        const wrAjustado = st.jogos === 1 ? (wr * 0.45 + 50 * 0.55) : wr;
-        const brutoMid = wrAjustado * 0.22 + kdaMidScore + dpmMidScore;
-        const confMid = st.jogos / (st.jogos + 1.8);
-        const notaMid = baseNeutra * (1 - confMid) + brutoMid * confMid;
-        const ovr = aplicarTetoVolume(Math.max(1, Math.round(notaMid)), st.jogos);
-        return {
-          ovr,
-          ovrDisplay: String(ovr),
-          isSumido: false,
-          jogos: st.jogos,
-          kdaTxt: kda.toFixed(2),
-          wrTxt: `${wrNum}%`,
-          extraLabel: "DPM",
-          extraVal: dpm > 0 ? `${dpm}` : "-",
-          trend
-        };
-      }
-
-      if (rota === "SUP") {
-        const apm = st.min > 0 ? st.a / st.min : 0.4;
-        const kdaSupScore = Math.min(kda / 3.4, 1.25) * 37;
-        const apmSupScore = Math.min(apm / 0.5, 1.2) * 16;
-        const dpmSupBonus = st.min > 0 ? Math.min(dpm / 220, 1.15) * 7 : 3.5;
-        const brutoSup = wr * 0.34 + kdaSupScore + apmSupScore + dpmSupBonus;
-        const notaSup = baseNeutra * (1 - confianca) + brutoSup * confianca;
-        const ovr = aplicarTetoVolume(Math.max(1, Math.round(notaSup)), st.jogos);
-        return {
-          ovr,
-          ovrDisplay: String(ovr),
-          isSumido: false,
-          jogos: st.jogos,
-          kdaTxt: kda.toFixed(2),
-          wrTxt: `${wrNum}%`,
-          extraLabel: "DPM",
-          extraVal: dpm > 0 ? `${dpm}` : "-",
-          trend
-        };
-      }
-
-      const refDpmMapa = { TOP: 480, JUNGLE: 450, MID: 560, ADC: 600, SUP: 240 };
-      const refDpm = refDpmMapa[rota] || 520;
-      const refKda = rota === "SUP" ? 3.5 : (rota === "TOP" ? 2.9 : 3.1);
-
-      const kdaRatio = Math.min(kda / refKda, 1.15) / 1.15;
-      const kdaPontos = Math.pow(kdaRatio, 0.85) * 38;
-
-      const dpmRatio = st.min > 0 ? dpm / refDpm : 0.85;
-      const dpmBase = Math.min(dpmRatio, 1) * 24;
-
-      let dpmExcesso = 0;
-      if (dpmRatio > 1) {
-        const pesoLane = rota === "ADC" ? 6.5 : (rota === "MID" ? 5.0 : 4.0);
-        dpmExcesso = Math.min(Math.log1p(dpmRatio - 1) * pesoLane, 8);
-      }
-
-      const bruto = wr * 0.38 + kdaPontos + dpmBase + dpmExcesso;
-      const notaFinal = baseNeutra * (1 - confianca) + bruto * confianca;
-      const ovr = aplicarTetoVolume(Math.max(1, Math.round(notaFinal)), st.jogos);
+      const ovr = aplicarAjusteVotos(ovrBase, st.jogos, votoInfo);
 
       return {
         ovr,
         ovrDisplay: String(ovr),
         isSumido: false,
         jogos: st.jogos,
-        kdaTxt: kda.toFixed(2),
+        kdaTxt,
         wrTxt: `${wrNum}%`,
-        extraLabel: "DPM",
-        extraVal: dpm > 0 ? `${dpm}` : "-",
+        extraLabel,
+        extraVal,
         trend
       };
     }
 
     function calcularCartinhas() {
+      const votosResumo = lerVotosGalera();
       const geral5x5 = {};
       const porRota5x5 = {};
       const porX1 = {};
@@ -904,6 +1053,7 @@
                 if (dano > 0 && min > 0) {
                   stGeral.dano += dano;
                   stGeral.min += min;
+                  stGeral.jogosComDpm += 1;
                 }
 
                 const stRota = porRota5x5[`${nick}__${rota}`];
@@ -915,6 +1065,7 @@
                 if (dano > 0 && min > 0) {
                   stRota.dano += dano;
                   stRota.min += min;
+                  stRota.jogosComDpm += 1;
                 }
               }
             });
@@ -948,59 +1099,52 @@
         });
       }
 
+      const montar = (nick, st, modo, rota, rotaDisplay, chaveVotoRota) => {
+        const votoInfo = chaveVotoRota
+          ? (votosResumo.porRota[`${nick.toLowerCase()}__${chaveVotoRota}`] || null)
+          : (votosResumo.geral[nick.toLowerCase()] || null);
+        const calc = calcularOvrBloco(st, modo, rota, votoInfo);
+        return {
+          nick,
+          rota,
+          rotaDisplay,
+          votoInfo,
+          ...calc,
+          tier: classificarTier(calc.ovr, calc.isSumido)
+        };
+      };
+
       if (modoAtual === "X1") {
-        return NICKS.map(nick => {
-          const calc = calcularOvrBloco(porX1[nick], "X1", "SOLO");
-          return { nick, rota: "SOLO", rotaDisplay: "X1", ...calc, tier: classificarTier(calc.ovr, calc.isSumido) };
-        });
+        return NICKS.map(nick => montar(nick, porX1[nick], "X1", "SOLO", "X1", "SOLO"));
       }
 
       if (modoAtual === "ARAM") {
-        return NICKS.map(nick => {
-          const calc = calcularOvrBloco(porAram[nick], "ARAM", "ARAM");
-          return { nick, rota: "ARAM", rotaDisplay: "ARAM", ...calc, tier: classificarTier(calc.ovr, calc.isSumido) };
-        });
+        return NICKS.map(nick => montar(nick, porAram[nick], "ARAM", "ARAM", "ARAM", "ARAM"));
       }
 
       if (ROTAS_5X5.includes(rotaAtual)) {
-        return NICKS.map(nick => {
-          const st = porRota5x5[`${nick}__${rotaAtual}`];
-          const calc = calcularOvrBloco(st, "5X5", rotaAtual);
-          return {
-            nick,
-            rota: rotaAtual,
-            rotaDisplay: ROTA_LABEL[rotaAtual] || rotaAtual,
-            ...calc,
-            tier: classificarTier(calc.ovr, calc.isSumido)
-          };
-        });
+        return NICKS.map(nick => montar(nick, porRota5x5[`${nick}__${rotaAtual}`], "5X5", rotaAtual, ROTA_LABEL[rotaAtual] || rotaAtual, rotaAtual));
       }
 
       return NICKS.map(nick => {
         const st = geral5x5[nick];
         const rotasOrdenadas = Object.entries(st.rotas).sort((a, b) => b[1] - a[1]);
         const rotaPrincipal = rotasOrdenadas.length ? rotasOrdenadas[0][0] : "TOP";
-        const calc = calcularOvrBloco(st, "5X5", rotaPrincipal);
-        return {
-          nick,
-          rota: "TODAS",
-          rotaDisplay: st.jogos > 0 ? (ROTA_LABEL[rotaPrincipal] || rotaPrincipal) : "SEM JOGOS",
-          ...calc,
-          tier: classificarTier(calc.ovr, calc.isSumido)
-        };
+        return montar(nick, st, "5X5", "TODAS", st.jogos > 0 ? (ROTA_LABEL[rotaPrincipal] || rotaPrincipal) : "SEM JOGOS", null);
       });
     }
 
     function renderizarCartinhas() {
       const grid = document.getElementById("grid-cartinhas");
       const sub = document.getElementById("subtitulo-cartinhas");
+      const sufixoVoto = usarVotosGalera ? " · Votos por rota/modo ativos" : " · Apenas stats (votos ocultos)";
 
       if (modoAtual === "5X5" && ROTAS_5X5.includes(rotaAtual)) {
-        sub.textContent = `Ranking na rota ${ROTA_LABEL[rotaAtual]} · 1J até 79 · 2J até 86 · 3+J liberado para GOD`;
+        sub.textContent = `Ranking na rota ${ROTA_LABEL[rotaAtual]} · 1J até 79 · 2J até 86 · 3+J liberado para GOD${sufixoVoto}`;
       } else if (modoAtual === "5X5") {
-        sub.textContent = "Ranking geral por jogador · 1J até 79 · 2J até 86 · 3+J liberado para GOD";
+        sub.textContent = `Ranking geral por jogador · 1J até 79 · 2J até 86 · 3+J liberado para GOD${sufixoVoto}`;
       } else {
-        sub.textContent = `Ranking ${modoAtual} por jogador · 1J até 79 · 2J até 86 · 3+J liberado para GOD`;
+        sub.textContent = `Ranking ${modoAtual} por jogador · 1J até 79 · 2J até 86 · 3+J liberado para GOD${sufixoVoto}`;
       }
 
       const lista = calcularCartinhas()
@@ -1022,6 +1166,10 @@
         const trendClass = j.trend === "UP" ? "trend-up" : (j.trend === "DOWN" ? "trend-down" : "");
         const trendIcon = j.trend === "UP" ? "▲" : (j.trend === "DOWN" ? "▼" : "•");
         const ovrClass = j.isSumido ? "card-ovr is-sumido" : "card-ovr";
+        const temVoto = j.votoInfo && j.votoInfo.total > 0;
+        const voteLineHtml = temVoto
+          ? `<div class="card-vote-line" title="Mediana de ${j.votoInfo.total} voto(s) neste recorte">Voto da galera: ${j.votoInfo.mediana.toFixed(1)} (${j.votoInfo.total}v)</div>`
+          : `<div class="card-vote-line empty">Voto da galera: -</div>`;
 
         return `
           <a href="detalhes-jogador.html?nick=${encodeURIComponent(j.nick)}" class="tcg-card ${j.tier.cls}" data-tilt>
@@ -1053,8 +1201,9 @@
                   <div class="c-stat"><span class="c-stat-l">WR</span><span class="c-stat-v">${j.wrTxt}</span></div>
                   <div class="c-stat"><span class="c-stat-l">${j.extraLabel}</span><span class="c-stat-v">${j.extraVal}</span></div>
                 </div>
-                <div style="display:flex;justify-content:center;">
+                <div class="card-bottom-meta">
                   <div class="card-lane-emblem">${j.rotaDisplay}</div>
+                  ${voteLineHtml}
                 </div>
               </div>
             </div>
@@ -1080,6 +1229,13 @@
         }
       });
     }
+
+    document.getElementById("btn-toggle-votos").addEventListener("click", btn => {
+      usarVotosGalera = !usarVotosGalera;
+      btn.classList.toggle("active", usarVotosGalera);
+      btn.textContent = usarVotosGalera ? "Votos da Galera: ON" : "Votos da Galera: OFF";
+      renderizarCartinhas();
+    });
 
     document.querySelectorAll("#modo-switch .mode-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1123,6 +1279,10 @@
     document.getElementById("busca-nick").addEventListener("input", e => {
       buscaAtual = e.target.value;
       renderizarCartinhas();
+    });
+
+    window.addEventListener("storage", e => {
+      if (e.key === STORAGE_KEY_VOTES) renderizarCartinhas();
     });
 
     document.addEventListener("DOMContentLoaded", () => {

@@ -210,7 +210,8 @@
       perfilEleitor = data;
       const nome = usuarioAtual.user_metadata?.full_name || usuarioAtual.user_metadata?.name || "Jogador";
       const avatar = usuarioAtual.user_metadata?.avatar_url || "logo.jpg";
-      const badge = perfilEleitor?.aprovado
+      const aprovado = Boolean(perfilEleitor?.aprovado);
+      const badge = aprovado
         ? `<span class="status-tag status-ok">Aprovado${perfilEleitor.nick_vinculado ? ` · ${perfilEleitor.nick_vinculado}` : ""}</span>`
         : `<span class="status-tag status-wait">Aguardando aprovação</span>`;
 
@@ -292,7 +293,7 @@
       if (!usuarioAtual) {
         feedback.textContent = "Entre com sua conta do Discord para votar.";
       } else if (!perfilEleitor?.aprovado) {
-        feedback.textContent = "Conta conectada! Aguarde o admin liberar seu acesso na tabela de eleitores para evitar contas fake.";
+        feedback.textContent = "Conta conectada! Se já rodou o SQL de aprovação automática, recarregue com Ctrl + F5.";
       } else {
         feedback.textContent = "Ajuste as notas (3.0 a 10.0) e clique em Salvar Meus Votos.";
       }

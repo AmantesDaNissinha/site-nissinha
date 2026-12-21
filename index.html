@@ -363,6 +363,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 
@@ -466,23 +467,22 @@
       const container = document.getElementById('ultimos-resultados-grid');
       if (!container) return;
 
-      const listaNormais = Array.isArray(partidas)
-        ? partidas.map((p, ordem) => ({
-            tipo: 'normal',
-            ordem,
-            dataTs: parseDataBr(p.data),
-            dados: p
-          }))
-        : [];
+      const partidasNormaisSafe = (typeof partidas !== 'undefined' && Array.isArray(partidas)) ? partidas : [];
+      const partidasAramSafe = (typeof partidasAram !== 'undefined' && Array.isArray(partidasAram)) ? partidasAram : [];
 
-      const listaAram = Array.isArray(partidasAram)
-        ? partidasAram.map((p, ordem) => ({
-            tipo: 'aram',
-            ordem: listaNormais.length + ordem,
-            dataTs: parseDataBr(p.data),
-            dados: p
-          }))
-        : [];
+      const listaNormais = partidasNormaisSafe.map((p, ordem) => ({
+        tipo: 'normal',
+        ordem,
+        dataTs: parseDataBr(p.data),
+        dados: p
+      }));
+
+      const listaAram = partidasAramSafe.map((p, ordem) => ({
+        tipo: 'aram',
+        ordem: listaNormais.length + ordem,
+        dataTs: parseDataBr(p.data),
+        dados: p
+      }));
 
       const combinadas = [...listaNormais, ...listaAram];
       if (!combinadas.length) return;

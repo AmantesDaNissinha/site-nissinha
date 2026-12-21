@@ -476,6 +476,18 @@
       background-color: var(--primary);
     }
 
+    .complete-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: rgba(148, 163, 184, 0.16);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 32px 20px;
@@ -550,11 +562,23 @@
     let isAramCache = false;
     let filtroCartinhas = 'TODOS';
 
-    function ehJogadorValido(j) {
-      const nick = String(j?.nick || '').trim().toLowerCase();
-      if (!nick) return false;
-      if (['complete', 'tbd', 'vazio', 'bot', 'sem jogador'].includes(nick)) return false;
-      return listaNicksOficiais.has(nick) || !nick.startsWith('complete');
+    function ehComplete(j) {
+      if (!j) return true;
+      if (
+        j.complete === true ||
+        j.isComplete === true ||
+        j.substituto === true ||
+        j.sub === true ||
+        String(j.complete || '').toLowerCase() === 'true' ||
+        String(j.tipo || '').toLowerCase() === 'complete'
+      ) {
+        return true;
+      }
+      const nick = String(j.nick || '').trim().toLowerCase();
+      if (!nick) return true;
+      if (['complete', 'tbd', 'vazio', 'bot', 'sem jogador'].includes(nick)) return true;
+      if (nick.startsWith('complete')) return true;
+      return !listaNicksOficiais.has(nick);
     }
 
     function calcularNotaPartida(reg, venceu, isMvp) {
@@ -585,11 +609,11 @@
 
     function renderizarCartinhasPartida(partida, isAram) {
       const azul = (partida.timeAzul?.jogadores || [])
-        .filter(ehJogadorValido)
+        .filter(j => !ehComplete(j))
         .map(j => ({ ...j, lado: 'AZUL', nomeTime: partida.timeAzul.nome, venceu: Boolean(partida.timeAzul.venceu) }));
 
       const vermelho = (partida.timeVermelho?.jogadores || [])
-        .filter(ehJogadorValido)
+        .filter(j => !ehComplete(j))
         .map(j => ({ ...j, lado: 'VERMELHO', nomeTime: partida.timeVermelho.nome, venceu: Boolean(partida.timeVermelho.venceu) }));
 
       const todos = [...azul, ...vermelho]
@@ -649,7 +673,7 @@
               <button type="button" class="filter-btn ${filtroCartinhas === 'VERMELHO' ? 'active' : ''}" onclick="setFiltroCartinhas('VERMELHO')">Time Vermelho</button>
             </div>
           </div>
-          <div class="match-cards-grid">${cardsHtml || '<p style="color: var(--text-muted);">Sem cartinhas para este filtro.</p>'}</div>
+          <div class="match-cards-grid">${cardsHtml || '<p style="color: var(--text-muted);">Sem cartinhas para este filtro (completes continuam nas estatísticas).</p>'}</div>
         </section>
       `;
     }
@@ -662,13 +686,14 @@
     }
 
     function renderizarTabelaTime(time, ladoClasse, isAram) {
-      const jogadores = (Array.isArray(time?.jogadores) ? time.jogadores : []).filter(ehJogadorValido);
+      const jogadores = Array.isArray(time?.jogadores) ? time.jogadores : [];
       const linhas = jogadores.map(j => {
         const k = Number(j.k) || 0;
         const d = Number(j.d) || 0;
         const a = Number(j.a) || 0;
         const kda = d > 0 ? ((k + a) / d).toFixed(2) : (k + a).toFixed(2);
         const foto = `${j.nick.toLowerCase()}.png`;
+        const completeTag = ehComplete(j) ? `<span class="complete-badge">COMPLETE</span>` : '';
         const csOuDano = isAram
           ? (j.dano !== undefined ? Number(j.dano).toLocaleString('pt-PT') : (j.cs ?? '-'))
           : (j.cs ?? '-');
@@ -679,6 +704,7 @@
               <div class="player-cell">
                 <img src="${foto}" alt="${j.nick}" onerror="this.style.display='none'">
                 <a href="detalhes-jogador.html?nick=${encodeURIComponent(j.nick)}">${j.nick}</a>
+                ${completeTag}
               </div>
             </td>
             <td>${j.campeao}</td>
@@ -719,8 +745,8 @@
 
     function montarViewPartida(partida, isAram) {
       const container = document.getElementById('conteudo-detalhes');
-      const jogadoresAzul = (partida.timeAzul?.jogadores || []).filter(ehJogadorValido);
-      const jogadoresVermelho = (partida.timeVermelho?.jogadores || []).filter(ehJogadorValido);
+      const jogadoresAzul = Array.isArray(partida.timeAzul?.jogadores) ? partida.timeAzul.jogadores : [];
+      const jogadoresVermelho = Array.isArray(partida.timeVermelho?.jogadores) ? partida.timeVermelho.jogadores : [];
 
       const somaKillsAzul = jogadoresAzul.reduce((acc, j) => acc + (Number(j.k) || 0), 0);
       const somaKillsVermelho = jogadoresVermelho.reduce((acc, j) => acc + (Number(j.k) || 0), 0);

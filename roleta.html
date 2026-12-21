@@ -205,7 +205,7 @@
       margin: 0 auto;
       padding: 36px 20px;
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
       gap: 28px;
       align-items: start;
       min-width: 0;
@@ -753,38 +753,715 @@
       }
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 768px) {
       .nav-container {
         flex-direction: column;
         height: auto;
-        padding: 12px 16px;
-        gap: 10px;
+        padding: 14px 20px;
+        gap: 12px;
       }
       nav ul {
         max-width: 100%;
-        justify-content: flex-start;
-        gap: 12px;
-      }
-      .preset-bar {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .preset-btn {
-        justify-content: center;
-        font-size: 0.82rem;
-        padding: 9px 10px;
-      }
-      .wheel-actions .btn-primary {
-        width: 100%;
-      }
-      .center-spin-btn {
-        width: 72px;
-        height: 72px;
-        font-size: 1rem;
       }
     }
   </style>
   <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
-  <!-- Mantém o mesmo corpo e scripts da Roleta -->
+
+  <!-- NAVEGAÇÃO -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Logo Amantes da Nissinha" class="brand-logo">
+        <span>AMANTES DA NISSINHA</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="jogadores.html">Jogadores</a></li>
+          <li><a href="cartinhas.html">Cartinhas</a></li>
+          <li><a href="partidas.html">Partidas</a></li>
+          <li><a href="draft.html">Draft</a></li>
+          <li><a href="estatisticas.html">Estatísticas</a></li>
+          <li><a href="roleta.html" class="active">Roleta</a></li>
+          <li><a href="clipes.html">Clipes</a></li>
+          <li><a href="youtube.html">YouTube</a></li>
+          <li><a href="hall-of-nissinha.html" class="hall-link">Hall of Nissinha</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BANNER -->
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <div>
+        <h1>Roleta da Nissinha</h1>
+        <p>Sorteie lados, jogadores do lobby, lanes, regiões, classes ou modos especiais</p>
+      </div>
+
+      <div class="preset-bar" role="tablist" aria-label="Modos da Roleta">
+        <button class="preset-btn active" role="tab" aria-selected="true" data-preset="lados">🔵🔴 Sortear Lado</button>
+        <button class="preset-btn" role="tab" aria-selected="false" data-preset="jogadores">👥 Sortear Jogador</button>
+        <button class="preset-btn" role="tab" aria-selected="false" data-preset="lanes">🧭 Sortear Lane</button>
+        <button class="preset-btn" role="tab" aria-selected="false" data-preset="regioes">🗺️ Regiões do LoL</button>
+        <button class="preset-btn" role="tab" aria-selected="false" data-preset="classes">⚔️ Classes de Campeões</button>
+        <button class="preset-btn" role="tab" aria-selected="false" data-preset="nissinha">🍜 Amantes da Nissinha</button>
+        <button class="preset-btn" role="tab" aria-selected="false" data-preset="custom">🎲 Personalizada</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main>
+    <!-- COLUNA DA ROLETA -->
+    <section class="wheel-panel">
+      <div class="wheel-top-info">
+        <div class="wheel-hud-left">
+          <span class="mode-badge" id="badge-modo">Modo: Sortear Lado</span>
+          <span class="hud-sub" id="hud-giros">0 giros na sessão</span>
+        </div>
+        <button type="button" class="sound-btn" id="btn-som">🔊 Som: Ligado</button>
+      </div>
+
+      <div class="wheel-stage">
+        <div class="wheel-pointer" aria-hidden="true"></div>
+        <canvas id="roleta-canvas" width="520" height="520"></canvas>
+        <button type="button" class="center-spin-btn" id="btn-girar-centro">Girar</button>
+      </div>
+
+      <div class="wheel-actions">
+        <button type="button" class="btn-primary" id="btn-girar">Girar Roleta (Espaço)</button>
+        <button type="button" class="btn-secondary" id="btn-embaralhar">🔀 Embaralhar</button>
+        <button type="button" class="btn-secondary" id="btn-resetar">↺ Resetar Lista</button>
+      </div>
+
+      <div class="result-banner" id="banner-resultado">
+        <span class="result-label">Último Sorteio</span>
+        <span class="result-value" id="texto-resultado">Clique em GIRAR</span>
+      </div>
+    </section>
+
+    <!-- COLUNA DE CONFIGURAÇÃO E LISTA -->
+    <div class="side-stack">
+      <section class="control-panel">
+        <div class="panel-header">
+          <h2 id="titulo-lista">Opções da Roleta</h2>
+          <span class="count-pill" id="contador-ativos">0 ativos</span>
+        </div>
+
+        <label class="toggle-row" for="chk-eliminar">
+          <span>
+            <strong>Modo Eliminação</strong>
+            <small>Desmarca automaticamente quem já foi sorteado</small>
+          </span>
+          <input type="checkbox" id="chk-eliminar">
+        </label>
+
+        <div class="add-row">
+          <input type="text" id="input-novo-item" class="text-input" placeholder="Adicionar opção..." maxlength="36">
+          <button type="button" class="btn-primary" style="padding: 10px 16px; font-size: 0.9rem;" id="btn-adicionar">+ Add</button>
+        </div>
+
+        <div class="quick-toolbar">
+          <button type="button" class="mini-btn" id="btn-marcar-todos">✓ Marcar todos</button>
+          <button type="button" class="mini-btn" id="btn-desmarcar-todos">✕ Desmarcar todos</button>
+          <button type="button" class="mini-btn" id="btn-toggle-bulk">📋 Colar lista</button>
+        </div>
+
+        <div class="bulk-box" id="box-bulk">
+          <textarea id="textarea-bulk" class="bulk-textarea" placeholder="Cole uma opção por linha..."></textarea>
+          <button type="button" class="btn-secondary" id="btn-aplicar-bulk">Substituir lista pelo texto acima</button>
+        </div>
+
+        <div class="items-list" id="lista-itens"></div>
+      </section>
+
+      <section class="control-panel">
+        <div class="panel-header">
+          <h2>Histórico da Sessão</h2>
+          <button type="button" class="mini-btn" id="btn-limpar-historico">Limpar</button>
+        </div>
+        <div class="history-list" id="lista-historico">
+          <span style="font-size: 0.82rem; color: var(--text-muted);">Nenhum giro realizado ainda.</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MODAL DE VENCEDOR -->
+  <div class="modal-backdrop" id="modal-vencedor" role="dialog" aria-modal="true" aria-labelledby="modal-titulo-vencedor">
+    <div class="winner-modal">
+      <span class="winner-modal-tag" id="modal-subtitulo">Resultado Sorteado</span>
+      <div class="winner-modal-name" id="modal-titulo-vencedor">-</div>
+      <div class="winner-modal-actions">
+        <button type="button" class="btn-secondary" id="btn-modal-remover">Remover da roleta</button>
+        <button type="button" class="btn-primary" id="btn-modal-fechar">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>AMANTES DA NISSINHA © 2026 · TODOS OS DIREITOS RESERVADOS</p>
+  </footer>
+
+  <script>
+    const ELENCO_NISSINHA = [
+      "Jotaeme", "Max", "Igor", "Leuxz", "Chico", "Galado",
+      "China", "Kall", "Ryan", "Pancada", "Deimos", "Nando",
+      "Val", "Yuna", "Carolzinha", "Matheus", "Jão"
+    ];
+
+    const REGIOES_LOL = [
+      "Águas de Sentina", "Bandópolis", "Ilha das Sombras", "Demacia",
+      "Freljord", "Ionia", "Ixtal", "Noxus", "Piltover", "Shurima",
+      "Targon", "Vazio", "Zaun"
+    ];
+
+    const CLASSES_LOL = [
+      "Assassino", "Lutador", "Mago", "Atirador", "Suporte", "Tanque"
+    ];
+
+    const MODOS_NISSINHA = [
+      "DRAFT POR REGIAO", "ESCOLHA AS CEGAS", "DRAFT COM 2 LETRAS",
+      "ROLE SWAP", "CLASSE UNICA", "JOGADOR NO MUTE", "TROCA DE JOGADORES"
+    ];
+
+    const PALETA_CORES = [
+      "#e62429", "#2563eb", "#10b981", "#d97706",
+      "#7c3aed", "#0891b2", "#db2777", "#4f46e5",
+      "#059669", "#ea580c", "#9333ea", "#0284c7"
+    ];
+
+    const PRESETS = {
+      lados: {
+        nome: "Sortear Lado",
+        eliminarPadrao: false,
+        itens: [
+          { nome: "Time Azul", ativo: true, cor: "#2563eb" },
+          { nome: "Time Vermelho", ativo: true, cor: "#e62429" }
+        ]
+      },
+      jogadores: {
+        nome: "Sortear Jogador",
+        eliminarPadrao: true,
+        itens: ELENCO_NISSINHA.map((nick, i) => ({ nome: nick, ativo: true, cor: PALETA_CORES[i % PALETA_CORES.length] }))
+      },
+      lanes: {
+        nome: "Sortear Lane",
+        eliminarPadrao: true,
+        itens: [
+          { nome: "TOP", ativo: true, cor: "#e62429" },
+          { nome: "JUNGLE", ativo: true, cor: "#10b981" },
+          { nome: "MID", ativo: true, cor: "#3b82f6" },
+          { nome: "ADC", ativo: true, cor: "#f59e0b" },
+          { nome: "SUP", ativo: true, cor: "#a855f7" }
+        ]
+      },
+      regioes: {
+        nome: "Regiões do LoL",
+        eliminarPadrao: true,
+        itens: REGIOES_LOL.map((regiao, i) => ({ nome: regiao, ativo: true, cor: PALETA_CORES[i % PALETA_CORES.length] }))
+      },
+      classes: {
+        nome: "Classes de Campeões",
+        eliminarPadrao: true,
+        itens: CLASSES_LOL.map((classe, i) => ({ nome: classe, ativo: true, cor: PALETA_CORES[i % PALETA_CORES.length] }))
+      },
+      nissinha: {
+        nome: "AMANTES DA NISSINHA",
+        eliminarPadrao: false,
+        itens: MODOS_NISSINHA.map((modo, i) => ({ nome: modo, ativo: true, cor: PALETA_CORES[i % PALETA_CORES.length] }))
+      },
+      custom: {
+        nome: "Personalizada",
+        eliminarPadrao: false,
+        itens: [
+          { nome: "ARAM Personalizado", ativo: true, cor: "#06b6d4" },
+          { nome: "5x5 Fearless", ativo: true, cor: "#e62429" },
+          { nome: "Torneio de X1", ativo: true, cor: "#f59e0b" },
+          { nome: "Modo Aleatório", ativo: true, cor: "#10b981" }
+        ]
+      }
+    };
+
+    const STORAGE_CUSTOM_KEY = "nissinha_roleta_custom_v1";
+
+    let presetAtual = "lados";
+    let itensAtuais = [];
+    let anguloAtual = 0;
+    let girando = false;
+    let somAtivo = true;
+    let audioCtx = null;
+    let ultimoIndiceTick = -1;
+    let historico = [];
+    let ultimoVencedorId = null;
+
+    const canvas = document.getElementById("roleta-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function gerarId() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return `item_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function clonarItens(lista) {
+      return lista.map((item, idx) => ({
+        id: item.id || gerarId(),
+        nome: item.nome,
+        ativo: Boolean(item.ativo),
+        cor: item.cor || PALETA_CORES[idx % PALETA_CORES.length]
+      }));
+    }
+
+    function carregarPreset(chave) {
+      if (girando) return;
+      presetAtual = chave;
+
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        const ativo = btn.dataset.preset === chave;
+        btn.classList.toggle("active", ativo);
+        btn.setAttribute("aria-selected", String(ativo));
+      });
+
+      const cfg = PRESETS[chave];
+      document.getElementById("badge-modo").textContent = `Modo: ${cfg.nome}`;
+      document.getElementById("chk-eliminar").checked = cfg.eliminarPadrao;
+
+      if (chave === "custom") {
+        try {
+          const salvo = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_KEY) || "null");
+          itensAtuais = Array.isArray(salvo) && salvo.length ? clonarItens(salvo) : clonarItens(cfg.itens);
+        } catch {
+          itensAtuais = clonarItens(cfg.itens);
+        }
+      } else {
+        itensAtuais = clonarItens(cfg.itens);
+      }
+
+      anguloAtual = 0;
+      ultimoIndiceTick = -1;
+      renderizarLista();
+      desenharRoleta();
+    }
+
+    function salvarCustomSeNecessario() {
+      if (presetAtual === "custom") {
+        try {
+          localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(itensAtuais));
+        } catch {}
+      }
+    }
+
+    function obterAtivos() {
+      return itensAtuais.filter(i => i.ativo);
+    }
+
+    async function garantirAudio() {
+      if (!somAtivo) return null;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          await audioCtx.resume();
+        }
+        return audioCtx;
+      } catch {
+        return null;
+      }
+    }
+
+    async function tocarTick() {
+      const ctxAudio = await garantirAudio();
+      if (!ctxAudio) return;
+      try {
+        const osc = ctxAudio.createOscillator();
+        const gain = ctxAudio.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(680, ctxAudio.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(220, ctxAudio.currentTime + 0.035);
+        gain.gain.setValueAtTime(0.08, ctxAudio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + 0.035);
+        osc.connect(gain);
+        gain.connect(ctxAudio.destination);
+        osc.start();
+        osc.stop(ctxAudio.currentTime + 0.04);
+      } catch {}
+    }
+
+    async function tocarSomVitoria() {
+      const ctxAudio = await garantirAudio();
+      if (!ctxAudio) return;
+      try {
+        [523.25, 659.25, 783.99].forEach((freq, idx) => {
+          const osc = ctxAudio.createOscillator();
+          const gain = ctxAudio.createGain();
+          const inicio = ctxAudio.currentTime + idx * 0.08;
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, inicio);
+          gain.gain.setValueAtTime(0.09, inicio);
+          gain.gain.exponentialRampToValueAtTime(0.001, inicio + 0.25);
+          osc.connect(gain);
+          gain.connect(ctxAudio.destination);
+          osc.start(inicio);
+          osc.stop(inicio + 0.26);
+        });
+      } catch {}
+    }
+
+    function desenharRoleta() {
+      const ativos = obterAtivos();
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const raio = w / 2 - 14;
+
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, raio + 8, 0, Math.PI * 2);
+      ctx.fillStyle = "#1c1f26";
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#f59e0b";
+      ctx.stroke();
+
+      if (ativos.length === 0) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, raio, 0, Math.PI * 2);
+        ctx.fillStyle = "#14161a";
+        ctx.fill();
+        ctx.fillStyle = "#9ca3af";
+        ctx.font = "700 20px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("Marque pelo menos 1 opção", cx, cy - 55);
+        return;
+      }
+
+      const fatia = (Math.PI * 2) / ativos.length;
+
+      ativos.forEach((item, i) => {
+        const inicio = anguloAtual + i * fatia;
+        const fim = inicio + fatia;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, raio, inicio, fim);
+        ctx.closePath();
+        ctx.fillStyle = item.cor;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(11, 12, 14, 0.7)";
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(inicio + fatia / 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.shadowColor = "rgba(0, 0, 0, 0.75)";
+        ctx.shadowBlur = 4;
+        const fontSize = ativos.length > 14 ? 13 : (ativos.length > 8 ? 15 : 19);
+        ctx.font = `700 ${fontSize}px Oswald, sans-serif`;
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        const label = item.nome.length > 22 ? item.nome.slice(0, 21) + "…" : item.nome;
+        ctx.fillText(label.toUpperCase(), raio - 22, 0);
+        ctx.restore();
+      });
+    }
+
+    function indiceSobPonteiro(ativos) {
+      if (!ativos.length) return -1;
+      const fatia = (Math.PI * 2) / ativos.length;
+      const ponteiroAng = -Math.PI / 2;
+      let rel = (ponteiroAng - anguloAtual) % (Math.PI * 2);
+      if (rel < 0) rel += Math.PI * 2;
+      return Math.floor(rel / fatia) % ativos.length;
+    }
+
+    async function girarRoleta() {
+      const ativos = obterAtivos();
+      if (girando || ativos.length === 0) return;
+
+      await garantirAudio();
+      girando = true;
+      atualizarEstadoBotoes();
+
+      const banner = document.getElementById("banner-resultado");
+      banner.classList.remove("winner-highlight");
+      document.getElementById("texto-resultado").textContent = "Girando...";
+
+      const voltasExtras = 6 + Math.random() * 4;
+      const deslocamento = voltasExtras * Math.PI * 2 + Math.random() * Math.PI * 2;
+      const anguloInicial = anguloAtual;
+      const anguloFinal = anguloInicial + deslocamento;
+      const duracao = 4200 + Math.random() * 800;
+      const inicioTempo = performance.now();
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function animar(agora) {
+        const progresso = Math.min((agora - inicioTempo) / duracao, 1);
+        anguloAtual = anguloInicial + (anguloFinal - anguloInicial) * easeOutCubic(progresso);
+
+        const idxAtual = indiceSobPonteiro(ativos);
+        if (idxAtual !== ultimoIndiceTick) {
+          ultimoIndiceTick = idxAtual;
+          tocarTick();
+        }
+
+        desenharRoleta();
+
+        if (progresso < 1) {
+          requestAnimationFrame(animar);
+        } else {
+          girando = false;
+          finalizarGiro(ativos);
+        }
+      }
+
+      requestAnimationFrame(animar);
+    }
+
+    function finalizarGiro(ativos) {
+      const idx = indiceSobPonteiro(ativos);
+      const vencedor = ativos[idx];
+      ultimoVencedorId = vencedor.id;
+
+      tocarSomVitoria();
+
+      const banner = document.getElementById("banner-resultado");
+      banner.classList.add("winner-highlight");
+      document.getElementById("texto-resultado").textContent = vencedor.nome;
+
+      historico.unshift({
+        modo: PRESETS[presetAtual].nome,
+        valor: vencedor.nome,
+        hora: new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+      });
+      document.getElementById("hud-giros").textContent = `${historico.length} ${historico.length === 1 ? "giro" : "giros"} na sessão`;
+      renderizarHistorico();
+
+      if (document.getElementById("chk-eliminar").checked) {
+        const alvo = itensAtuais.find(i => i.id === vencedor.id);
+        if (alvo) alvo.ativo = false;
+        salvarCustomSeNecessario();
+        renderizarLista();
+        desenharRoleta();
+      }
+
+      atualizarEstadoBotoes();
+      abrirModalVencedor(vencedor);
+    }
+
+    function abrirModalVencedor(vencedor) {
+      document.getElementById("modal-subtitulo").textContent = PRESETS[presetAtual].nome;
+      document.getElementById("modal-titulo-vencedor").textContent = vencedor.nome;
+      const btnRemover = document.getElementById("btn-modal-remover");
+      const alvo = itensAtuais.find(i => i.id === vencedor.id);
+      btnRemover.style.display = (document.getElementById("chk-eliminar").checked || !alvo?.ativo) ? "none" : "inline-block";
+      document.getElementById("modal-vencedor").classList.add("open");
+    }
+
+    function fecharModalVencedor() {
+      document.getElementById("modal-vencedor").classList.remove("open");
+    }
+
+    function atualizarEstadoBotoes() {
+      const temAtivos = obterAtivos().length > 0;
+      document.getElementById("btn-girar").disabled = girando || !temAtivos;
+      document.getElementById("btn-girar-centro").disabled = girando || !temAtivos;
+    }
+
+    function renderizarLista() {
+      const container = document.getElementById("lista-itens");
+      const ativosCount = obterAtivos().length;
+      document.getElementById("contador-ativos").textContent = `${ativosCount}/${itensAtuais.length} ativos`;
+
+      container.innerHTML = itensAtuais.map((item, idx) => `
+        <div class="item-row ${item.ativo ? "" : "inactive"}">
+          <div class="item-left">
+            <input type="checkbox" ${item.ativo ? "checked" : ""} onchange="alternarItem(${idx})" aria-label="Ativar ${item.nome}">
+            <span class="color-dot" style="background-color: ${item.cor};"></span>
+            <span class="item-name" title="${item.nome}">${item.nome}</span>
+          </div>
+          <button type="button" class="remove-btn" onclick="removerItem(${idx})" title="Remover">✕</button>
+        </div>
+      `).join("");
+
+      atualizarEstadoBotoes();
+    }
+
+    function renderizarHistorico() {
+      const container = document.getElementById("lista-historico");
+      if (!historico.length) {
+        container.innerHTML = `<span style="font-size: 0.82rem; color: var(--text-muted);">Nenhum giro realizado ainda.</span>`;
+        return;
+      }
+      container.innerHTML = historico.map(h => `
+        <div class="history-item">
+          <div><strong>${h.valor}</strong><span class="history-mode"> · ${h.modo}</span></div>
+          <span style="color: var(--text-muted); font-size: 0.74rem;">${h.hora}</span>
+        </div>
+      `).join("");
+    }
+
+    function alternarItem(idx) {
+      if (girando) return;
+      itensAtuais[idx].ativo = !itensAtuais[idx].ativo;
+      salvarCustomSeNecessario();
+      renderizarLista();
+      desenharRoleta();
+    }
+
+    function removerItem(idx) {
+      if (girando) return;
+      itensAtuais.splice(idx, 1);
+      salvarCustomSeNecessario();
+      renderizarLista();
+      desenharRoleta();
+    }
+
+    function adicionarItem() {
+      if (girando) return;
+      const input = document.getElementById("input-novo-item");
+      const nome = input.value.trim();
+      if (!nome) return;
+      itensAtuais.push({
+        id: gerarId(),
+        nome,
+        ativo: true,
+        cor: PALETA_CORES[itensAtuais.length % PALETA_CORES.length]
+      });
+      input.value = "";
+      salvarCustomSeNecessario();
+      renderizarLista();
+      desenharRoleta();
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => carregarPreset(btn.dataset.preset));
+    });
+
+    document.getElementById("btn-girar").addEventListener("click", girarRoleta);
+    document.getElementById("btn-girar-centro").addEventListener("click", girarRoleta);
+
+    document.getElementById("btn-embaralhar").addEventListener("click", () => {
+      if (girando) return;
+      for (let i = itensAtuais.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [itensAtuais[i], itensAtuais[j]] = [itensAtuais[j], itensAtuais[i]];
+      }
+      salvarCustomSeNecessario();
+      renderizarLista();
+      desenharRoleta();
+    });
+
+    document.getElementById("btn-resetar").addEventListener("click", () => {
+      if (girando) return;
+      if (presetAtual === "custom") localStorage.removeItem(STORAGE_CUSTOM_KEY);
+      carregarPreset(presetAtual);
+    });
+
+    document.getElementById("btn-adicionar").addEventListener("click", adicionarItem);
+    document.getElementById("input-novo-item").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") adicionarItem();
+    });
+
+    document.getElementById("btn-marcar-todos").addEventListener("click", () => {
+      if (girando) return;
+      itensAtuais.forEach(i => i.ativo = true);
+      salvarCustomSeNecessario();
+      renderizarLista();
+      desenharRoleta();
+    });
+
+    document.getElementById("btn-desmarcar-todos").addEventListener("click", () => {
+      if (girando) return;
+      itensAtuais.forEach(i => i.ativo = false);
+      salvarCustomSeNecessario();
+      renderizarLista();
+      desenharRoleta();
+    });
+
+    document.getElementById("btn-toggle-bulk").addEventListener("click", () => {
+      const box = document.getElementById("box-bulk");
+      box.classList.toggle("open");
+      if (box.classList.contains("open")) {
+        document.getElementById("textarea-bulk").value = itensAtuais.map(i => i.nome).join("\n");
+      }
+    });
+
+    document.getElementById("btn-aplicar-bulk").addEventListener("click", () => {
+      if (girando) return;
+      const linhas = document.getElementById("textarea-bulk").value
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean);
+      if (!linhas.length) return;
+      itensAtuais = linhas.map((nome, idx) => ({
+        id: gerarId(),
+        nome,
+        ativo: true,
+        cor: PALETA_CORES[idx % PALETA_CORES.length]
+      }));
+      document.getElementById("box-bulk").classList.remove("open");
+      salvarCustomSeNecessario();
+      renderizarLista();
+      desenharRoleta();
+    });
+
+    document.getElementById("btn-som").addEventListener("click", (e) => {
+      somAtivo = !somAtivo;
+      e.target.textContent = somAtivo ? "🔊 Som: Ligado" : "🔇 Som: Mudo";
+    });
+
+    document.getElementById("btn-limpar-historico").addEventListener("click", () => {
+      historico = [];
+      document.getElementById("hud-giros").textContent = "0 giros na sessão";
+      renderizarHistorico();
+    });
+
+    document.getElementById("btn-modal-fechar").addEventListener("click", fecharModalVencedor);
+    document.getElementById("btn-modal-remover").addEventListener("click", () => {
+      if (ultimoVencedorId) {
+        const alvo = itensAtuais.find(i => i.id === ultimoVencedorId);
+        if (alvo) alvo.ativo = false;
+        salvarCustomSeNecessario();
+        renderizarLista();
+        desenharRoleta();
+      }
+      fecharModalVencedor();
+    });
+
+    document.getElementById("modal-vencedor").addEventListener("click", (e) => {
+      if (e.target.id === "modal-vencedor") fecharModalVencedor();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+        e.preventDefault();
+        if (document.getElementById("modal-vencedor").classList.contains("open")) {
+          fecharModalVencedor();
+        } else {
+          girarRoleta();
+        }
+      } else if (e.key === "Escape") {
+        fecharModalVencedor();
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      carregarPreset("lados");
+    });
+  </script>
+</body>
+</html>

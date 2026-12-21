@@ -3,105 +3,371 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Votação · AMANTES DA NISSINHA</title>
+  <title>Início · AMANTES DA NISSINHA</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  
   <style>
     :root {
       --bg-body: #0b0c0e;
       --bg-surface: #14161a;
       --bg-card: #1c1f26;
+      --bg-card-hover: #252932;
       --primary: #e62429;
-      --discord: #5865F2;
+      --primary-hover: #ff3338;
       --gold: #f59e0b;
-      --cyan: #06b6d4;
+      --blue-side: #3b82f6;
+      --red-side: #ef4444;
       --green: #10b981;
+      --cyan: #06b6d4;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
       --border: #2a2e37;
     }
 
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background-color: var(--bg-body); color: var(--text-main); font-family: 'Inter', sans-serif; line-height: 1.5; }
-    a { color: inherit; text-decoration: none; }
-
-    header { background-color: rgba(11, 12, 14, 0.95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
-    .nav-container { max-width: 1240px; margin: 0 auto; padding: 0 20px; min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-family: 'Oswald', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
-    .brand-logo { width: 38px; height: 38px; border-radius: 6px; object-fit: cover; }
-    nav ul { display: flex; list-style: none; gap: 14px; align-items: center; overflow-x: auto; scrollbar-width: none; }
-    nav ul::-webkit-scrollbar { display: none; }
-    nav a { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; transition: color 0.2s; }
-    nav a:hover, nav a.active { color: var(--primary); }
-    nav a.hall-link { color: var(--gold); }
-
-    .page-banner {
-      background: radial-gradient(circle at 50% 0%, rgba(88, 101, 242, 0.18), transparent 55%), linear-gradient(180deg, rgba(230, 36, 41, 0.12) 0%, rgba(11, 12, 14, 1) 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 32px 20px;
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-    .banner-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
-    .banner-inner h1 { font-family: 'Oswald', sans-serif; font-size: 2.2rem; letter-spacing: 1.4px; text-transform: uppercase; }
-    .banner-inner p { color: var(--text-muted); font-size: 0.9rem; }
 
-    .auth-box { display: flex; align-items: center; gap: 12px; background: var(--bg-surface); border: 1px solid var(--border); padding: 10px 14px; border-radius: 10px; }
-    .btn-discord { background: var(--discord); color: #fff; border: none; padding: 10px 16px; border-radius: 7px; font-weight: 700; font-size: 0.86rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: opacity 0.2s; }
-    .btn-discord:hover { opacity: 0.9; }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 7px 12px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
-    .btn-outline:hover { border-color: var(--primary); color: #fff; }
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+    }
 
-    .user-pill { display: flex; align-items: center; gap: 10px; }
-    .user-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid var(--discord); }
-    .status-tag { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; }
-    .status-ok { background: rgba(16, 185, 129, 0.16); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.4); }
-    .status-wait { background: rgba(245, 158, 11, 0.16); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.4); }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-    main { max-width: 1240px; margin: 0 auto; padding: 28px 20px 60px; }
+    /* NAVBAR */
+    header {
+      background-color: rgba(11, 12, 14, 0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
 
-    .match-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 24px; background: var(--bg-surface); border: 1px solid var(--border); padding: 14px 16px; border-radius: 10px; }
-    .match-select { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); padding: 10px 14px; border-radius: 7px; font-size: 0.92rem; min-width: 300px; max-width: 100%; outline: none; }
-    .match-select:focus { border-color: var(--gold); }
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
 
-    .teams-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-    .team-panel { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
-    .team-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); font-family: 'Oswald', sans-serif; font-size: 1.15rem; text-transform: uppercase; }
-    .team-blue .team-header { color: #60a5fa; }
-    .team-red .team-header { color: #f87171; }
-    .win-badge { font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; background: rgba(16, 185, 129, 0.16); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.4); }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
 
-    .player-vote-row { background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 10px; }
-    .player-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .player-info { display: flex; align-items: center; gap: 10px; }
-    .player-thumb { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; background: #0f1116; }
-    .player-name { font-family: 'Oswald', sans-serif; font-size: 1.05rem; letter-spacing: 0.5px; }
-    .player-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+    }
 
-    .scores-compare { display: flex; gap: 8px; align-items: center; }
-    .score-pill { text-align: center; padding: 4px 10px; border-radius: 6px; background: rgba(11, 12, 14, 0.8); border: 1px solid var(--border); }
-    .score-pill span { display: block; font-size: 0.62rem; color: var(--text-muted); text-transform: uppercase; }
-    .score-pill strong { font-family: 'Oswald', sans-serif; font-size: 1rem; color: #fff; }
-    .score-pill.galera strong { color: var(--gold); }
+    nav {
+      min-width: 0;
+    }
 
-    .vote-slider-line { display: flex; align-items: center; gap: 12px; }
-    .vote-slider-line input[type="range"] { flex: 1; accent-color: var(--gold); cursor: pointer; }
-    .vote-val-box { min-width: 48px; text-align: center; font-family: 'Oswald', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--gold); background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 6px; padding: 2px 6px; }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
 
-    .save-bar { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: var(--bg-surface); border: 1px solid var(--border); padding: 16px 20px; border-radius: 10px; }
-    .btn-save { background: var(--primary); color: #fff; border: none; padding: 12px 24px; border-radius: 7px; font-family: 'Oswald', sans-serif; font-size: 1rem; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; transition: opacity 0.2s; }
-    .btn-save:disabled { opacity: 0.45; cursor: not-allowed; }
-    .feedback-msg { font-size: 0.88rem; color: var(--text-muted); }
+    nav ul::-webkit-scrollbar {
+      display: none;
+    }
 
-    @media (max-width: 860px) {
-      .teams-grid { grid-template-columns: 1fr; }
+    nav a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--primary);
+    }
+
+    nav a.hall-link {
+      color: var(--gold);
+    }
+
+    nav a.hall-link:hover {
+      opacity: 0.85;
+    }
+
+    /* HERO / BANNER COM A NOVA ARTE */
+    .hero {
+      position: relative;
+      background: linear-gradient(rgba(11, 12, 14, 0.5), rgba(11, 12, 14, 0.85)), url('banner-logo.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      border-bottom: 1px solid var(--border);
+      padding: 110px 20px;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 3rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #e5e7eb;
+      letter-spacing: 0.5px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+      max-width: 650px;
+    }
+
+    /* CONTAINER PRINCIPAL */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+    }
+
+    .section-header-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-header {
+      border-left: 4px solid var(--primary);
+      padding-left: 14px;
+    }
+
+    .section-header h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .section-action {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      transition: color 0.2s;
+    }
+
+    .section-action:hover {
+      color: var(--primary-hover);
+    }
+
+    /* CARDS DE ÚLTIMOS RESULTADOS */
+    .matches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .match-home-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .match-home-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .match-home-card.aram-card {
+      border-left: 4px solid var(--cyan);
+    }
+
+    .match-home-card.aram-card:hover {
+      border-color: var(--cyan);
+    }
+
+    .match-home-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      gap: 8px;
+    }
+
+    .match-home-teams {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .match-home-teamname {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .match-home-score {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 6px;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+
+    .match-home-score.aram {
+      color: var(--cyan);
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* CARDS DE DESTAQUES & HALL */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .highlight-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .badge-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      width: fit-content;
+    }
+
+    .badge-tag.red { background-color: rgba(230, 36, 41, 0.15); color: var(--primary); }
+    .badge-tag.gold { background-color: rgba(245, 158, 11, 0.15); color: var(--gold); }
+
+    .highlight-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .highlight-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 820px) {
+      .nav-container {
+        flex-direction: column;
+        height: auto;
+        padding: 12px 16px;
+        gap: 10px;
+      }
+      nav ul {
+        max-width: 100%;
+        justify-content: flex-start;
+        gap: 12px;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
     }
   </style>
   <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
+
+  <!-- NAVEGAÇÃO -->
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">
@@ -110,10 +376,9 @@
       </a>
       <nav>
         <ul>
-          <li><a href="index.html">Início</a></li>
+          <li><a href="index.html" class="active">Início</a></li>
           <li><a href="jogadores.html">Jogadores</a></li>
           <li><a href="cartinhas.html">Cartinhas</a></li>
-          <li><a href="votacao.html" class="active">Votação</a></li>
           <li><a href="partidas.html">Partidas</a></li>
           <li><a href="draft.html">Draft</a></li>
           <li><a href="estatisticas.html">Estatísticas</a></li>
@@ -126,298 +391,177 @@
     </div>
   </header>
 
-  <section class="page-banner">
-    <div class="banner-inner">
-      <div>
-        <h1>Votação Pós-Partida</h1>
-        <p>Dê notas de 3.0 a 10.0 para cada jogador · Mediana anti-troll ativa · Notas oficiais do site permanecem intactas</p>
-      </div>
-
-      <div class="auth-box" id="auth-box">
-        <button type="button" class="btn-discord" id="btn-login-discord">Entrar com Discord</button>
-      </div>
+  <!-- BANNER COM A NOVA ARTE DA IDOSA -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Amantes da Nissinha</h1>
+      <p>O site oficial dos campeonatos oficiais dos Amantes da Nissinha. Acompanhe partidas, estatísticas, drafts, clipes e o hall da fama!</p>
     </div>
   </section>
 
+  <!-- CONTEÚDO PRINCIPAL -->
   <main>
-    <div class="match-toolbar">
-      <div>
-        <label for="select-partida" style="font-size:0.78rem;color:var(--text-muted);display:block;margin-bottom:4px;text-transform:uppercase;font-weight:700;">Selecione a Partida</label>
-        <select id="select-partida" class="match-select"></select>
+    <!-- ÚLTIMOS RESULTADOS -->
+    <section>
+      <div class="section-header-wrapper">
+        <div class="section-header">
+          <h2>Últimos Resultados</h2>
+        </div>
+        <a href="partidas.html" class="section-action">Ver todas as partidas →</a>
       </div>
-      <div id="resumo-votos-partida" style="font-size:0.86rem;color:var(--text-muted);"></div>
-    </div>
+      <div class="matches-grid" id="ultimos-resultados-grid">
+        <!-- Preenchido via JavaScript -->
+      </div>
+    </section>
 
-    <div class="teams-grid" id="teams-container"></div>
+    <!-- DESTAQUES & HALL OF NISSINHA -->
+    <section>
+      <div class="section-header-wrapper">
+        <div class="section-header">
+          <h2>Destaques & Hall of Nissinha</h2>
+        </div>
+        <a href="estatisticas.html" class="section-action">Ver estatísticas completas →</a>
+      </div>
+      <div class="highlights-grid">
+        
+        <a href="estatisticas.html" class="highlight-card">
+          <span class="badge-tag red">Maior KDA</span>
+          <h3 class="highlight-title">Jogador Destaque</h3>
+          <p class="highlight-desc">Líder em KDA e impacto individual da edição atual</p>
+        </a>
 
-    <div class="save-bar">
-      <div class="feedback-msg" id="feedback-msg">Faça login com Discord para registrar seus votos desta partida.</div>
-      <button type="button" class="btn-save" id="btn-salvar-votos" disabled>Salvar Meus Votos</button>
-    </div>
+        <a href="draft.html" class="highlight-card">
+          <span class="badge-tag red">Estatísticas de Draft</span>
+          <h3 class="highlight-title">Campeão Meta</h3>
+          <p class="highlight-desc">Campeões com maior presença e taxa de escolha nos bans/picks</p>
+        </a>
+
+        <a href="hall-of-nissinha.html" class="highlight-card">
+          <span class="badge-tag gold">Hall of Nissinha</span>
+          <h3 class="highlight-title">Galeria das Lendas</h3>
+          <p class="highlight-desc">Campeões, MVPs históricos e momentos marcantes do torneio</p>
+        </a>
+
+      </div>
+    </section>
   </main>
 
+  <!-- RODAPÉ -->
+  <footer>
+    <p>AMANTES DA NISSINHA © 2026 · TODOS OS DIREITOS RESERVADOS</p>
+  </footer>
+
+  <!-- DADOS E SCRIPT PARA CARREGAR OS ÚLTIMOS JOGOS (INCLUINDO ARAM) -->
   <script src="dados-partidas.js"></script>
+  <script src="dados-aram.js"></script>
   <script>
-    const SUPABASE_URL = "https://upesrjuhvpumebhzivsc.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_QlPUBYx7oVYkTzmZtYAxaQ_pQFnEdbU";
-
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    let usuarioAtual = null;
-    let perfilEleitor = null;
-    let todosVotos = [];
-    let indicePartidaAtual = 0;
-
-    function calcularMediana(valores) {
-      if (!valores.length) return null;
-      const ord = [...valores].sort((a, b) => a - b);
-      const meio = Math.floor(ord.length / 2);
-      return ord.length % 2 !== 0 ? ord[meio] : (ord[meio - 1] + ord[meio]) / 2;
+    function parseDataBr(dataStr) {
+      if (!dataStr || typeof dataStr !== 'string') return 0;
+      const partes = dataStr.trim().split('/');
+      if (partes.length !== 3) return 0;
+      const [dia, mes, ano] = partes.map(Number);
+      return new Date(ano, (mes || 1) - 1, dia || 1).getTime();
     }
 
-    function notaSitePartida(reg, venceu) {
-      const k = Number(reg.k) || 0;
-      const d = Number(reg.d) || 0;
-      const a = Number(reg.a) || 0;
-      const kda = d > 0 ? (k + a) / d : (k + a);
-      const base = (venceu ? 6.4 : 5.2) + Math.min(kda / 4.5, 1) * 3.2;
-      return Math.min(9.9, Math.max(3.5, base)).toFixed(1);
-    }
+    function carregarUltimosResultados() {
+      const container = document.getElementById('ultimos-resultados-grid');
+      if (!container) return;
 
-    function getPartidaId(p, idx) {
-      return String(p.id || `${p.data || "sem-data"}__${p.titulo || "partida"}__${idx}`);
-    }
+      const partidasNormaisSafe = (typeof partidas !== 'undefined' && Array.isArray(partidas)) ? partidas : [];
+      const partidasAramSafe = (typeof partidasAram !== 'undefined' && Array.isArray(partidasAram)) ? partidasAram : [];
 
-    async function atualizarSessao() {
-      const { data: { session } } = await sb.auth.getSession();
-      usuarioAtual = session?.user || null;
-      perfilEleitor = null;
-
-      const authBox = document.getElementById("auth-box");
-      if (!usuarioAtual) {
-        authBox.innerHTML = `<button type="button" class="btn-discord" id="btn-login-discord">Entrar com Discord</button>`;
-        document.getElementById("btn-login-discord").addEventListener("click", loginDiscord);
-        renderizarPartida();
-        return;
-      }
-
-      let { data, error } = await sb
-        .from("eleitores_autorizados")
-        .select("*")
-        .eq("user_id", usuarioAtual.id)
-        .maybeSingle();
-
-      if (error) console.error("Erro ao ler eleitor:", error);
-
-      if (!data) {
-        const nomeDiscord = usuarioAtual.user_metadata?.full_name || usuarioAtual.user_metadata?.name || usuarioAtual.email;
-        const resInsert = await sb
-          .from("eleitores_autorizados")
-          .upsert({ user_id: usuarioAtual.id, discord_nome: nomeDiscord, aprovado: true })
-          .select("*")
-          .maybeSingle();
-        data = resInsert.data;
-      }
-
-      perfilEleitor = data;
-      const nome = usuarioAtual.user_metadata?.full_name || usuarioAtual.user_metadata?.name || "Jogador";
-      const avatar = usuarioAtual.user_metadata?.avatar_url || "logo.jpg";
-      const aprovado = Boolean(perfilEleitor?.aprovado);
-      const badge = aprovado
-        ? `<span class="status-tag status-ok">Aprovado${perfilEleitor.nick_vinculado ? ` · ${perfilEleitor.nick_vinculado}` : ""}</span>`
-        : `<span class="status-tag status-wait">Aguardando aprovação</span>`;
-
-      authBox.innerHTML = `
-        <div class="user-pill">
-          <img src="${avatar}" alt="${nome}" class="user-avatar">
-          <div>
-            <div style="font-weight:700;font-size:0.86rem;">${nome}</div>
-            ${badge}
-          </div>
-          <button type="button" class="btn-outline" id="btn-logout">Sair</button>
-        </div>
-      `;
-      document.getElementById("btn-logout").addEventListener("click", async () => {
-        await sb.auth.signOut();
-        atualizarSessao();
-      });
-
-      renderizarPartida();
-    }
-
-    async function loginDiscord() {
-      await sb.auth.signInWithOAuth({
-        provider: "discord",
-        options: { redirectTo: window.location.href.split("#")[0] }
-      });
-    }
-
-    async function carregarVotos() {
-      const { data, error } = await sb.from("votos_partidas").select("*");
-      if (!error && Array.isArray(data)) {
-        todosVotos = data;
-      }
-      renderizarPartida();
-    }
-
-    function popularSelectPartidas() {
-      const sel = document.getElementById("select-partida");
-      const lista = Array.isArray(partidas) ? partidas : [];
-      if (!lista.length) {
-        sel.innerHTML = `<option value="-1">Nenhuma partida encontrada</option>`;
-        return;
-      }
-
-      sel.innerHTML = lista
-        .map((p, idx) => ({ p, idx }))
-        .reverse()
-        .map(({ p, idx }) => `<option value="${idx}">#${idx + 1} · ${p.titulo || "Partida"} (${p.data || "Sem data"})</option>`)
-        .join("");
-
-      indicePartidaAtual = Number(sel.value);
-      sel.addEventListener("change", () => {
-        indicePartidaAtual = Number(sel.value);
-        renderizarPartida();
-      });
-    }
-
-    function renderizarPartida() {
-      const container = document.getElementById("teams-container");
-      const btnSalvar = document.getElementById("btn-salvar-votos");
-      const feedback = document.getElementById("feedback-msg");
-      const resumo = document.getElementById("resumo-votos-partida");
-
-      const lista = Array.isArray(partidas) ? partidas : [];
-      const p = lista[indicePartidaAtual];
-      if (!p) {
-        container.innerHTML = "";
-        return;
-      }
-
-      const partidaId = getPartidaId(p, indicePartidaAtual);
-      const votosDestaPartida = todosVotos.filter(v => v.partida_id === partidaId);
-      const eleitoresUnicos = new Set(votosDestaPartida.map(v => v.voter_id)).size;
-      resumo.textContent = `${eleitoresUnicos} eleitor(es) já votaram nesta partida`;
-
-      const podeVotar = Boolean(usuarioAtual && perfilEleitor?.aprovado);
-      btnSalvar.disabled = !podeVotar;
-
-      if (!usuarioAtual) {
-        feedback.textContent = "Entre com sua conta do Discord para votar.";
-      } else if (!perfilEleitor?.aprovado) {
-        feedback.textContent = "Conta conectada! Recarregue a página com Ctrl + F5 caso o status ainda não tenha atualizado.";
-      } else {
-        feedback.textContent = "Ajuste as notas (3.0 a 10.0) e clique em Salvar Meus Votos.";
-      }
-
-      const times = [
-        { chave: "timeAzul", titulo: "Time Azul", cls: "team-blue", dados: p.timeAzul },
-        { chave: "timeVermelho", titulo: "Time Vermelho", cls: "team-red", dados: p.timeVermelho }
-      ];
-
-      container.innerHTML = times.map(t => {
-        const venceu = Boolean(t.dados?.venceu);
-        const jogadores = t.dados?.jogadores || [];
-
-        const rows = jogadores.map(reg => {
-          const nick = reg.nick || "Jogador";
-          const votosJogador = votosDestaPartida.filter(v => v.player_nick === nick).map(v => Number(v.nota));
-          const mediana = calcularMediana(votosJogador);
-          const meuVotoObj = usuarioAtual ? votosDestaPartida.find(v => v.voter_id === usuarioAtual.id && v.player_nick === nick) : null;
-          const valorInicial = meuVotoObj ? Number(meuVotoObj.nota) : (mediana ?? 7.0);
-          const ehProprio = perfilEleitor?.nick_vinculado && perfilEleitor.nick_vinculado.toLowerCase() === nick.toLowerCase();
-
-          return `
-            <div class="player-vote-row">
-              <div class="player-top">
-                <div class="player-info">
-                  <img src="${nick.toLowerCase()}.png" alt="${nick}" class="player-thumb" onerror="this.src='logo.jpg'">
-                  <div>
-                    <div class="player-name">${nick} <span style="font-size:0.75rem;color:var(--text-muted);">(${reg.rota || "-"})</span></div>
-                    <div class="player-sub">${reg.campeao || "Campeão"} · ${reg.k || 0}/${reg.d || 0}/${reg.a || 0}</div>
-                  </div>
-                </div>
-
-                <div class="scores-compare">
-                  <div class="score-pill" title="Cálculo automático do site">
-                    <span>Site</span>
-                    <strong>${notaSitePartida(reg, venceu)}</strong>
-                  </div>
-                  <div class="score-pill galera" title="${votosJogador.length} voto(s)">
-                    <span>Galera (${votosJogador.length})</span>
-                    <strong>${mediana !== null ? mediana.toFixed(1) : "-"}</strong>
-                  </div>
-                </div>
-              </div>
-
-              <div class="vote-slider-line">
-                <input
-                  type="range"
-                  min="3"
-                  max="10"
-                  step="0.5"
-                  value="${valorInicial.toFixed(1)}"
-                  data-nick="${nick}"
-                  ${!podeVotar || ehProprio ? "disabled" : ""}
-                  oninput="this.nextElementSibling.textContent = Number(this.value).toFixed(1)"
-                >
-                <div class="vote-val-box">${ehProprio ? "VOCÊ" : valorInicial.toFixed(1)}</div>
-              </div>
-            </div>
-          `;
-        }).join("");
-
-        return `
-          <div class="team-panel ${t.cls}">
-            <div class="team-header">
-              <span>${t.titulo}</span>
-              ${venceu ? `<span class="win-badge">Vitória</span>` : ""}
-            </div>
-            ${rows}
-          </div>
-        `;
-      }).join("");
-    }
-
-    document.getElementById("btn-salvar-votos").addEventListener("click", async () => {
-      if (!usuarioAtual || !perfilEleitor?.aprovado) return;
-
-      const p = partidas[indicePartidaAtual];
-      const partidaId = getPartidaId(p, indicePartidaAtual);
-      const sliders = [...document.querySelectorAll('#teams-container input[type="range"]:not(:disabled)')];
-
-      const payload = sliders.map(sl => ({
-        voter_id: usuarioAtual.id,
-        partida_id: partidaId,
-        player_nick: sl.dataset.nick,
-        nota: Number(sl.value),
-        updated_at: new Date().toISOString()
+      const listaNormais = partidasNormaisSafe.map((p, ordem) => ({
+        tipo: 'normal',
+        ordem,
+        dataTs: parseDataBr(p.data),
+        dados: p
       }));
 
-      const btn = document.getElementById("btn-salvar-votos");
-      const feedback = document.getElementById("feedback-msg");
-      btn.disabled = true;
-      feedback.textContent = "Salvando votos...";
+      const listaAram = partidasAramSafe.map((p, ordem) => ({
+        tipo: 'aram',
+        ordem: listaNormais.length + ordem,
+        dataTs: parseDataBr(p.data),
+        dados: p
+      }));
 
-      const { error } = await sb
-        .from("votos_partidas")
-        .upsert(payload, { onConflict: "voter_id,partida_id,player_nick" });
+      const combinadas = [...listaNormais, ...listaAram];
+      if (!combinadas.length) return;
 
-      btn.disabled = false;
-      if (error) {
-        feedback.textContent = `Erro ao salvar: ${error.message}`;
-        return;
-      }
+      combinadas.sort((a, b) => {
+        if (b.dataTs !== a.dataTs) return b.dataTs - a.dataTs;
+        return b.ordem - a.ordem;
+      });
 
-      feedback.textContent = "Votos salvos com sucesso! Mediana atualizada.";
-      await carregarVotos();
-    });
+      const ultimas = combinadas.slice(0, 3);
 
-    document.addEventListener("DOMContentLoaded", async () => {
-      popularSelectPartidas();
-      await atualizarSessao();
-      await carregarVotos();
-    });
+      container.innerHTML = ultimas.map((item, idx) => {
+        const isUltimo = idx === 0;
+        const tagJogo = isUltimo ? 'Último Jogo' : item.dados.data || '-';
+
+        if (item.tipo === 'aram') {
+          const p = item.dados;
+          const azul = p.timeAzul || { nome: 'Time Azul', venceu: false };
+          const vermelho = p.timeVermelho || { nome: 'Time Vermelho', venceu: false };
+          const placarTexto = azul.venceu ? 'AZUL VENCEU' : (vermelho.venceu ? 'VERMELHO VENCEU' : 'ARAM');
+
+          return `
+            <a href="partidas.html" class="match-home-card aram-card" title="Abrir aba ARAM em Partidas">
+              <div class="match-home-header">
+                <span style="color: var(--cyan); font-weight: 700;">${p.titulo} · ARAM</span>
+                <span>${tagJogo}</span>
+              </div>
+              <div class="match-home-teams">
+                <div>
+                  <div class="match-home-teamname">${azul.nome}</div>
+                  <span style="font-size: 0.72rem; color: ${azul.venceu ? 'var(--green)' : 'var(--red-side)'}; font-weight: 700; text-transform: uppercase;">
+                    ${azul.venceu ? 'Vitória' : 'Derrota'}
+                  </span>
+                </div>
+                <div class="match-home-score aram">${placarTexto}</div>
+                <div>
+                  <div class="match-home-teamname">${vermelho.nome}</div>
+                  <span style="font-size: 0.72rem; color: ${vermelho.venceu ? 'var(--green)' : 'var(--red-side)'}; font-weight: 700; text-transform: uppercase;">
+                    ${vermelho.venceu ? 'Vitória' : 'Derrota'}
+                  </span>
+                </div>
+              </div>
+            </a>
+          `;
+        }
+
+        const p = item.dados;
+        const vencedorAzul = Boolean(p.timeAzul?.venceu);
+        const placarAzul = p.timeAzul?.placarSerie !== undefined ? p.timeAzul.placarSerie : (vencedorAzul ? 1 : 0);
+        const placarVermelho = p.timeVermelho?.placarSerie !== undefined ? p.timeVermelho.placarSerie : (!vencedorAzul ? 1 : 0);
+        const placarTexto = `${placarAzul} x ${placarVermelho}`;
+
+        return `
+          <a href="detalhes-partida.html?id=${p.id}" class="match-home-card">
+            <div class="match-home-header">
+              <span>${p.titulo} · ${p.formato || 'MD1'}</span>
+              <span>${tagJogo}</span>
+            </div>
+            <div class="match-home-teams">
+              <div>
+                <div class="match-home-teamname">${p.timeAzul.nome}</div>
+                <span style="font-size: 0.72rem; color: ${vencedorAzul ? 'var(--green)' : 'var(--red-side)'}; font-weight: 700; text-transform: uppercase;">
+                  ${vencedorAzul ? 'Vitória' : 'Derrota'}
+                </span>
+              </div>
+              <div class="match-home-score">${placarTexto}</div>
+              <div>
+                <div class="match-home-teamname">${p.timeVermelho.nome}</div>
+                <span style="font-size: 0.72rem; color: ${!vencedorAzul ? 'var(--green)' : 'var(--red-side)'}; font-weight: 700; text-transform: uppercase;">
+                  ${!vencedorAzul ? 'Vitória' : 'Derrota'}
+                </span>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', carregarUltimosResultados);
   </script>
 </body>
 </html>

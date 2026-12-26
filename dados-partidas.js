@@ -1071,5 +1071,302 @@ const partidas = [
         { nick: "Leuxz",    rota: "SUP",    campeao: "Milio",  k: 0,  d: 15, a: 37, cs: 40,  visao: 57, dano: 8066,   firstBlood: false }
       ]
     }
+  },
+  {
+    id: "48",
+    titulo: "X1: Deimos vs Ryan",
+    data: "20/12/2026",
+    formato: "MELHOR DE UM (MD1)",
+    duracao: "O Suficiente",
+    mvp: "Deimos",
+    bans: [],
+    timeAzul: {
+      nome: "Deimos",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: true,
+      jogadores: [
+        { nick: "Deimos", rota: "SOLO", campeao: "Irelia", k: 1, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Ryan",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Ryan", rota: "SOLO", campeao: "Ekko", k: 0, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "49",
+    titulo: "X1: Deimos vs Ryan",
+    data: "20/12/2026",
+    formato: "MELHOR DE TRÊS (MD3)",
+    duracao: "O Suficiente",
+    mvp: "Deimos",
+    bans: [],
+    timeAzul: {
+      nome: "Deimos",
+      placarSerie: 2,
+      abatesTotais: 2,
+      venceu: true,
+      jogadores: [
+        { nick: "Deimos", rota: "SOLO", campeao: "Zed", k: 2, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Ryan",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Ryan", rota: "SOLO", campeao: "Yone", k: 0, d: 2, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "50",
+    titulo: "X1: Ryan vs Jão",
+    data: "20/12/2026",
+    formato: "MELHOR DE UM (MD1)",
+    duracao: "O Suficiente",
+    mvp: "Jão",
+    bans: [],
+    timeAzul: {
+      nome: "Ryan",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Ryan", rota: "SOLO", campeao: "Akali", k: 0, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Jão",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: true,
+      jogadores: [
+        { nick: "Jão", rota: "SOLO", campeao: "Lux", k: 1, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "51",
+    titulo: "X1: Deimos vs Jão",
+    data: "20/12/2026",
+    formato: "MELHOR DE UM (MD1)",
+    duracao: "O Suficiente",
+    mvp: "Jão",
+    bans: [],
+    timeAzul: {
+      nome: "Deimos",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Deimos", rota: "SOLO", campeao: "Locke", k: 0, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Jão",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: true,
+      jogadores: [
+        { nick: "Jão", rota: "SOLO", campeao: "Ahri", k: 1, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "52",
+    titulo: "X1: Deimos vs Ryan",
+    data: "20/12/2026",
+    formato: "MELHOR DE UM (MD1)",
+    duracao: "O Suficiente",
+    mvp: "Deimos",
+    bans: [],
+    timeAzul: {
+      nome: "Deimos",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: true,
+      jogadores: [
+        { nick: "Deimos", rota: "SOLO", campeao: "Sylas", k: 1, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Ryan",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Ryan", rota: "SOLO", campeao: "Jax", k: 0, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "53",
+    titulo: "X1: Jão vs Ryan",
+    data: "20/12/2026",
+    formato: "MELHOR DE UM (MD1)",
+    duracao: "O Suficiente",
+    mvp: "Jão",
+    bans: [],
+    timeAzul: {
+      nome: "Jão",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: true,
+      jogadores: [
+        { nick: "Jão", rota: "SOLO", campeao: "Zyra", k: 1, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Ryan",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Ryan", rota: "SOLO", campeao: "Aatrox", k: 0, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "54",
+    titulo: "X1: Deimos vs Jão",
+    data: "20/12/2026",
+    formato: "MELHOR DE UM (MD1)",
+    duracao: "O Suficiente",
+    mvp: "Jão",
+    bans: [],
+    timeAzul: {
+      nome: "Deimos",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Deimos", rota: "SOLO", campeao: "LeBlanc", k: 0, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Jão",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: true,
+      jogadores: [
+        { nick: "Jão", rota: "SOLO", campeao: "Neeko", k: 1, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "55",
+    titulo: "X1: Deimos vs Ryan",
+    data: "20/12/2026",
+    formato: "MELHOR DE UM (MD1)",
+    duracao: "O Suficiente",
+    mvp: "Deimos",
+    bans: [],
+    timeAzul: {
+      nome: "Deimos",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: true,
+      jogadores: [
+        { nick: "Deimos", rota: "SOLO", campeao: "Yasuo", k: 1, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Ryan",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Ryan", rota: "SOLO", campeao: "Vayne", k: 0, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "56",
+    titulo: "X1: Ryan vs Jão",
+    data: "20/12/2026",
+    formato: "MELHOR DE UM (MD1)",
+    duracao: "O Suficiente",
+    mvp: "Ryan",
+    bans: [],
+    timeAzul: {
+      nome: "Ryan",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: true,
+      jogadores: [
+        { nick: "Ryan", rota: "SOLO", campeao: "Yone", k: 1, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Jão",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Jão", rota: "SOLO", campeao: "Ahri", k: 0, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "57",
+    titulo: "X1: Deimos vs Ryan",
+    data: "20/12/2026",
+    formato: "MELHOR DE UM (MD1)",
+    duracao: "O Suficiente",
+    mvp: "Deimos",
+    bans: [],
+    timeAzul: {
+      nome: "Deimos",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: true,
+      jogadores: [
+        { nick: "Deimos", rota: "SOLO", campeao: "Twisted Fate", k: 1, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Ryan",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Ryan", rota: "SOLO", campeao: "Viego", k: 0, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    }
+  },
+  {
+    id: "58",
+    titulo: "X1: Jão vs Leuxz",
+    data: "20/12/2026",
+    formato: "MELHOR DE UM (MD1)",
+    duracao: "O Suficiente",
+    mvp: "Jão",
+    bans: [],
+    timeAzul: {
+      nome: "Jão",
+      placarSerie: 1,
+      abatesTotais: 1,
+      venceu: true,
+      jogadores: [
+        { nick: "Jão", rota: "SOLO", campeao: "Ashe", k: 1, d: 0, a: 0, cs: 0, visao: 0 }
+      ]
+    },
+    timeVermelho: {
+      nome: "Leuxz",
+      placarSerie: 0,
+      abatesTotais: 0,
+      venceu: false,
+      jogadores: [
+        { nick: "Leuxz", rota: "SOLO", campeao: "Vex", k: 0, d: 1, a: 0, cs: 0, visao: 0 }
+      ]
+    }
   }
 ];
